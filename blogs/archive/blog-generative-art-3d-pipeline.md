@@ -3,7 +3,7 @@ title: "Breaking the 2D Plane: 3D Graphics in Clojure & Quil"
 published: true
 description: "Clojure + Quil to OpenGL: build 3D procedural terrain with GLSL shaders, JOGL & GPU pipelines. From 2D Perlin noise to hardware-accelerated meshes."
 tags: clojure, creativecoding, opengl, shaders
-series: The Invisible Brush: Generative Art & Creative Computation
+series: "The Invisible Brush: Generative Art & Creative Computation"
 cover_image: https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/19ojx050a9bmh71zfrtk.png
 canonical_url: https://dev.to/ganesh_rajendran_art/breaking-the-2d-plane-opengl-shaders-and-the-3d-graphics-pipeline-in-clojure-quil-3663
 devto_id: 5042650

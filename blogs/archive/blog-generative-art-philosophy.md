@@ -3,7 +3,7 @@ title: "Who Made This? The Philosophy of Generative Art"
 published: true
 description: "Who owns generative art? Explore authorship, control & 60 years of artists who coded possibility spaces — from Vera Molnár to Clojure creative coding."
 tags: generativeart, creativecoding, clojure, philosophy
-series: The Invisible Brush: Generative Art & Creative Computation
+series: "The Invisible Brush: Generative Art & Creative Computation"
 cover_image: https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/g66re3amy3mbf18rcvg0.png
 canonical_url: https://dev.to/ganesh_rajendran_art/who-made-this-the-author-shift-and-the-philosophy-of-generative-art-o3e
 devto_id: 5041730

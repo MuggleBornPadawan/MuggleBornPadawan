@@ -3,7 +3,7 @@ title: "The Invisible Brush: Generative Art and the Algorithms That Paint"
 published: true
 description: "Generative art with Clojure & Quil: master Perlin noise, L-systems, CA & particle systems. Build an infinite 2D terrain. Full code + visuals."
 tags: clojure, creativecoding, generativeart, programming
-series: The Invisible Brush: Generative Art & Creative Computation
+series: "The Invisible Brush: Generative Art & Creative Computation"
 cover_image: https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/suz38jgtdxazc4aljs2l.png
 canonical_url: https://dev.to/ganesh_rajendran_art/the-invisible-brush-generative-art-and-the-algorithms-that-paint-32ig
 devto_id: 5035755
