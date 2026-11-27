@@ -2,6 +2,7 @@
 #+OPTIONS: toc:2
 * Table of Contents :TOC:
 - [[#trivia][trivia]]
+  - [[#art][art]]
   - [[#read-laterrrr][read laterrrr]]
   - [[#random-notes][random notes]]
   - [[#lisp-in-the-age-of-ai---cameron-barre---krisa-jenkins][lisp in the age of ai - cameron barre - krisa jenkins]]
@@ -55,6 +56,13 @@
 - [[#github-outage][github outage]]
 
 * trivia
+** art 
+- https://x.com/MixedBGMChannel (texture 2D with depth)
+- https://x.com/parametricarch (arch)
+- https://x.com/mattdesl/status/2125217175468126465?a=FnBeWylajpU0TbQTgLY&s=20 (palette extraction, line texture)
+- https://x.com/ColinAlexndrArt (ink sketches)
+- https://x.com/JimenaBuenaVida/status/2126057612475265384 (processing)
+- https://x.com/rezaafsharr (pen on paper) 
 ** read laterrrr
 - ai engineering from scratch https://aiengineeringfromscratch.com/
 - clojure from scratch https://tcds.dev/blog/learning-clojure-1-hello-world 
