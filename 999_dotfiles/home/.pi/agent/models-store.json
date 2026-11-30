@@ -1026,9 +1026,9 @@
           "image"
         ],
         "cost": {
-          "input": 2,
-          "output": 10,
-          "cacheRead": 0.1,
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
           "cacheWrite": 0
         },
         "contextWindow": 1048576,
@@ -1066,9 +1066,9 @@
           "image"
         ],
         "cost": {
-          "input": 2,
-          "output": 10,
-          "cacheRead": 0.1,
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
           "cacheWrite": 0
         },
         "contextWindow": 1048576,
@@ -3432,6 +3432,40 @@
         "type": "chat"
       },
       {
+        "id": "seaglass-alpha-free",
+        "name": "Seaglass Alpha Free",
+        "api": "openai-completions",
+        "provider": "opencode",
+        "baseUrl": "https://opencode.ai/inference/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 131072,
+        "compat": {
+          "supportsStore": false,
+          "supportsStrictMode": true,
+          "maxTokensField": "max_tokens"
+        },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": "minimal",
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
+        "type": "chat"
+      },
+      {
         "id": "tidepool-alpha-free",
         "name": "Tidepool Alpha Free",
         "api": "openai-completions",
@@ -3502,9 +3536,9 @@
         "contextWindow": 32000
       }
     ],
-    "lastModified": 1795612525000,
-    "etag": "W/\"73a6a41a0efe2b0bfaab4d8bbee8721a\"",
-    "checkedAt": 1795671635963
+    "lastModified": 1796043753000,
+    "etag": "W/\"fe63992f4a815828ca8a19c39c83a1dd\"",
+    "checkedAt": 1796044186041
   },
   "opencode-go": {
     "models": [
@@ -3684,9 +3718,9 @@
           "image"
         ],
         "cost": {
-          "input": 2,
-          "output": 10,
-          "cacheRead": 0.1,
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
           "cacheWrite": 0
         },
         "contextWindow": 1048576,
@@ -4761,9 +4795,9 @@
         "type": "chat"
       }
     ],
-    "lastModified": 1795612527000,
-    "etag": "W/\"48e87bf21a9e963774949f0a853af14f\"",
-    "checkedAt": 1795671636200
+    "lastModified": 1796043755000,
+    "etag": "W/\"f8c4e305d46ca28c667f4313f626b72e\"",
+    "checkedAt": 1796044185872
   },
   "google": {
     "models": [
@@ -5783,7 +5817,7 @@
     ],
     "lastModified": 1795526524000,
     "etag": "W/\"430f47cc3730962787ad8f9f5b38734f\"",
-    "checkedAt": 1795671635953
+    "checkedAt": 1796044186000
   },
   "meta": {
     "models": [
@@ -6079,6 +6113,6 @@
     ],
     "lastModified": 1794569973000,
     "etag": "W/\"4734aba09818a066c7f2dca4bb08da6c\"",
-    "checkedAt": 1795671635716
+    "checkedAt": 1796044185943
   }
 }

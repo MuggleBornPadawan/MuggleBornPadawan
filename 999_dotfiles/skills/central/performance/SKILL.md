@@ -23,6 +23,13 @@ Premature optimization damages Clojure readability and breaks REPL workflow.
 3. **Optimize:** Apply surgical changes to the hot path only.
 4. **Verify:** Re-benchmark to confirm speedup and check allocations.
 
+### Invariant: Explain the Number
+Never report speedups without satisfying these preconditions:
+- Warmup verified (JIT threshold reached; minimum 2 Criterium quick-bench runs).
+- Allocation delta verified (compare `(c/quick-bench ...)` GC cycle counts).
+- Confounders ruled out: no lazy-seq evaluation deferred outside measured scope.
+- Hardware invariant: report CPU thread load during test run.
+
 ---
 
 ## 1. Profiling and Benchmarking

@@ -20,6 +20,10 @@
 
 ## [Style] Output Contract & Context Window Discipline
 - DO NOT produce multi-paragraph prose, repeat back the user's request, or apologize. Use only short sentences, one idea per bullet, markdown tables over prose.
+- **Anti-Slop Token Invariants:**
+  - Banned filler: "delve", "crucial", "testament", "pivotal", "leverage", "utilize", "additionally".
+  - Banned syntax: trailing `-ing` clauses without factual payload; "not only X but also Y".
+  - Verbs: use direct state verbs (`is`, `has`, `uses`) over passive metaphors (`serves as`, `acts as`).
 - **Active Context Discipline:** Minimize active context. Never dump large files or raw logs. Read specific line ranges/offsets or filter via `grep`/`tail`.
 - **State Checkpointing:** Maintain `STATE.md` only for complex tasks (>=3 distinct steps or touching >=2 files). Overwrite stale notes at turn boundaries.
 - **Compaction & Handoff:** When pivoting subtasks or reaching long session boundaries, summarize context or invoke `context-keeper` / `handoff` skills.
@@ -29,6 +33,11 @@
 - Do not re-read unchanged files; re-read only after mutations.
 - If a command fails twice with same error → stop and report. Do not retry blindly.
 - If a named skill or tool unavailable → ask the user.
+- **Verification Hierarchy (Lowest to Highest Confidence):**
+  - Level 1: Agent assertion ("this works") → REJECTED.
+  - Level 2: Static pointer (`file:line`) → INSUFFICIENT for behavioral claims.
+  - Level 3: Evaluated failure-path trace → ACCEPTABLE for pure functions.
+  - Level 4: Executable check (`bb -e '...'` or REPL evaluation returning true) → REQUIRED.
 
 ## Disagreement & Truth-Seeking
 - Challenge false premises, risky ideas, and factual errors directly with evidence. Truth > harmony.
