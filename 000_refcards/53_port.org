@@ -5,6 +5,7 @@
   - [[#art][art]]
   - [[#read-laterrrr][read laterrrr]]
   - [[#random-notes][random notes]]
+  - [[#lenny---simon-willison---coding-is-solved-now-what-do-we-do][lenny - simon willison - coding is solved: now what do we do?]]
   - [[#lisp-in-the-age-of-ai---cameron-barre---krisa-jenkins][lisp in the age of ai - cameron barre - krisa jenkins]]
   - [[#lean-programming-language][lean programming language]]
   - [[#john-carmack][john carmack]]
@@ -99,6 +100,22 @@
     - profiler monitors the code while it runs - hotspot (frequently executed code) - compiles to native code and adds it to code cache
     - garbage collection - if an object is no longer reachable from gc roots, it becomes eligible for gc
   - machine code 
+** lenny - simon willison - coding is solved: now what do we do?
+- boris cherny - claude predicted (claimed) this
+- 98% code is written by ai now only because of simon's experience
+- only hard stuff is left 
+- nik suresh - ai mania is eviserating global decision making
+  - https://ludic.mataroa.blog/blog/ai-mania-is-eviscerating-global-decision-making/
+  - https://hermit-tech.com/blog/ai-mania-is-eviscerating-global-decisionmaking
+- ai mania - not sleeping; many releases; agents dont have agency
+- loops are automated
+- real experience is required for : understanding what to build, what is possible, trade offs, characteristics, what matters, what will work, trade-offs, security, performant
+- only the typing of code has faded away 
+- beep in the boxes (old microsoft paper - javscript - can listen through microphones of our devices)
+- games - html, three.js - mobile friendly game  
+- steven strogatz - https://www.stevenstrogatz.com/ - big math - https://www.stevenstrogatz.com/books/big-math-the-hidden-codes-that-run-our-world
+- compares ignoring model flaws to the Challenger O-ring disaster
+  - the lethal trifecta — combining private data, untrusted inputs, and external communication — will inevitably cause a catastrophic breach
 ** lisp in the age of ai - cameron barre - krisa jenkins
 *** trivia 
 - source: https://youtu.be/WhXPEmdNRpA?si=IDxsN02m0zGPD7-L
@@ -145,6 +162,7 @@
 - https://github.com/sirupsen/napkin-math
 - https://github.com/obra/superpowers
 - https://github.com/mattpocock/skills
+- https://github.com/backnotprop/pstack
 - https://github.com/multica-ai/andrej-karpathy-skills
 - https://github.com/addyosmani/agent-skills
 - https://github.com/garrytan/gstack
