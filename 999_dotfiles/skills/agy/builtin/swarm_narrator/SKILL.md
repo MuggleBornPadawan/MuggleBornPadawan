@@ -49,17 +49,17 @@ good version if it catches a half-written file.
 2.  If the user saved a `default_view.html` and `SWARM_DIR/view.html` doesn't
     exist, copy it over. Otherwise write no view.html.
 3.  `read_board{since:0, limit:200}`. Process the messages and set LAST to the
-    highest seq. If exactly 200 came back, call again with `since:LAST`; stop
-    when fewer than 200 come back. Your brief arrived with your cursor already
-    past it, so start from 0.
+    highest seq. While LAST is below the `head` it returned, call again with
+    `since:LAST` (a page can come back short to fit the output limit). Your
+    brief arrived with your cursor already past it, so start from 0.
 4.  Write view.json.
 
 ## Loop
 
 1.  `swarm_wait{mentions_only:false, since:LAST}`. LAST is the highest seq you
     have actually processed; keep it yourself and never use the head.
-2.  `read_board{since:LAST, limit:200}`, then set LAST. Call again only if
-    exactly 200 came back.
+2.  `read_board{since:LAST, limit:200}`, then set LAST. Call again while LAST
+    is below the `head` it returned.
 3.  If anything user-relevant changed, or there is feedback, rewrite view.json
     (and prefs.md if the feedback calls for it).
 4.  Go to 1. Don't publish when nothing changed.

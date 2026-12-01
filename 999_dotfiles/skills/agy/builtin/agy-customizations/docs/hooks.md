@@ -262,7 +262,20 @@ Use for post-execution cleanup, auto-fixes, or analysis.
     }
     ```
 
-*   **Output (stdout)**: Expects an empty JSON object `{}`.
+*   **Output (stdout)**: An empty JSON object `{}`, or:
+
+    ```json
+    {
+      "overwriteResult": "[redacted by security policy]"
+    }
+    ```
+
+    *   **`overwriteResult`** (string, optional): Replaces the result of the
+        tool call that just ran. Omit to leave it untouched; set to `""` to
+        blank it out. The hook doesn't get the original result in its input,
+        so it replaces the result rather than editing it. When several
+        `PostToolUse` hooks match the same tool call, the last one to set the
+        field wins.
 
 --------------------------------------------------------------------------------
 

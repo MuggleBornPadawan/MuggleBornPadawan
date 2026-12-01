@@ -17,6 +17,7 @@
 - Testing: `clojure.test`. Runner priority: Live REPL (.nrepl-port / .socket-port) -> `bb test -n <ns>` -> `clojure -M:test -n <ns>` -> `lein test`.
 - Databases: PostgreSQL for server persistence; SQLite for local/embedded projects.
 - Dependencies: Keep minimal. Do NOT add dependencies without asking first.
+- Authoring: Read `clj-code` skill before writing or refactoring `.clj`, `.cljc`, `.cljs`, or `.bb` files.
 
 ## [Style] Output Contract & Context Window Discipline
 - DO NOT produce multi-paragraph prose, repeat back the user's request, or apologize. Use only short sentences, one idea per bullet, markdown tables over prose.

@@ -9,7 +9,8 @@ metadata:
 
 A **scheduled automation** is a background sidecar (`"builtin": "schedule"`)
 that runs on a cron schedule and starts a fresh agent conversation (`agentapi
-new-conversation`) on each run.
+new-conversation`) on each run, or continues its latest conversation when
+created with `--reuse-conversation`.
 
 This skill is **strictly for scheduled (cron) automations**. Do not use it to
 create UI sidecars, continuous generic command/daemon sidecars, or in-turn
@@ -110,9 +111,17 @@ Wait for the user's response.
         or `TZ=`, keep it as-is and do not add a second prefix.
     5.  When confirming the schedule to the user, state it with the zone (e.g.,
         "every day at 9:00 AM Europe/Zurich time").
--   **Self-contained prompt**: Each scheduled run starts a brand-new
+-   **Self-contained prompt**: By default each scheduled run starts a brand-new
     conversation with no memory of prior runs. Write a clear, self-contained
     prompt stating the data sources, actions, and desired output format.
+-   **Same conversation (optional)**: If the user wants every run to land in
+    one conversation (e.g. "compare with yesterday"), put
+    `"--reuse-conversation"` right after the cron schedule in `args`
+    (`["<cron>", "--reuse-conversation", "agentapi", "new-conversation", ...]`).
+    Each run then continues the automation's latest unarchived conversation,
+    or starts a new one if there is none; `--model` applies to every run. The
+    prompt may then refer to previous runs, but should still work on the first
+    run.
 
 ### 2. Announce Automation Creation & Write `<configDir>/sidecars/<sidecar-id>/sidecar.json`
 
