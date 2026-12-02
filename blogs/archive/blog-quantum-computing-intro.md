@@ -1,12 +1,12 @@
 ---
 title: "Why Quantum Computers Still Can't Beat Your Laptop"
-published: false
+published: true
 description: "Quantum computing without the hype: how interference works, why error correction matters, what's realistic by 2033, and why cryptography shifts now."
 tags: quantumcomputing, technology, cryptography, science
 series:
-cover_image:
-canonical_url:
-devto_id:
+cover_image: "https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/5tp9fx6ewg2ejne9dt5m.png"
+canonical_url: "https://dev.to/ganesh_rajendran_art/why-quantum-computers-still-cant-beat-your-laptop-31b4"
+devto_id: 5169832
 ---
 
 Every few months, a headline announces a quantum computer solved a calculation in minutes that would take the world's fastest supercomputer ten thousand years. Weeks later, you hear almost nothing else about it. No bank switches its infrastructure. No logistics company reroutes its trucks. Your laptop remains untouched.
