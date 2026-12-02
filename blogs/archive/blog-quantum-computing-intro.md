@@ -1,7 +1,7 @@
 ---
 title: "Why Quantum Computers Still Can't Beat Your Laptop"
 published: false
-description: "Quantum computing without the hype: how interference works, why error correction matters, what's realistic by 2033, and why encryption shifts now."
+description: "Quantum computing without the hype: how interference works, why error correction matters, what's realistic by 2033, and why cryptography shifts now."
 tags: quantumcomputing, technology, cryptography, science
 series:
 cover_image:
@@ -174,13 +174,15 @@ For most builders, the practical takeaway is straightforward: stay skeptical of 
 
 ## References
 
-1. **Google Quantum AI and Collaborators (2024).** "Quantum error correction below the surface code threshold." *Nature*. [nature.com](https://www.nature.com/articles/s41586-024-08449-y)
-2. **Quantinuum et al. (2026).** "Quantum error correction well below the color code threshold." [arXiv:2610.24077](https://arxiv.org/abs/2610.24077)
-3. **Dalzell, A. M., et al. (2023).** "Quantum algorithms: A survey of applications and end-to-end complexities." [arXiv:2310.03011](https://arxiv.org/abs/2310.03011)
-4. **Tang, E. (2023).** *Quantum Machine Learning Without Any Quantum.* University of Washington PhD thesis. [ewintang.com](https://ewintang.com/assets/tang_thesis.pdf)
-5. **Gidney, C. (2025).** "How to factor 2048 bit RSA integers with less than a million noisy qubits." [arXiv:2505.15917](https://arxiv.org/abs/2505.15917)
-6. **NIST (2026).** *Transition to Post-Quantum Cryptography Standards* (NIST IR 8547, final). [csrc.nist.gov](https://csrc.nist.gov/pubs/ir/8547/final)
-7. **DARPA.** *Quantum Benchmarking Initiative (QBI).* [darpa.mil](https://www.darpa.mil/research/programs/quantum-benchmarking-initiative)
+1. **Google Quantum AI and Collaborators (2024).** "Quantum error correction below the surface code threshold." *Nature*. [nature.com](https://www.nature.com/articles/s41586-024-08449-y) *(Superconducting demonstration)*
+2. **Quantinuum et al. (2026).** "Quantum error correction well below the color code threshold." [arXiv:2610.24077](https://arxiv.org/abs/2610.24077) *(Trapped-ion demonstration)*
+3. **Atom Computing and Collaborators (2026).** "Quantum error correction with the toric code." [arXiv:2606.04079](https://arxiv.org/abs/2606.04079) *(Neutral-atom demonstration)*
+4. **Dalzell, A. M., et al. (2023).** "Quantum algorithms: A survey of applications and end-to-end complexities." [arXiv:2310.03011](https://arxiv.org/abs/2310.03011)
+5. **Tang, E. (2023).** *Quantum Machine Learning Without Any Quantum.* University of Washington PhD thesis. [ewintang.com](https://ewintang.com/assets/tang_thesis.pdf)
+6. **University of Science and Technology of China (USTC) (2025).** "Zuchongzhi-3: A 105-Qubit Superconducting Quantum Processor with 10¹⁵ times Speedup in Circuit Sampling." [en.ustc.edu.cn](https://en.ustc.edu.cn/info/1007/5015.htm) *(Documents the 2023 14-second classical GPU simulation of Google's 2019 Sycamore task)*
+7. **Gidney, C. (2025).** "How to factor 2048 bit RSA integers with less than a million noisy qubits." [arXiv:2505.15917](https://arxiv.org/abs/2505.15917)
+8. **NIST (2024–2026).** Federal Information Processing Standards (FIPS) 203, 204, and 205 ([FIPS 203](https://csrc.nist.gov/pubs/fips/203/final)) and *Transition to Post-Quantum Cryptography Standards* (NIST IR 8547, final). [csrc.nist.gov](https://csrc.nist.gov/pubs/ir/8547/final)
+9. **DARPA.** *Quantum Benchmarking Initiative (QBI).* [darpa.mil](https://www.darpa.mil/research/programs/quantum-benchmarking-initiative)
 
 ---
 
