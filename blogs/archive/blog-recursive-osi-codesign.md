@@ -52,9 +52,9 @@ Normal hardware companies ship sequential product generations driven by human in
 This mechanism extends the closed loop laid out in [*The Self-Healing Code Thesis: AI and the Next 10 Years*](https://dev.to/ganesh_rajendran_art/the-self-healing-code-thesis-compilers-ai-and-the-next-10-years-of-software-49ml) from single-binary compiler passes to an entire multi-form-factor technology stack:
 
 1. **Fleet Telemetry (L1–L7):** Edge devices log physical signal-to-noise ratio (SNR), wake-window misses, and framing retries. Datacenter clusters log Priority Flow Control (PFC) pause storms, Explicit Congestion Notification (ECN) marks, tail latency, and memory-copy stalls.
-2. **AI Co-Designers:** Domain-specific models and reinforcement learning (RL) agents translate those bottlenecks into concrete architectural proposals for Generation $N+1$: tighter arithmetic circuits and Register-Transfer Level (RTL) blocks at Layer 1, programmable packet pipelines at Layers 2–3, congestion controllers at Layer 4, zero-copy wire formats at Layer 6, and shard planners at Layer 7.
+2. **AI Co-Designers:** Domain-specific models and reinforcement learning (RL) agents translate those bottlenecks into concrete architectural proposals for Generation N+1: tighter arithmetic circuits and Register-Transfer Level (RTL) blocks at Layer 1, programmable packet pipelines at Layers 2–3, congestion controllers at Layer 4, zero-copy wire formats at Layer 6, and shard planners at Layer 7.
 3. **Formal Verification & Digital Twins:** Hallucinating a sorting comparator in software triggers an incident. Hallucinating a silicon erratum or a PFC deadlock wastes tens of millions of dollars on tape-outs or bricks millions of field sensors sleeping on multi-hour timers. Satisfiability Modulo Theories (SMT) solvers, RTL model checkers, proof assistants like Lean 4 (explored in [*Proving What AI Generates: Lean 4 Inside Clojure*](https://dev.to/ganesh_rajendran_art/proving-what-ai-generates-running-formally-verified-lean-4-inside-clojure-services-3hip)), and cycle-accurate network digital twins reject unsafe proposals before silicon fabrication or firmware flash.
-4. **Compute-to-Design Compounding:** Generation $N+1$ ships faster accelerators, lower-latency interconnects, and cleaner zero-copy pipelines—giving the company's R&D cluster more simulation and training throughput to design Generation $N+2$.
+4. **Compute-to-Design Compounding:** Generation N+1 ships faster accelerators, lower-latency interconnects, and cleaner zero-copy pipelines—giving the company's R&D cluster more simulation and training throughput to design Generation N+2.
 
 ```mermaid
 flowchart LR
@@ -67,7 +67,9 @@ flowchart LR
     D -->|"Next-gen telemetry"| F
 ```
 
-That flywheel explains why **slow vertical co-design** outperforms pure runtime tuning alone. You cannot update silicon lithography or antenna geometry over an HTTP endpoint on Tuesday afternoon. You *can* ensure that every Tuesday's cross-layer telemetry shapes next year's baseband radio, Data Processing Unit (DPU), OS kernel bypass, and distributed runtime—and that those upgrades compound across every form factor you ship.
+*Text fallback: Fleet → Telemetry Store → AI Co-Designers → Verification Gate → Fleet Rollout → (stronger compute feeds back to Co-Designers; new telemetry feeds back to Fleet).*
+
+That flywheel explains why **slow-cycle vertical co-design** outperforms pure runtime tuning alone. You cannot update silicon lithography or antenna geometry over an HTTP endpoint on Tuesday afternoon. You *can* ensure that every Tuesday's cross-layer telemetry shapes next year's baseband radio, Data Processing Unit (DPU), OS kernel bypass, and distributed runtime—and that those upgrades compound across every form factor you ship.
 
 ---
 
@@ -92,7 +94,7 @@ Vertical co-designers attack Layer 1 directly with AI and cross-layer constraint
 Using a simplified 250 bps LoRaWAN Data Rate 0 (DR0) payload-airtime model (excluding physical preamble symbols), tightening Layer 6/Layer 3 overhead from an 89-byte IPv6+UDP+JSON payload (split across two frames with ~13-byte Medium Access Control (MAC) headers = 115 bytes) down to a co-designed 8-byte binary frame (21 wire bytes) cuts airtime by 5.5× and extends battery life from **1.1 years to 5.0 years**:
 
 ```clojure
-;; Run: bb l1_airtime_budget.bb
+;; Snippet: run with bb
 (let [dr0-bps 250.0, tx-ma 120.0, sleep-ua 5.0
       battery-mah 1200.0, msgs-per-day 24.0
       calc-days (fn [wire-bytes]
@@ -121,7 +123,7 @@ Co-designed 21B (1 frm): {:airtime-ms 672, :mah-day 0.658, :life-years 5.0}
 [RFC 8200](https://www.rfc-editor.org/info/rfc8200) mandates a **1280-octet minimum Maximum Transmission Unit (MTU)** for any IPv6 link. Real-world edge form factors fall an order of magnitude below that floor:
 - **Classical CAN / CAN FD (ISO 11898-1):** Layer 1 and Layer 2 only—**8-byte** classical payload, **64-byte** CAN FD payload.
 - **BLE ATT/GATT:** Runs over L2CAP fixed channel `0x0004` with a mandatory **23-octet default `ATT_MTU`** (**20 bytes** usable payload after the 3-byte ATT header), optionally negotiated up to 517 bytes.
-- **LoRaWAN ([RFC 8376](https://www.rfc-editor.org/info/rfc8376) / [RFC 9011](https://www.rfc-editor.org/info/rfc9011)):** Application payload drops to **51 bytes** at DR0.
+- **LoRaWAN ([RFC 8376](https://www.rfc-editor.org/info/rfc8376) / [RFC 9011](https://www.rfc-editor.org/info/rfc9011)):** Application payload drops to **51 bytes** at DR0 (EU868).
 - **IEEE 802.15.4 ([RFC 4944](https://www.rfc-editor.org/info/rfc4944)):** Maximum physical frame size is **127 bytes** (~81 bytes usable after MAC and 128-bit Advanced Encryption Standard (AES) Counter with Cipher Block Chaining Message Authentication Code (CCM) headers, written `AES-CCM-128`).
 
 At the parallel compute pole, the opposite Layer 2 crisis strikes. Standard Ethernet drops packets on microburst congestion. Because RDMA transport verbs rely on Go-Back-N retransmission, even tiny loss collapses GPU utilization. **RoCEv2** therefore couples Layer 4 RDMA to Layer 2 **IEEE 802.1Qbb Priority Flow Control (PFC)** and **Explicit Congestion Notification (ECN)** / Data Center Quantized Congestion Notification (DCQCN) pause thresholds across leaf-spine switches.
@@ -135,7 +137,7 @@ Horizontal builders bolt legacy buses onto modern workloads or buy generic top-o
 This C11 program contrasts an 89-byte naive IPv6+UDP+JSON reading against a packed 8-byte binary frame (`EdgeFrame8B` with an 8-bit Cyclic Redundancy Check (CRC), `CRC-8`) across five real Layer 2 MTU limits:
 
 ```c
-// Compile & run: gcc -std=c11 -Wall -Wextra -Werror l1_l2_mtu_budget.c -o mtu && ./mtu
+// Snippet: compile with gcc -std=c11
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -165,7 +167,7 @@ int main(void) {
     frame.crc8 = crc8_maxim((const uint8_t *)&frame, sizeof(frame) - 1);
 
     const size_t limits[] = {8, 20, 51, 81, 1280};
-    const char *links[]   = {"CAN 2.0", "BLE ATT (def)", "LoRaWAN DR0", "802.15.4 usable", "IPv6 min MTU"};
+    const char *links[]   = {"CAN 2.0", "BLE ATT (def)", "LoRaWAN DR0 EU", "802.15.4 usable", "IPv6 min MTU"};
 
     printf("Naive IPv6+UDP+JSON: %zu bytes | Co-designed binary: %zu bytes\n",
            naive_ip_bytes, sizeof(frame));
@@ -173,7 +175,7 @@ int main(void) {
         size_t frags = (naive_ip_bytes + limits[i] - 1) / limits[i];
         printf("%-16s (%4zuB): naive=%zu frag(s), co-designed=%s\n",
                links[i], limits[i], frags,
-               sizeof(frame) <= limits[i] ? "1 frame (0 frags)" : "exceeds MTU");
+               sizeof(frame) <= limits[i] ? "fits: 1 frame" : "exceeds MTU");
     }
     return 0;
 }
@@ -182,11 +184,11 @@ int main(void) {
 Verified output (`gcc 12.2.0`):
 ```text
 Naive IPv6+UDP+JSON: 89 bytes | Co-designed binary: 8 bytes
-CAN 2.0          (   8B): naive=12 frag(s), co-designed=1 frame (0 frags)
-BLE ATT (def)    (  20B): naive=5 frag(s), co-designed=1 frame (0 frags)
-LoRaWAN DR0      (  51B): naive=2 frag(s), co-designed=1 frame (0 frags)
-802.15.4 usable  (  81B): naive=2 frag(s), co-designed=1 frame (0 frags)
-IPv6 min MTU     (1280B): naive=1 frag(s), co-designed=1 frame (0 frags)
+CAN 2.0          (   8B): naive=12 frag(s), co-designed=fits: 1 frame
+BLE ATT (def)    (  20B): naive=5 frag(s), co-designed=fits: 1 frame
+LoRaWAN DR0 EU   ( 51B): naive=2 frag(s), co-designed=fits: 1 frame
+802.15.4 usable  (  81B): naive=2 frag(s), co-designed=fits: 1 frame
+IPv6 min MTU     (1280B): naive=1 frag(s), co-designed=fits: 1 frame
 ```
 
 ---
@@ -196,7 +198,7 @@ IPv6 min MTU     (1280B): naive=1 frag(s), co-designed=1 frame (0 frags)
 #### Cross-Layer Physics & Standards
 Between Layer 2 and Layer 3 sits the **adaptation sublayer**—proof that clean OSI abstractions require explicit cross-layer bridges across incompatible form factors:
 - **6LoWPAN ([RFC 4944](https://www.rfc-editor.org/info/rfc4944) & [RFC 6282](https://www.rfc-editor.org/info/rfc6282)):** Bridges the ~10× gap between IPv6 (1280B minimum MTU) and IEEE 802.15.4 (127B frame) via fragmentation and IP Header Compression (IPHC), shrinking a **40-byte IPv6 header** down to **2 bytes** and an **8-byte UDP header** down to **3–4 bytes**.
-- **Static Context Header Compression (SCHC, [RFC 8724](https://www.rfc-editor.org/info/rfc8724) & [RFC 9011](https://www.rfc-editor.org/info/rfc9011)):** Compresses static IPv6/UDP/CoAP header fields via shared context tables so packets fit inside **51-byte LoRaWAN DR0** payloads.
+- **Static Context Header Compression (SCHC, [RFC 8724](https://www.rfc-editor.org/info/rfc8724) & [RFC 9011](https://www.rfc-editor.org/info/rfc9011)):** Compresses static IPv6/UDP/CoAP header fields via shared context tables so packets fit inside **51-byte LoRaWAN DR0 (EU868)** payloads.
 - **RPL Mesh Routing ([RFC 6550](https://www.rfc-editor.org/info/rfc6550)):** Builds Destination-Oriented Directed Acyclic Graphs (DODAGs) optimizing for link loss, battery budget, and latency instead of minimum hop count.
 - **Matter IPv6 Narrow Waist:** The Connectivity Standards Alliance (CSA) Matter specification places **IPv6** at Layer 3 across Ethernet, Wi-Fi, and Thread (IEEE 802.15.4 via Thread Border Routers), reserving Layer 2 BLE strictly for commissioning.
 
@@ -209,7 +211,7 @@ When horizontal teams deploy static ECMP hashing over giant, long-lived AI tenso
 This C11 snippet maps `(QueuePair, tensor_shard)` identifiers into ephemeral RoCEv2 UDP source ports (`0xC000–0xFFFF`) so Layer 3 ECMP spine switches distribute 64 parallel shards cleanly across eight links:
 
 ```c
-// Compile & run: gcc -std=c11 -Wall -Wextra -Werror l3_rocev2_ecmp.c -o ecmp && ./ecmp
+// Snippet: compile with gcc -std=c11
 #include <stdint.h>
 #include <stdio.h>
 
@@ -269,7 +271,7 @@ Even modern managed runtimes lag behind Layer 4 evolution unless co-designed exp
 This verified Babashka snippet demonstrates connection migration across changing source 4-tuples using virtual threads (`Executors/newVirtualThreadPerTaskExecutor`): two separate client UDP sockets (`wifi` and `cell`, simulating a Wi-Fi-to-5G handoff) update the same server session seamlessly because identity binds to `"cid-7f9a"`, not the source port:
 
 ```clojure
-;; Run: bb l4_cid_migration.bb
+;; Snippet: run with bb (explicit CID migration over UDP)
 (import '[java.net DatagramPacket DatagramSocket InetAddress]
         '[java.util.concurrent Executors])
 
@@ -306,6 +308,8 @@ Verified output (`bb v1.13.223`):
 Migrated CID session: {cid-7f9a {:state :active, :bytes 34, :last-peer /127.0.0.1:40645}}
 ```
 
+*Note: `:last-peer` port varies per run.*
+
 ---
 
 ### 3.5 Layer 5 (Session): Decoupling Dialogue Lifetime from Link Lifetime
@@ -313,7 +317,7 @@ Migrated CID session: {cid-7f9a {:state :active, :bytes 34, :last-peer /127.0.0.
 #### Cross-Layer Physics & Standards
 When Layer 4 links flap or nodes sleep, Layer 5 must hold dialogue and security state independently:
 - **Brokered Session Persistence (Organization for the Advancement of Structured Information Standards (OASIS) MQTT v5.0):** Splits MQTT 3.1.1's binary `Clean Session` flag into **`Clean Start`** (`0` resumes prior state) and **`Session Expiry Interval`** (a 4-byte unsigned integer in seconds up to `0xFFFFFFFF`), allowing brokers to queue Quality of Service (QoS) 1/2 commands while edge sensors sleep.
-- **Fast & Roaming Cryptographic Resumption:** **TLS 1.3 ([RFC 8446](https://www.rfc-editor.org/info/rfc8446))** cuts wake-up round trips via Pre-Shared Key (PSK) resumption and zero Round-Trip Time (RTT) (`0-RTT`) early data. **DTLS 1.2 Connection ID ([RFC 9146](https://www.rfc-editor.org/info/rfc9146))** embeds an explicit CID inside the DTLS record header so constrained datagram sessions survive NAT rebinding.
+- **Fast & Roaming Cryptographic Resumption:** **TLS 1.3 ([RFC 8446](https://www.rfc-editor.org/info/rfc8446))** cuts wake-up round trips via Pre-Shared Key (PSK) resumption and zero Round-Trip Time (RTT) (`0-RTT`) early data. **DTLS 1.2 Connection ID ([RFC 9146](https://www.rfc-editor.org/info/rfc9146); see also [RFC 9147](https://www.rfc-editor.org/info/rfc9147) for DTLS 1.3)** embeds an explicit CID inside the DTLS record header so constrained datagram sessions survive NAT rebinding.
 - **Matter Session Separation:** Separates Password-Authenticated Session Establishment (PASE) during device onboarding from Certificate-Authenticated Session Establishment (CASE) for operational traffic.
 - **Cluster Worker Leases:** On GPU clusters, TCP half-open sockets fail to detect partitioned workers fast enough; orchestrators enforce monotonic epoch-fenced leases to stop split-brain parameter updates.
 
@@ -324,7 +328,7 @@ Horizontal deployments rebuild security tunnels per hop and leak transient sessi
 This self-contained Babashka sketch models atomic compare-and-swap (`atom`) fencing: stale partitioned GPU workers presenting old epochs or expired leases are deterministically rejected, while sleepy edge nodes receive buffered downlink reconfigurations across sleep cycles:
 
 ```clojure
-;; Run: bb l5_lease_fencing.bb
+;; Snippet: run with bb (epoch-fenced leases)
 (def cluster-state
   (atom {:workers {:gpu-01 {:epoch 4 :lease-until 1050}}
          :edge-queues {"sensor-a" {:clean-start false :expiry-s 86400 :pending []}}}))
@@ -377,7 +381,7 @@ A tiered orchestrator keeps **95% of routing, schema validation, lease coordinat
 Compiled and run on OpenJDK 25.0.5.1 LTS, this sketch allocates a 64-byte cache-aligned off-heap column segment via JEP 454 `Arena.ofConfined()`, enforces `ByteOrder.LITTLE_ENDIAN` explicitly, and proves the default `ByteBuffer` `BIG_ENDIAN` trap:
 
 ```java
-// Compile & run: javac ZeroCopyArrowProbe.java && java ZeroCopyArrowProbe
+// Snippet: compile with javac, run with java
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
@@ -432,7 +436,7 @@ Classic web abstractions leak lower layers by design. Clojure's [Ring `SPEC.md`]
 Using `cognitect.transit` for compact typed Clojure serialization and JDK virtual threads (`JEP 444`), this Babashka orchestrator fans out three sharded `Ticket` requests concurrently—mirroring how an Arrow Flight coordinator bypasses single-stream bottlenecks:
 
 ```clojure
-;; Run: bb l6_l7_orchestrator.bb
+;; Snippet: run with bb (Transit + virtual threads)
 (require '[cognitect.transit :as transit])
 (import '[java.io ByteArrayOutputStream]
         '[java.nio ByteBuffer ByteOrder]
@@ -522,7 +526,7 @@ The compounding winners of the next decade will build one continuous machine: **
 6. **IETF RFC 6550** — Winter, T. et al., *RPL: IPv6 Routing Protocol for Low-Power and Lossy Networks*, 2012. [rfc-editor.org/info/rfc6550](https://www.rfc-editor.org/info/rfc6550)
 7. **IETF RFC 8376, RFC 8724 & RFC 9011** — *Low-Power Wide Area Network (LPWAN) Overview* and *Static Context Header Compression (SCHC) over LoRaWAN*. [rfc-editor.org/info/rfc8724](https://www.rfc-editor.org/info/rfc8724)
 8. **IETF RFC 9000** — Iyengar, J. & Thomson, M., *QUIC: A UDP-Based Multiplexed and Secure Transport*, 2021. [rfc-editor.org/info/rfc9000](https://www.rfc-editor.org/info/rfc9000)
-9. **IETF RFC 8446 & RFC 9146** — Rescorla, E., *TLS 1.3*; Rescorla, E. et al., *Connection Identifier for DTLS 1.2*. [rfc-editor.org/info/rfc8446](https://www.rfc-editor.org/info/rfc8446) | [rfc-editor.org/info/rfc9146](https://www.rfc-editor.org/info/rfc9146)
+9. **IETF RFC 8446, RFC 9146 & RFC 9147** — Rescorla, E., *TLS 1.3*; Rescorla, E. et al., *Connection Identifier for DTLS 1.2*; Tschofenig, H. et al., *DTLS 1.3*. [rfc-editor.org/info/rfc8446](https://www.rfc-editor.org/info/rfc8446) | [rfc-editor.org/info/rfc9146](https://www.rfc-editor.org/info/rfc9146) | [rfc-editor.org/info/rfc9147](https://www.rfc-editor.org/info/rfc9147)
 10. **IETF RFC 7252, RFC 8949 & RFC 8613** — *CoAP*, *CBOR*, and *OSCORE (Object Security for Constrained RESTful Environments)*. [rfc-editor.org/info/rfc8949](https://www.rfc-editor.org/info/rfc8949) | [rfc-editor.org/info/rfc8613](https://www.rfc-editor.org/info/rfc8613)
 11. **Apache Arrow Flight** — High-performance columnar data transport over gRPC and Arrow IPC. [arrow.apache.org/docs/format/Flight.html](https://arrow.apache.org/docs/format/Flight.html)
 12. **OpenJDK JEPs 444, 454 & 517** — *Virtual Threads* (JDK 21), *Foreign Function & Memory API* (JDK 22), and *HTTP/3 for the HTTP Client API* (JDK 26). [openjdk.org/jeps/444](https://openjdk.org/jeps/444) | [openjdk.org/jeps/454](https://openjdk.org/jeps/454) | [openjdk.org/jeps/517](https://openjdk.org/jeps/517)
