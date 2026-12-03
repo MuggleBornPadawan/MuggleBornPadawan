@@ -1,7 +1,7 @@
 {
   "colorScheme": "colorblind-friendly dark",
   "editor": "emacs -nw",
-  "model": "Gemini 4 Hydrogen (XHigh)",
+  "model": "Gemini 4 Hydrogen (Low)",
   "permissions": {
     "allow": [
       "command(pass)",
