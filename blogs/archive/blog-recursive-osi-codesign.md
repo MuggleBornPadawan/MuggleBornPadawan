@@ -1,12 +1,12 @@
 ---
-title: "The Co-Design Flywheel: Recursive AI Across All 7 OSI Layers"
-published: false
+title: "The Co-Design Flywheel: Recursive AI Across All Seven OSI Layers"
+published: true
 description: "How AI co-design across hardware, networking, and software architecture beats horizontal stacks from IoT sensors to RoCEv2 GPU clusters."
 tags: ai, architecture, hardware, networking
 series:
 cover_image:
 canonical_url:
-devto_id:
+devto_id: 5173061
 ---
 
 > *"People who are really serious about software should make their own hardware."* — Alan Kay
