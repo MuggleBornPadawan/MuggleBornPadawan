@@ -1,7 +1,7 @@
 {
   "colorScheme": "colorblind-friendly dark",
   "editor": "emacs -nw",
-  "model": "Gemini 4 Hydrogen (Medium)",
+  "model": "Gemini 4 Hydrogen (XHigh)",
   "permissions": {
     "allow": [
       "command(pass)",
@@ -41,5 +41,6 @@
     "/home/rgroot/d/d/d",
     "/home/rgroot/MuggleBornPadawan/blogs/archive/references",
     "/home/rgroot/d/repost-forge"
-  ]
+  ],
+  "useG1Credits": true
 }
