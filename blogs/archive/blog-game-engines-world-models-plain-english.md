@@ -1,13 +1,19 @@
 ---
 title: "Game Engines & World Models: How Video Games Teach AI Reality"
-published: false
+published: true
 description: "What do video game developers and AI researchers have in common? A plain-English beginner guide to how game engines became the blueprint for AI world models."
 tags: ai, worldmodels, gamedev, beginners
-series:
-cover_image:
-canonical_url:
-devto_id:
+series: The World Model Series
+cover_image: https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/medscq9imqrl11uysqyl.png
+canonical_url: https://dev.to/ganesh_rajendran_art/game-engines-world-models-how-video-games-teach-ai-reality-9f0
+devto_id: 5196784
 ---
+
+> *This is **Part 4** of a 4-part series on **The World Model Series**:*
+> 1. [Part 1: Why World Models Had to Exist: 80 Years of AI](https://dev.to/ganesh_rajendran_art/why-world-models-had-to-exist-80-years-of-ai-trying-to-understand-reality-42nk)
+> 2. [Part 2: The World Model Trilemma: Pixels, Splats, and Symbolic Physics](https://dev.to/ganesh_rajendran_art/the-world-model-trilemma-pixels-splats-and-symbolic-physics-59ci)
+> 3. [Part 3: Game Engines Were World Models All Along](https://dev.to/ganesh_rajendran_art/game-engines-were-world-models-all-along-1cm4)
+> 4. **Part 4: Game Engines & World Models: How Video Games Teach AI Reality** (this article)
 
 > **TL;DR:** Today's chatbots are brilliant bookworms—they know what *sounds* right, not what physically happens next. Game engines spent nearly 50 years building interactive worlds driven by cause and effect. Now, artificial intelligence (AI) researchers use that same blueprint to build **world models**: mental simulators that let AI rehearse reality before acting.
 
@@ -105,11 +111,11 @@ When AI researchers set out to build world models, real life proved too fragile 
 
 ### 1. DreamerV3 — Practicing *Minecraft* in Its Sleep (2023)
 
-Collecting diamonds in *Minecraft* requires chaining long sequences of crafting steps: chopping trees, crafting tools, digging stone, smelting iron, and surviving caves. In 2023, Google DeepMind unveiled **DreamerV3**. Instead of learning solely by stumbling live in the game, DreamerV3 built a compressed dream-version of *Minecraft* inside memory and practiced *entirely in imagination*. Using one identical setup across more than 150 tasks—from arcade classics to robot control—it became the first AI to mine *Minecraft* diamonds from scratch without human examples.
+Collecting diamonds in *Minecraft* requires chaining long sequences of crafting steps: chopping trees, crafting tools, digging stone, smelting iron, and surviving caves. In 2023, Google DeepMind unveiled **DreamerV3**. Instead of learning solely by stumbling live in the game, DreamerV3 built a compressed dream-version of *Minecraft* inside memory and practiced *entirely in imagination*. Using one identical setup across more than 150 tasks—from arcade classics to robot control—it became the first to collect diamonds in *Minecraft* survival without human data ([DreamerV3](https://arxiv.org/abs/2301.04104)).
 
 ### 2. GameNGen — Running *DOOM* Without Game Code (2024)
 
-In 1993, *DOOM* famously squeezed fast 3D action out of hand-written code. In 2024, researchers at Google Research and Tel Aviv University asked whether an AI could *become* the game engine. After watching an AI player roam *DOOM*, their **GameNGen** model generated live, playable *DOOM* at over 20 frames per second on a single Tensor Processing Unit (TPU)—with **zero original game code running**. Human raters watching side-by-side clips could barely distinguish the neural simulation from the real 1993 game.
+In 1993, *DOOM* famously squeezed fast 3D action out of hand-written code. In 2024, researchers at Google Research and Tel Aviv University asked whether an AI could *become* the game engine. After watching an AI player roam *DOOM*, their **GameNGen** model generated live, playable *DOOM* at over 20 frames per second on a single Tensor Processing Unit (TPU)—with **zero original game code running**. In side-by-side short clips, human raters chose correctly near chance, barely distinguishing the neural simulation from the real 1993 game ([GameNGen](https://arxiv.org/abs/2408.14837)).
 
 ### 3. Genie & Robot Gyms — Images to Safe Practice (2024–2025)
 

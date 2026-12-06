@@ -9,10 +9,11 @@ canonical_url: https://dev.to/ganesh_rajendran_art/the-world-model-trilemma-pixe
 devto_id: 4993516
 ---
 
-> *This is **Part 2** of a 3-part series on **The World Model Series**:*
+> *This is **Part 2** of a 4-part series on **The World Model Series**:*
 > 1. [Part 1: Why World Models Had to Exist: 80 Years of AI](https://dev.to/ganesh_rajendran_art/why-world-models-had-to-exist-80-years-of-ai-trying-to-understand-reality-42nk)
 > 2. **Part 2: The World Model Trilemma: Pixels, Splats, and Symbolic Physics** (this article)
 > 3. [Part 3: Game Engines Were World Models All Along](https://dev.to/ganesh_rajendran_art/game-engines-were-world-models-all-along-1cm4)
+> 4. [Part 4: Game Engines & World Models: How Video Games Teach AI Reality](https://dev.to/ganesh_rajendran_art/game-engines-world-models-how-video-games-teach-ai-reality-9f0)
 >
 > *This is the *what*: pixels vs splats vs symbolic physics.*
 
@@ -348,7 +349,7 @@ Until these boundaries are formalized, engineers must choose their compromises d
 
 ---
 
-**The World Model Series — Part 2 of 2.** Missed the history? Read [Part 1: Why World Models Had to Exist →](https://dev.to/ganesh_rajendran_art/why-world-models-had-to-exist-80-years-of-ai-trying-to-understand-reality-42nk)
+**The World Model Series — Part 2 of 4.** Missed the history? Read [Part 1: Why World Models Had to Exist →](https://dev.to/ganesh_rajendran_art/why-world-models-had-to-exist-80-years-of-ai-trying-to-understand-reality-42nk)
 
 
 ---

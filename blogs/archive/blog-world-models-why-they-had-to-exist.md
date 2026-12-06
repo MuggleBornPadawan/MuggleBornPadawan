@@ -9,10 +9,11 @@ canonical_url: https://dev.to/ganesh_rajendran_art/why-world-models-had-to-exist
 devto_id: 5101895
 ---
 
-> *This is **Part 1** of a 3-part series on **The World Model Series**:*
+> *This is **Part 1** of a 4-part series on **The World Model Series**:*
 > 1. **Part 1: Why World Models Had to Exist: 80 Years of AI** (this article)
 > 2. [Part 2: The World Model Trilemma: Pixels, Splats, and Symbolic Physics](https://dev.to/ganesh_rajendran_art/the-world-model-trilemma-pixels-splats-and-symbolic-physics-59ci)
 > 3. [Part 3: Game Engines Were World Models All Along](https://dev.to/ganesh_rajendran_art/game-engines-were-world-models-all-along-1cm4)
+> 4. [Part 4: Game Engines & World Models: How Video Games Teach AI Reality](https://dev.to/ganesh_rajendran_art/game-engines-world-models-how-video-games-teach-ai-reality-9f0)
 >
 > *This is the *why*: 80 years of AI failing toward World Models.*
 
@@ -287,7 +288,7 @@ Nobody knows yet. That is what makes this the most interesting moment in the his
 
 ---
 
-**The World Model Series — Part 1 of 2.** Next: [Part 2: The World Model Trilemma: Pixels, Splats, and Symbolic Physics →](https://dev.to/ganesh_rajendran_art/the-world-model-trilemma-pixels-splats-and-symbolic-physics-59ci)
+**The World Model Series — Part 1 of 4.** Next: [Part 2: The World Model Trilemma: Pixels, Splats, and Symbolic Physics →](https://dev.to/ganesh_rajendran_art/the-world-model-trilemma-pixels-splats-and-symbolic-physics-59ci)
 
 ---
 
