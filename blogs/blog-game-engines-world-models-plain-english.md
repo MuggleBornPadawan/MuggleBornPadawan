@@ -21,7 +21,7 @@ They can recite poems about falling mugs and quote Newton's laws word for word. 
 
 That is the gap between today's AI chatbots and real-world understanding.
 
-Large Language Models (LLMs) got smart by reading mountains of text. They are the world's fastest **bookworm**: unmatched at guessing the next likely word, but blind to physical consequences.
+Large Language Models (LLMs) got smart by reading mountains of text. They are a tireless **bookworm**: unmatched at guessing the next likely word, but blind to physical consequences.
 
 To handle real life—driving through rain, folding laundry, or handing you that coffee mug—AI needs **mental rehearsal**. It needs to run a quick *"what happens if I do this?"* preview inside its head before moving a muscle.
 
@@ -101,25 +101,25 @@ Put all three pieces side by side, and the landscape becomes clear:
 
 ## Three Moments AI Turned Video Games Into World Models
 
-When AI researchers set out to build world models, real life proved too fragile and expensive—you can't smash ten thousand real plates just to teach a robot how porcelain breaks. So researchers turned to **video games**: repeatable worlds with crisp rules and clear cause-and-effect feedback on every frame.
+When AI researchers set out to build world models, real life proved too fragile and expensive—you can't smash stacks of real plates just to teach a robot how porcelain breaks. So researchers turned to **video games**: repeatable worlds with crisp rules and clear cause-and-effect feedback on every frame.
 
 ### 1. DreamerV3 — Practicing *Minecraft* in Its Sleep (2023)
 
-Collecting diamonds in *Minecraft* requires chaining hundreds of steps: chopping trees, crafting tools, digging stone, smelting iron, and surviving caves. In 2023, Google DeepMind unveiled **DreamerV3**. Instead of learning solely by stumbling live in the game, DreamerV3 built a compressed dream-version of *Minecraft* inside memory and practiced thousands of moves *entirely in imagination*. Using one identical setup across more than 150 tasks—from arcade classics to robot control—it became the first AI to mine *Minecraft* diamonds from scratch without human coaching.
+Collecting diamonds in *Minecraft* requires chaining long sequences of crafting steps: chopping trees, crafting tools, digging stone, smelting iron, and surviving caves. In 2023, Google DeepMind unveiled **DreamerV3**. Instead of learning solely by stumbling live in the game, DreamerV3 built a compressed dream-version of *Minecraft* inside memory and practiced *entirely in imagination*. Using one identical setup across more than 150 tasks—from arcade classics to robot control—it became the first AI to mine *Minecraft* diamonds from scratch without human examples.
 
 ### 2. GameNGen — Running *DOOM* Without Game Code (2024)
 
-In 1993, *DOOM* famously squeezed fast 3D action out of hand-written code. In 2024, researchers at Google Research and Tel Aviv University asked whether an AI could *become* the game engine. After watching an AI player roam *DOOM*, their **GameNGen** model generated live, playable *DOOM* at over 20 frames per second on a single Tensor Processing Unit (TPU)—with **zero original game code running**. Human testers could barely distinguish the neural simulation from the real 1993 game.
+In 1993, *DOOM* famously squeezed fast 3D action out of hand-written code. In 2024, researchers at Google Research and Tel Aviv University asked whether an AI could *become* the game engine. After watching an AI player roam *DOOM*, their **GameNGen** model generated live, playable *DOOM* at over 20 frames per second on a single Tensor Processing Unit (TPU)—with **zero original game code running**. Human raters watching side-by-side clips could barely distinguish the neural simulation from the real 1993 game.
 
-### 3. Genie & Robot Gyms — Sketches to Safe Practice (2024–2025)
+### 3. Genie & Robot Gyms — Images to Safe Practice (2024–2025)
 
-What if an AI only sees raw video with no controller logs? Google DeepMind's **Genie** (2024) watched unlabeled 2D platformer footage, inferred hidden controls on its own, and turned single sketches or photos into playable games; **Genie 2** extended this to 3D scenes. Meanwhile, platforms like **NVIDIA Cosmos** pair world models with 3D game-style simulation so autonomous vehicles and warehouse robots can practice edge cases virtually before entering real streets and homes.
+What if an AI only sees raw video with no controller logs? Google DeepMind's **Genie** (2024) watched unlabeled 2D platformer footage, inferred hidden controls on its own, and turned single starting images into playable games; **Genie 2** extended this to 3D scenes. Meanwhile, platforms like **NVIDIA Cosmos** pair world models with 3D game-style simulation so autonomous vehicles and robotic arms can practice edge cases virtually before operating in the real world.
 
 ---
 
 ## Why This Matters Outside Video Games
 
-* **Safer robots and self-driving cars:** Chatbots live safely behind screens, where mistakes cost a typo. Physical robots and cars operate in your neighborhood. World models give them a virtual gym to fail safely a million times before lifting one real mug.
+* **Safer robots and self-driving cars:** Chatbots live safely behind screens, where a mistake only produces wrong text. Physical robots and cars operate in your neighborhood. World models give them a virtual gym to fail safely over and over before lifting one real mug.
 * **Playable worlds over passive clips:** Creative tools are shifting from fixed videos toward interactive spaces that anyone can sketch and explore.
 * **An honest reality check:** Games cheat for fun. Real water splashes, tangled laundry, and cluttered rooms obey far messier physics than game blocks. Current world models still lose track of hidden objects or drift into physics glitches after a minute or two.
 
@@ -131,7 +131,7 @@ For nearly fifty years, game developers built miniature, predictable universes s
 
 ---
 
-### Want the Deep Engineering Version?
+## Want the Deep Engineering Version?
 
 Read the original technical three-part series for the full history, equations, and system architectures:
 
