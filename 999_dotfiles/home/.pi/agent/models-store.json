@@ -3502,7 +3502,7 @@
     ],
     "lastModified": 1796130352000,
     "etag": "W/\"82d64c8b6acb137c42ddc04d8cca1f26\"",
-    "checkedAt": 1796268673943
+    "checkedAt": 1796543321822
   },
   "opencode-go": {
     "models": [
@@ -4680,7 +4680,7 @@
     ],
     "lastModified": 1796130354000,
     "etag": "W/\"637368867896570ee90e09bb8e448f92\"",
-    "checkedAt": 1796268673995
+    "checkedAt": 1796543322138
   },
   "google": {
     "models": [
@@ -5700,7 +5700,7 @@
     ],
     "lastModified": 1795526524000,
     "etag": "W/\"430f47cc3730962787ad8f9f5b38734f\"",
-    "checkedAt": 1796268673954
+    "checkedAt": 1796543321834
   },
   "meta": {
     "models": [
@@ -5996,6 +5996,6 @@
     ],
     "lastModified": 1794569973000,
     "etag": "W/\"4734aba09818a066c7f2dca4bb08da6c\"",
-    "checkedAt": 1796268673941
+    "checkedAt": 1796543321537
   }
 }
