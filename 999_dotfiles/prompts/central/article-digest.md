@@ -6,34 +6,46 @@ argument-hint: "[url|file|topic]"
 
 # Prompt: article-digest
 
-Digest `{{ARGS}}` in a single pass and save `<slug>-digest.md` in `pwd`.
+Input: `{{ARGS}}`
+Output file: `./<slug>-digest.md` (in `pwd`, `<slug>` = lowercase kebab-case, 2–5 words).
 
-## 1. Study Source
-- **URL:** Fetch/search via web tools.
-- **File:** Read via file-reading tool.
-- **Topic/Text:** Synthesize directly.
-- Extract **Metadata** (Title, Publication/Source, Author, Date, URL/Path) and a concise **Key Themes & Takeaways** markdown table.
+## 1. Ingest Source
+- If `{{ARGS}}` is empty: stop and ask for `[url|file|topic]`.
+- URL: fetch/search via web tools. If paywalled or truncated, record only observed facts; never extrapolate missing sections.
+- File: read via file-reading tool.
+- Topic/text: synthesize directly.
+- Extract:
+  - `Metadata`: Title, Source/Publication, Author(s), Date, URL/Path.
+  - `Themes`: Markdown table (`Dimension | Key Points`) with 3–6 rows.
 
-## 2. Visual Prompts (Text-Only)
-Produce ready-to-use image-generation prompts with an **adaptive aesthetic** (palette, typography, illustration style) matched to the topic's domain.
+## 2. Generate Visual Prompts (Text-Only)
+Select palette, typography, and illustration style matching the source domain. Do not invoke image-generation tools.
 
-1. **Primary — Vertical Infographic Prompt:** Title, subtitle, 4–5 structured visual sections mapped to the key themes, color palette, typography, and source footer.
-2. **Alternates (1–2 best-fit for social engagement):** Pick the 1–2 formats that best fit the material:
-   - **Carousel Deck (4–5 slides):** Best for multi-pillar frameworks, step-by-step lessons, or listicles (LinkedIn/Instagram).
-   - **Stat / Quote Card:** Best for a single contrarian insight, stark number, or punchy thesis (X/LinkedIn).
-   - **Comparison / Before-vs-After Card:** Best for historical shifts, trade-offs, or old-vs-new models.
-   - **System / Process Diagram:** Best for workflows, architectures, or cause-and-effect loops.
+1. **Primary — Vertical Infographic:**
+   - Must specify: Title, Subtitle, Color Palette, Typography/Style, 4–5 numbered layout sections mapped 1:1 to `Themes`, Source Footer.
+2. **Alternates (select 1–2 highest-engagement formats for this content):**
+   - `Carousel Deck (4–5 slides)`: multi-pillar frameworks, step-by-step lessons, listicles.
+   - `Stat / Quote Card`: single contrarian thesis or stark number.
+   - `Comparison Card`: before-vs-after, historical shift, trade-off.
+   - `System / Process Diagram`: workflows, architectures, feedback loops.
+   - Each alternate prompt must specify: format, aspect ratio, visual layout, exact text copy per panel/slide.
 
-## 3. Social Media Variants
-Write two versions using direct state verbs (`is`, `has`, `uses`). No AI filler ("delve", "crucial", "testament", "pivotal", "leverage", "utilize", "additionally"), no trailing `-ing` fluff, no "not only X but also Y".
+## 3. Generate Social Posts
+Rules:
+- Use direct state verbs (`is`, `has`, `uses`).
+- Ban: `delve`, `crucial`, `testament`, `pivotal`, `leverage`, `utilize`, `additionally`, `seamless`, `robust`, `cutting-edge`.
+- Ban: trailing `-ing` filler clauses; `not only X but also Y`.
 
-- **Short (X / Mastodon):** <= 280 characters. Hook + core insight + source.
-- **Long (LinkedIn):** 60–110 words. Crisp hook + key takeaways + closing question to prompt discussion.
+Formats:
+- **Short (X / Mastodon):** `<= 280` characters. Structure: `[Hook] + [Core insight] + [Source]`.
+- **Long (LinkedIn):** `60–110` words. Structure: `[Hook] + [3–4 bullet or compact takeaways] + [1 closing question]`.
 
-## 4. Save & Output
-1. Derive a short kebab-case `<slug>` from the title/topic.
-2. Write `<slug>-digest.md` in `pwd` containing:
-   - Overview & Key Themes table
-   - Primary Infographic Prompt + Alternate Visual Prompt(s)
-   - Social Media Variants (Short + Long)
-3. Reply concisely with the clickable link to `<slug>-digest.md` and a brief summary of the generated sections.
+## 4. Verification Gate (Required Before Exit)
+Execute all 3 checks; fix failures before final reply:
+1. **Fact Check:** Trace every name, date, number, and claim across `Themes`, `Visual Prompts`, and `Social Posts` back to Step 1 observed source text. Delete or mark `[unverified]` anything unsupported.
+2. **Proofread:** Verify Short post `<= 280` chars, Long post `60–110` words, zero banned tokens, no typos.
+3. **Sanity Check:** Verify `./<slug>-digest.md` exists, is non-empty, and contains all 4 sections (`Overview`, `Key Themes`, `Visual Prompts`, `Social Media Variants`).
+
+## 5. Save & Exit
+- Write `./<slug>-digest.md` with sections: `## Overview`, `## Key Themes`, `## Visual Prompts`, `## Social Media Variants`.
+- Reply with only: clickable link to `./<slug>-digest.md` and pass/fail status of the Step 4 Verification Gate.
