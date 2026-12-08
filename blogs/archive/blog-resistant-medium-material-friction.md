@@ -85,7 +85,7 @@ The *Mānasollāsa*, written by the Western Chalukya king Someshvara III around 
 
 *Nataraja, Chola period, eleventh century, Government Museum, Chennai. Photograph by Richard Mortel, Creative Commons Attribution 2.0, via Wikimedia Commons.*
 
-Bidriware ties metalwork to a patch of ground. Bidar smiths cast vessels in a dark zinc-copper alloy of roughly 16 to 1, engraved silver or brass wire into the surface, and rubbed the heated metal with soil paste from Bidar fort. The potassium nitrate in that soil blackens the zinc-copper base while leaving the silver bright. The craft has a postal address.
+Bidriware ties metalwork to a patch of ground. Bidar smiths cast vessels in a dark zinc-copper alloy of roughly 16:1 zinc-to-copper, engraved silver or brass wire into the surface, and rubbed the heated metal with soil paste from Bidar fort. The potassium nitrate in that soil blackens the zinc-copper base while leaving the silver bright. The craft has a postal address.
 
 At Konark, the thirteenth-century Sun Temple pairs khondalite walls, fine-grained chlorite carvings, and laterite cores. Three stones, three hardnesses, three rates of weathering. The *Shilpa Prakasha* prescribes proportions, but the building also records a material hierarchy: hardest stone for structure, finest stone for detail, cheapest stone for the parts no one sees.
 
@@ -113,13 +113,13 @@ In 1960, Yves Klein registered International Klein Blue (IKB), a pigment suspens
 
 The most important material history is not in museums. It is in villages where the palette is still dug from the ground.
 
-In Hazaribagh, Jharkhand, women paint Sohrai after the harvest and Khovar on bridal chamber walls during marriage season. The colors come from local soils: *dudhi matti*, a kaolin white; *kali matti*, a manganese black; *geru*, a red oxide; *piri matti*, a yellow ochre. In Khovar, the artist lays dark earth over white clay, or white over dark, and scrapes through the top layer with a comb, a finger, or a chewed twig. The image is a cut into the ground, not a layer on top of it. Sohrai-Khovar received a Geographical Indication (GI) tag in May 2020.
+In Hazaribagh, Jharkhand, women paint Sohrai after the harvest and Khovar on bridal chamber walls during marriage season. The colors come from local soils: *dudhi matti*, a kaolin white; *kali matti*, a manganese black; *geru*, a red oxide; *piri matti*, a yellow ochre. In Khovar, the artist lays dark earth over white clay, or white over dark, and scrapes through the top layer with a comb, a finger, or a chewed twig. The image is a cut into the ground, not a layer on top of it. Sohrai-Khovar received a Geographical Indication (GI) tag in May 2020 [16f].
 
 Warli painting in Maharashtra begins with a wall of cow dung and red earth. Women paint ritual *chowk* squares in rice paste mixed with water and natural gum. The white is food. The ground is dung. The painting is temporary by design. In the 1970s, Jivya Soma Mashe began painting daily on paper and canvas with poster colors, encouraged by the artist Bhaskar Kulkarni. His work traveled to *Magiciens de la terre* at the Centre Pompidou in 1989. The grammar survived the substrate change.
 
 In Bastar, Dhokra smiths build a core of termite-hill clay and rice husk, wrap it in wax threads made from beeswax, sal-tree resin (*dhuna*), and oil, and extrude the mixture through a *phichki* press. The wax thread is a drawing in three dimensions. Then the mold is baked, the wax runs out, and molten brass or bell metal takes its place. A Dhokra object is a drawing that survived its own erasure.
 
-Odisha turns ecology into iconography. Lanjia Saura painters apply liquefied rice paste to mud walls primed with red-ochre clay, building *Idital* images of ancestors, horses, agriculture, and sacred enclosures; the tradition received a GI tag in January 2024. Dongria Kondh women embroider *Kapdaganda* shawls with red, green, and yellow triangles that stand for the Niyamgiri hills, a landscape the community has defended against mining; the shawl received a GI tag in January 2024. Gadaba weavers spin *Kerang* from the bast of wild *Calotropis* plants. The plant is a weed. The cloth is an identity.
+Odisha turns ecology into iconography. Lanjia Saura painters apply liquefied rice paste to mud walls primed with red-ochre clay, building *Idital* images of ancestors, horses, agriculture, and sacred enclosures; the tradition received a GI tag in January 2024 [16g]. Dongria Kondh women embroider *Kapdaganda* shawls with red, green, and yellow triangles that stand for the Niyamgiri hills, a landscape the community has defended against mining; the shawl received a GI tag in January 2024 [16g]. Gadaba weavers spin *Kerang* from the bast of wild *Calotropis* plants. The plant is a weed. The cloth is an identity.
 
 In Raghurajpur, Pattachitra painters laminate layered cotton with chalk mixed in wood-apple (*kaitha*) gum or tamarind-seed gum, burnish it smooth, and paint with ground conch shell for white, cinnabar for red, and orpiment for yellow. The palette is mineral and shell, not tube paint. In *Talapatra*, scribes incise palm leaves with an iron stylus and rub lampblack or charcoal mixed with oil into the grooves. The line is incised, not drawn. The image lives in the cut.
 
@@ -171,7 +171,13 @@ Part 3 follows that negotiation onto a different substrate: phosphor, plotter pe
 13. **Marshall, J. (ed.) (1931).** *Mohenjo-daro and the Indus Civilization*, 3 vols. *Dancing Girl* excavated by Ernest Mackay, 1926.
 14. **Srinivasan, S.** Archaeometallurgical studies on Adichanallur high-tin beta-bronze and Kodumanal crucible steel. [National Institute of Advanced Studies](https://www.nias.res.in/).
 15. **Paramasivan, S. (1936–1937).** Micro-chemical studies of the Brihadisvara murals. *Current Science* / Indian Academy of Sciences. [Indian Academy of Sciences](https://www.ias.ac.in/).
-16. **Someshvara III (c. 1129).** *Mānasollāsa*. ***Vishnudharmottara Purana* (c. 5th c.).** *Chitrasutra*. **Vitruvius.** *De Architectura*, Book VII. **Pliny the Elder.** *Naturalis Historia*, Book 35. **Theophilus Presbyter (c. 1100–1120).** *De diversis artibus*.
+16a. **Someshvara III (c. 1129).** *Mānasollāsa* — *madhuchishta vidhana* (lost-wax casting of icons).
+16b. ***Vishnudharmottara Purana* (c. 5th–7th c.).** *Chitrasutra* — *vajralepa* grounds, brushes, and pigments.
+16c. **Vitruvius (c. 30–20 BCE).** *De Architectura*, Book VII — fresco on wet lime plaster.
+16d. **Pliny the Elder (77 Common Era).** *Naturalis Historia*, Book 35 — *colores floridi* vs *colores austeri*.
+16e. **Theophilus Presbyter (c. 1100–1120).** *De diversis artibus* (*Schedula diversarum artium*) — grinding pigments in linseed oil and varnish.
+16f. **Geographical Indications Registry, India.** GI Journal No. 126 — Sohrai-Khovar painting, registered May 2020. [ipindia.gov.in](https://ipindia.gov.in/).
+16g. **Geographical Indications Registry, India.** GI Journal Nos. 181–182 — Lanjia Saura painting and Dongria Kondh *Kapdaganda* shawl, registered January 2024. [ipindia.gov.in](https://ipindia.gov.in/).
 17. **Mukharji, T. N. (1883).** Monghyr field documentation on Indian yellow (*piuri*) for the Royal Botanic Gardens, Kew.
 18. **Rand, J. G. (1841).** "Metal Rolls for Paint," United States Patent No. 2,252.
 19. **Klein, Y. (1960).** Soleau envelope registration for International Klein Blue, *Rhodopas M60A* binder.
