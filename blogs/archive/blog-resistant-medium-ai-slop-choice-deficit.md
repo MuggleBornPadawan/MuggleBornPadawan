@@ -11,7 +11,7 @@ devto_id: 5212531
 
 > *This is **Part 1** of a 4-part series on **The Resistant Medium: Materiality, Code, and Consciousness**:*
 > 1. **Part 1: Why AI Makes Slop: Micro-Choices, Friction, and Authorship** (this article)
-> 2. **Part 2: 100,000 Years of Material Friction: Ochre to Chola Bronze** (draft — `archive/blog-resistant-medium-material-friction.md`)
+> 2. [**Part 2: 100,000 Years of Material Friction: Ochre to Chola Bronze**](https://dev.to/ganesh_rajendran_art/100000-years-of-material-friction-ochre-to-chola-bronze-5b5m)
 > 3. *Part 3: From Oscilloscopes to Latent Space: When Code Was a Canvas (coming later)*
 > 4. *Part 4: Why Your Brain Knows It Is Art: Consciousness and Rasa (coming later)*
 

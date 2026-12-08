@@ -1,12 +1,12 @@
 ---
 title: "100,000 Years of Material Friction: Ochre to Chola Bronze"
-published: false
+published: true
 description: "Global and Indian art history from Blombos ochre and Mehrgarh copper to Odisha Pattachitra and Tamil Kolam: why physical friction builds meaning."
 tags: art, history, india, culture
 series: "The Resistant Medium: Materiality, Code, and Consciousness"
 cover_image:
-canonical_url:
-devto_id:
+canonical_url: https://dev.to/ganesh_rajendran_art/100000-years-of-material-friction-ochre-to-chola-bronze-5b5m
+devto_id: 5212812
 ---
 
 > *This is **Part 2** of a 4-part series on **The Resistant Medium: Materiality, Code, and Consciousness**:*
