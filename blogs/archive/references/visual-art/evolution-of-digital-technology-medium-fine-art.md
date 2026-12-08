@@ -24,7 +24,7 @@ Primary-source synthesis tracing how computing hardware, graphics architectures,
   * **Georg Nees** ran algorithms on a **Zuse Z22** driving a Graphomat flatbed plotter (*Computergrafik*, Stuttgart, Feb 1965).
   * **Frieder Nake** programmed outputs on a **Zuse Z64** Graphomat (Germany, 1965).
   * **A. Michael Noll** programmed an **IBM 7094** to output graphics onto a **Stromberg-Carlson SC-4020** microfilm plotter (Howard Wise Gallery, New York, April 1965).
-* **Bell Labs computer animation (1960s):** **Ken Knowlton** created **BEFLIX**, an early computer animation language turning punched-card input matrices into raster-scan microfilm frames, paired with multimedia artist **Lillian Schwartz** on films such as *Pixillation* (exhibited in MoMA's 1968 *The Machine as Seen at the End of the Mechanical Age*).
+* **Bell Labs computer animation (1960s):** **Ken Knowlton** created **BEFLIX** ("Bell Flicks"), an early computer animation language turning punched-card input matrices into raster-scan microfilm frames. He collaborated with multimedia artist **Lillian Schwartz** on films such as *Pixillation* (1970); Schwartz's kinetic sculpture *Proxima Centauri* appeared in MoMA's 1968 *The Machine as Seen at the End of the Mechanical Age*, and her films later entered MoMA's collection.
 * **Fortran plotters & cybernetic curation (1968):** **Vera Molnár** began writing **Fortran** rules for hardware plotters in Paris (1968), the same year **Jasia Reichardt** curated *Cybernetic Serendipity* at the **ICA London** (1968) bringing plotter graphics, cybernetic sculpture, and algorithmic text into mainstream museum discourse.
 * **Autonomous symbolic AI painting (1971–1973+):** **Harold Cohen** launched **AARON** (publicly exhibited 1973 at SFMoMA; 2024 retrospective at the Whitney Museum), encoding explicit drawing and compositional rules in software driving custom robotic "turtle" plotters.
 
@@ -54,7 +54,7 @@ Primary-source synthesis tracing how computing hardware, graphics architectures,
 ## 3. Net Art, Creative Coding, Hardware Hacks & Web Shaders (1995 – 2013)
 
 * **Browser-native Net Art (1995–1996):** Pioneers including **Jodi.org** and **Olia Lialina** (*My Boyfriend Came Back From the War*, 1996) treated HTML frames, animated GIFs, hypertext links, and browser rendering quirks as direct artistic material, archived and preserved by **Rhizome** (founded 1996).
-* **Digital photographic composites (1999):** **Andreas Gursky** constructed monumental chromogenic prints such as *Rhein II* ([MoMA](https://www.moma.org)) by digitally editing out real-world buildings, power lines, and figures to distill strict horizontal geometry.
+* **Digital photographic composites (1999):** **Andreas Gursky** constructed monumental chromogenic prints such as *Rhein II* (MoMA) by digitally editing out real-world buildings, power lines, and figures to distill strict horizontal geometry.
 * **Hacked hardware & ROM modification (2002):** **Cory Arcangel** rewrote the code inside a 1985 Nintendo Entertainment System (*Super Mario Bros.*) cartridge to strip gameplay and leave only scrolling clouds in *Super Mario Clouds* ([Whitney Museum](https://whitney.org); [coryarcangel.com](https://coryarcangel.com)).
 * **Open-source creative coding toolkits:**
   * **Processing (2001):** Initiated by **Casey Reas** and **Ben Fry** (MIT Media Lab) as an open-source visual programming sketchbook; **Lauren Lee McCarthy** released **p5.js** in **2013** to bring Processing's model directly into browser JavaScript.
@@ -66,10 +66,10 @@ Primary-source synthesis tracing how computing hardware, graphics architectures,
 ## 4. Spatial Sensors, Game Engines & Immersive Environments (1999 – Present)
 
 * **Electromechanical & sensor mirrors (1999):** **Daniel Rozin**'s *Wooden Mirror* ([NYU ITP](https://www.nyu.edu)) links a video camera and computer to 830 motorized square wooden tiles that tilt in real time to reflect viewer silhouettes in shifting wood light and shadow.
-* **Game-engine autonomous simulations (2016+):** **Ian Cheng** built the *Emissaries* trilogy in the **Unity** game engine as continuous, unscripted ecological simulations acquired by [MoMA](https://www.moma.org).
+* **Game-engine autonomous simulations (2016+):** **Ian Cheng** built the *Emissaries* trilogy in the **Unity** game engine as continuous, unscripted ecological simulations acquired by MoMA.
 * **Unreal Engine & AR ecosystems (2019):** **Jakob Kudsk Steensen** builds photogrammetry-derived virtual habitats in **Unreal Engine** and augmented reality, including *The Deep Listener* (2019) at [Serpentine Galleries](https://www.serpentinegalleries.org).
 * **Interactive multi-room projection (2018+):** Tokyo collective **teamLab** opened *teamLab Borderless* (June 2018), routing synchronized real-time projections across interconnected sensor-equipped rooms so light and particle systems react dynamically to visitor movement ([teamlab.art](https://www.teamlab.art)).
-* **Large-scale ML archival installations (2021–2023):** **Refik Anadol**'s *Unsupervised — Machine Hallucinations — MoMA* ([MoMA](https://www.moma.org)) trains custom machine-learning models on MoMA's 200-year archive to synthesize continuously evolving spatial visualizations on an LED wall in the museum's Gund Lobby.
+* **Large-scale ML archival installations (2021–2023):** **Refik Anadol**'s *Unsupervised — Machine Hallucinations — MoMA* (MoMA) trains custom machine-learning models on MoMA's 200-year archive to synthesize continuously evolving spatial visualizations on an LED wall in the museum's Gund Lobby.
 
 ---
 
@@ -107,7 +107,7 @@ Primary-source synthesis tracing how computing hardware, graphics architectures,
   * **Computer History Museum** (`computerhistory.org`): Richard Shoup *SuperPaint* & Data General Nova 800 hardware, Ken Knowlton / Bell Labs.
   * **compArt Bremen** (`compart-bremen.de`) & **ZKM / DAM**: Ben Laposky *Oscillons*, Georg Nees, Frieder Nake, Ken Knowlton.
   * **The Andy Warhol Museum** (`warhol.org`): Warhol 1985 Amiga 1000 *ProPaint* digital works.
-  * **Museum of Modern Art (MoMA)** (`moma.org`): Lillian Schwartz / *The Machine* (1968), Andreas Gursky *Rhein II*, Ian Cheng *Emissaries* & *3FACE*, Refik Anadol *Unsupervised*.
+  * **Museum of Modern Art (MoMA):** Lillian Schwartz / *Proxima Centauri* (1968), Andreas Gursky *Rhein II*, Ian Cheng *Emissaries* & *3FACE*, Refik Anadol *Unsupervised*. Do not link bare `moma.org`; it blocks automated URL checks.
   * **Whitney Museum of American Art** (`whitney.org`): Cory Arcangel *Super Mario Clouds*, Harold Cohen *AARON* (2024 retrospective).
   * **Victoria and Albert Museum (V&A)** (`vam.ac.uk`): Sougwen Chung *D.O.U.G._2 (MEMORY)* AI model acquisition; Ben Laposky holdings.
   * **Rhizome** (`rhizome.org` / `net-art.org`): Olia Lialina *My Boyfriend Came Back From the War* (1996); Kevin McCoy & Anil Dash *Quantum* (2014).
