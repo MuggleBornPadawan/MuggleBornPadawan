@@ -4,7 +4,7 @@ published: true
 description: "From Facebook nature slop to Ted Chiang on micro-choices: why statistical prompting erodes photographic trust and strips art of human agency."
 tags: ai, generativeart, art, philosophy
 series: "The Resistant Medium: Materiality, Code, and Consciousness"
-cover_image:
+cover_image: https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/xaq0d7rzmfdnz12piyvs.png
 canonical_url: https://dev.to/ganesh_rajendran_art/why-ai-makes-slop-micro-choices-friction-and-authorship-5hd9
 devto_id: 5212531
 ---

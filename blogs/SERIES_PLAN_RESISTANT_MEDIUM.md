@@ -2,7 +2,7 @@
 
 **Target Workspace:** `/home/rgroot/MuggleBornPadawan/blogs` (`dev.to/ganesh_rajendran_art`)
 **Primary Source Corpus:** `archive/references/visual-art/` (all 8 primary-source syntheses)
-**Series Status:** Part 1 drafted in `archive/` (unpublished, `--strict --check-urls` clean); Parts 2–4 pending
+**Series Status:** Parts 1–2 drafted in `archive/` (Part 1 published; Part 2 unpublished and `--strict --check-urls` clean); Parts 3–4 pending
 **Target Length:** 4 long-form flagship cultural essays (~2,800–3,800 words / ~13–17 min read each)
 
 ---
@@ -168,6 +168,12 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
   3. **Chola Nataraja bronze** (11th–12th c. Tamil Nadu, Government Museum Chennai or National Museum New Delhi — Wikimedia public domain). Use an Odisha Pattachitra or Konark carving only as the alternate if the bronze URL fails.
 * **Primary Verified URLs:**
   - All DOIs in `global.md` & `india.md` (`https://doi.org/10.1126/science.1211535`, `10.1038/s41586-018-0514-3`, `10.1038/s41586-024-07541-7`, `10.1073/pnas.1523158113`, `10.1126/science.246.4933.1002`, `10.1126/science.1218643`, `10.1126/sciadv.1501623`, `10.1039/b606268g`, `10.1126/science.273.5272.223`, `10.1039/b801358f`, `10.1006/jasc.2001.0779`, `10.1038/ncomms13356`). Verify exact `whc.unesco.org` / `metmuseum.org` / `tnarch.gov.in` / `vam.ac.uk` sub-URLs for any hyperlinked museum records before drafting.
+  - **Draft status (2026-12-08):** `archive/blog-resistant-medium-material-friction.md` drafted, `published: false`, and passes `--strict --check-urls`: 0 fails, 0 warnings, 3,795 prose words, 16 URLs, 3 images.
+  - **Verified image URLs:**
+    - Blombos 73,000-year-old drawing: `https://upload.wikimedia.org/wikipedia/commons/1/1b/Claimed_Oldest_Known_Drawing_by_Human_Hands_Discovered_in_South_African_Cave.jpg` (public domain; Henshilwood et al.).
+    - *Dancing Girl*: `https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Dancing_girl_of_Mohenjo-daro.jpg/960px-Dancing_girl_of_Mohenjo-daro.jpg` (Gary Todd, public-domain dedication).
+    - Chola Nataraja: `https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/11th_century_Nataraja%2C_Chola_period_bronze%2C_Government_Museum%2C_Chennai.jpg/960px-11th_century_Nataraja%2C_Chola_period_bronze%2C_Government_Museum%2C_Chennai.jpg` (Richard Mortel, Creative Commons Attribution 2.0).
+  - **Link policy:** Science, PNAS, and Royal Society of Chemistry DOI hosts return 403 to the linter, so those papers are cited by author/journal/year without hyperlinks. PubMed records and Nature DOI links verified reachable.
 
 ---
 
