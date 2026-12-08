@@ -2,7 +2,7 @@
 
 **Target Workspace:** `/home/rgroot/MuggleBornPadawan/blogs` (`dev.to/ganesh_rajendran_art`)
 **Primary Source Corpus:** `archive/references/visual-art/` (all 8 primary-source syntheses)
-**Series Status:** Planned (ready for sequential drafting into `archive/blog-*.md` with `published: false`)
+**Series Status:** Planned (10 pre-draft fixes locked; ready for sequential drafting into `archive/blog-*.md` with `published: false`)
 **Target Length:** 4 long-form flagship cultural essays (~2,800–3,800 words / ~13–17 min read each)
 
 ---
@@ -20,6 +20,21 @@
 | **Inline Visuals**         | Curated public-domain Wikimedia / museum HTTPS images                  | Pair Markdown comparison tables and text diagrams with verified public-domain museum/Wikimedia images (CC0/PD/CC-BY, verified via `lint_blog.bb --check-urls`)                                                                     |
 | **Essay Length & Voice**   | Flagship long-form (~2,800–3,800 words), sharp critical-essayist voice | Leaves room for primary anecdotes, archaeometric proof, and peer-reviewed fMRI results without rushing                                                                                                                             |
 
+### 1.1 Approved Pre-Draft Fixes
+
+| # | Fix | Locked Decision |
+|:--|:----|:----------------|
+| 1 | Davis citation | Link only the Ben Davis author archive; name *Artnet News* in prose, unlinked (Artnet returns 403). |
+| 2 | MoMA links | Cite MoMA by name/year; never link bare `moma.org` (403). |
+| 3 | Carbon dioxide | Write "carbon dioxide" in prose; `CO₂` triggers a false `CO` acronym warning. |
+| 4 | Acronyms | Hybrid: expand recurring acronyms; avoid one-off acronyms; no linter allowlist edits. |
+| 5 | Artwork titles | Normal case with italics: *Mimicry*, *Memory*; never all-caps titles. |
+| 6 | Series string | `series: "The Resistant Medium: Materiality, Code, and Consciousness"` in all 4 files. |
+| 7 | Tag grounding | Keep tags; ensure each appears literally in body prose. |
+| 8 | SEP links | Cite Danto and Tolstoy by book/year; link SEP only for Dewey, Collingwood, and Empathy. |
+| 9 | Images | 2 per part (3 for Part 2), Commons API direct URLs, credit captions; no Warhol *Brillo Box* photo. |
+| 10 | Fact precision | *Pixillation* is 1970; *Proxima Centauri* was in MoMA's 1968 show; *Emissaries* was acquired by MoMA. |
+
 ---
 
 ## 2. Repository, Linter & `dev.to` Compliance Invariants
@@ -28,16 +43,18 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
 
 1. **Frontmatter Key Order (Exact):**
    `title`, `published`, `description`, `tags`, `series`, `cover_image`, `canonical_url`, `devto_id`
+   - Use the identical series string in all 4 files: `series: "The Resistant Medium: Materiality, Code, and Consciousness"`.
    - Keep `published: false` until ready to go live; leave `cover_image:`, `canonical_url:`, `devto_id:` blank (no empty `""`).
 2. **SEO & Tag Constraints (Pre-Verified via `bb`):**
    - `title`: `<= 65` characters.
    - `description`: `80–160` characters.
    - `tags`: max 4 lowercase alphanumeric tags (`a-z0-9`), with >=2 tags appearing in `title`/`description` and every tag substantiated in body prose.
+   - `--strict` tag grounding: Part 1 body needs "generative art" and "philosophy"; Part 2 needs the noun "culture"; Part 3 needs "generative art"; Part 4 already aligns.
 3. **Markdown & `dev.to` Render Safety:**
    - Start body sections at `##` (no `#` H1 in body).
-   - **Zero `$...$` LaTeX:** Convert chemical/mathematical notation from source files (`$\mathrm{Fe_2O_3}$`, `$\mathrm{CO_2}$`, `$\mathrm{MgSiO_3}$`) to plain Unicode subscripts (`Fe₂O₃`, `CO₂`, `MgSiO₃`, `CaCuSi₄O₁₀`).
+   - **Zero `$...$` LaTeX:** Convert mixed-case chemical formulas to plain Unicode (`Fe₂O₃`, `MgSiO₃`, `CaCuSi₄O₁₀`). Write **carbon dioxide** in prose; do not use `CO₂`, because the linter parses the `CO` prefix as an unexpanded acronym.
    - **No Forbidden Links:** Strip all `file:///home/...`, relative `.md` links, bare unverified domain stubs (`` `ocula.com` ``, `` `plato.stanford.edu` ``), and personal GitHub URLs. Cite books/treatises cleanly by title/author/year, and hyperlink external claims only to verified full `https://` URLs (`doi.org`, `arxiv.org`, exact museum/publication URLs).
-   - **Acronym Discipline:** Expand every uppercase acronym (`[A-Z]{2,}`) not in `lint_blog.bb`'s `common-acronyms` set on first prose use as `Full Name (ACRONYM)`.
+   - **Acronym Discipline (Hybrid):** Expand recurring acronyms on first prose use as `Full Name (ACRONYM)`; avoid one-off acronyms (`BP` -> "years ago"; `TX-2` -> "the Lincoln Laboratory computer"; `SC-4020` -> "the Stromberg-Carlson 4020") and two-letter place abbreviations (`NY` -> "New York"; `US` -> "United States"; `UK` -> "United Kingdom"). Never use all-caps artwork titles (*Mimicry*, *Memory*). Do not edit the linter allowlist for this series.
    - **Standard Ending:** Every post ends with `## References`, `---`, and `*Crafted with AI: Research, drafting, review, and refinement assisted by frontier AI models.*`.
 4. **Cross-Linking Prior Posts (`archive/`):**
    - Any prose mention of *The Invisible Brush* posts must hyperlink directly to their published `dev.to` URLs:
@@ -96,13 +113,18 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
    - **ASCII Conceptual Diagram:** Contrast 3 Authorship Topologies (`Direct Craft` vs. `Explicit Algorithmic System` vs. `Statistical Prompt Interpolation`).
    - Bridge to Part 2: To see what happens when friction vanishes, inspect 100,000 years of what human hands actually pushed against.
 
-* **Acronyms to Expand on First Prose Use:** `CAIR` (Center for Artistic Inquiry and Reporting), `CGI` (Computer-Generated Imagery). (`AI`, `ML`, `AARON`, `MoMA` [mixed case], `MIT` are safe/allowlisted.)
-* **Image Slots to Resolve & Verify (Wikimedia / NASA / Public Domain):**
-  1. **Akatsuki Venus infrared image** (JAXA / ISAS Akatsuki Venus Climate Orbiter — directly grounds Davis's closing twist!).
+* **Acronyms to Expand on First Prose Use:** `CAIR` (Center for Artistic Inquiry and Reporting), `CGI` (Computer-Generated Imagery), `JAXA` (Japan Aerospace Exploration Agency). (`AI`, `ML`, `AARON`, `MoMA` [mixed case], `MIT` are safe/allowlisted.) If `NASA` appears, expand it once.
+* **Image Slots (2, approved):**
+  1. **Akatsuki Venus infrared image** (JAXA Akatsuki Venus Climate Orbiter — use the official IR frame if available, otherwise the CC BY 4.0 `Venus night side IR (Akatsuki)` Commons file with credit).
   2. **Giuseppe Arcimboldo** *Vertumnus* or *Summer* (public domain — visual foil for Davis's "Arcimboldo-style Shrimp Jesus" reference without displaying AI slop itself).
-* **Primary Verified URLs Ready + To Verify:**
-  - Verified in research doc: Davis (`https://news.artnet.com/art-world/nature-slop-2573889` and archive `https://www.benadavis.com/archives/2024/12/29/a-new-genre-of-bad-art-takes-the-stage-nature-slop/`), Chiang (`https://www.newyorker.com/culture/the-weekend-essay/why-ai-isnt-going-to-make-art`).
-  - Verify exact full `https://` URLs via `search_web` before drafting: Steyerl (*New Left Review* 140/141), Saltz (*Vulture* Feb 2023), Chayka (*New Yorker* June 2025), Crawford & Paglen (*Excavating AI*), Read (*NY Mag* 2024), Malik (*Guardian* Apr 2025), JAXA Akatsuki Venus Wikimedia file.
+* **Verified Citation URLs:**
+  - Davis: `https://www.benadavis.com/archives/2024/12/29/a-new-genre-of-bad-art-takes-the-stage-nature-slop/` (author archive; name *Artnet News* unlinked because Artnet returns 403).
+  - Chiang: `https://www.newyorker.com/culture/the-weekend-essay/why-ai-isnt-going-to-make-art`
+  - Steyerl: `https://newleftreview.org/issues/ii140/articles/hito-steyerl-mean-images`
+  - Saltz: `https://www.vulture.com/article/jerry-saltz-moma-refik-anadol-unsupervised.html`
+  - Chayka: `https://www.newyorker.com/culture/infinite-scroll/ai-is-homogenizing-our-thoughts`
+  - Crawford & Paglen: `https://excavating.ai`
+  - Still to resolve: Read (*New York* Magazine, 2024), Malik (*The Guardian*, April 2025), official Akatsuki image URL.
 
 ---
 
@@ -115,12 +137,12 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
 
 #### Section-by-Section Outline
 1. **Chemistry Before Canvases: Prehistoric Toolkits & Ancient Silicates**
-   - Trace early global material breakthroughs: Blombos Cave (100 ka ochre toolkit & 73 ka silcrete crayon), Leang Karampuang, Sulawesi narrative pig-and-therianthrope painting (>=51.2 ka, Oktaviana et al. *Nature* 2024), Chauvet-Pont d'Arc (charcoal vs. manganese oxides, Quiles et al. *PNAS* 2016), Dolní Věstonice thermal-shock loess figurines (Vandiver et al. *Science* 1989), Xianrendong 20 ka pre-agricultural pottery (Wu et al. *Science* 2012), Kuahuqiao *urushiol* lacquer (8–7 ka), Huaca Prieta 6,200 BP indigo cotton (Splitstoser et al. *Science Advances* 2016).
+   - Trace early global material breakthroughs: Blombos Cave (100,000-year-old ochre toolkit and 73,000-year-old silcrete crayon), Leang Karampuang, Sulawesi narrative pig-and-therianthrope painting (at least 51,200 years old, Oktaviana et al. *Nature* 2024), Chauvet-Pont d'Arc (charcoal vs. manganese oxides, Quiles et al. *PNAS* 2016), Dolní Věstonice thermal-shock loess figurines (Vandiver et al. *Science* 1989), Xianrendong 20,000-year-old pre-agricultural pottery (Wu et al. *Science* 2012), Kuahuqiao *urushiol* lacquer (8,000–7,000 years old), Huaca Prieta 6,200-year-old indigo cotton (Splitstoser et al. *Science Advances* 2016).
    - Compare deliberate high-heat ancient chemistry: **Egyptian blue** (CaCuSi₄O₁₀), **Han purple/blue** (BaCuSi₂O₆, Berke 2007), **Maya blue** (indigo locked inside palygorskite clay nano-channels, José-Yacamán et al. *Science* 1996), Vitruvius's *buon fresco* carbonatation, and Pliny's pigment economics (*colores floridi* vs. *colores austeri*).
 2. **India's Metallurgical & Pyrotechnic Firsts (Mehrgarh to Chola & Bidri)**
-   - **Mehrgarh (~7,000–6,000 BP):** Mineralized Old World cotton inside a copper bead (Moulherat et al. *J. Archaeol. Sci.* 2002) and the world's earliest known lost-wax cast object — a wheel-shaped copper amulet melted at ~1,085 °C (Thoury et al. *Nature Comm.* 2016).
+   - **Mehrgarh (~7,000–6,000 years ago):** Mineralized Old World cotton inside a copper bead (Moulherat et al. *J. Archaeol. Sci.* 2002) and the world's earliest known lost-wax cast object — a wheel-shaped copper amulet melted at ~1,085 °C (Thoury et al. *Nature Comm.* 2016).
    - **Harappan phase-transformation & Mohenjo-daro:** Firing soft talc steatite above 900 °C into hard white enstatite (MgSiO₃); the ~2500 BCE *Dancing Girl* lost-wax bronze.
-   - **Tamil Nadu's Sangam industrial science (TNSDA / NIAS):** Kilvalai ochre boulders (~3,000 BP), Keezhadi (~580 BCE) Black-and-Red Ware inverted firing and Tamil-Brahmi potsherds, **Adichanallur** wrought-and-quenched high-tin beta-bronze (~20–23% tin, Sharada Srinivasan), and **Kodumanal** crucible steel precursors to Wootz steel.
+   - **Tamil Nadu's Sangam industrial science (TNSDA / NIAS):** Kilvalai ochre boulders (~3,000 years ago), Keezhadi (~580 BCE) Black-and-Red Ware inverted firing and Tamil-Brahmi potsherds, **Adichanallur** wrought-and-quenched high-tin beta-bronze (~20–23% tin, Sharada Srinivasan), and **Kodumanal** crucible steel precursors to Wootz steel.
    - **Treatise-bound durability:** Ajanta's dung-husk-hair mud plaster + *Chitrasutra*'s *vajralepa* glue; Brihadisvara's Chola lime-medium murals (verified by S. Paramasivan 1936–1937); *Mānasollāsa* (1129 CE) *madhuchishta vidhana* lost-wax casting in **Chola / Swamimalai** bronzes; **Bidriware**'s 16:1 zinc-copper alloy permanently blackened with Bidar fort potassium nitrate soil; **Odisha's** Konark Sun Temple pairing khondalite walls, fine chlorite carvings, and laterite cores (*Shilpa Prakasha*).
 3. **Global Mobility of Binders & Pigments (Bamiyan to *Bero-ai* & Paint Tubes)**
    - Correct Eurocentric origin myths: Bamiyan Buddhist murals used walnut and poppyseed drying oils in the mid-7th century CE (~800 years before Jan van Eyck, Cotte et al. *J. Anal. At. Spectrom.* 2008), and Theophilus codified linseed oil c. 1100–1120 CE.
@@ -134,12 +156,11 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
    - Note the 1966–1980s wall-to-paper shifts (Mithila drought AIHB intervention, Jivya Soma Mashe's Warli paper works, Jangarh Singh Shyam & Bhuri Bai at Bharat Bhavan, Tara Books handmade silkscreens) — proving mediums *can* migrate onto new substrates while preserving high-friction human choice!
    - Bridge to Part 3: What happened when the substrate ceased to be clay, bronze, or paper — and became electrons, CRT phosphors, code, and neural weights?
 
-* **Acronyms to Expand on First Prose Use:** `AMS` (Accelerator Mass Spectrometry), `ASI` (Archaeological Survey of India), `TNSDA` (Tamil Nadu State Department of Archaeology), `NIAS` (National Institute of Advanced Studies), `GI` (Geographical Indication), `BRW` (Black-and-Red Ware), `NBPW` (Northern Black Polished Ware), `PVA` (Polyvinyl Acetate), `AIHB` (All India Handicrafts Board), `PVTG` (Particularly Vulnerable Tribal Group), `SCSTRTI` (Scheduled Castes and Scheduled Tribes Research and Training Institute). (`BP`, `CE`, `BCE`, `UNESCO`, `IKB` -> expand `IKB` too!).
-* **Image Slots to Resolve & Verify (Wikimedia Commons CC0 / Public Domain / CC-BY):**
-  1. **Blombos Cave engraved ochre** (73,000 BP silcrete/ochre cross-hatching or 100 ka ochre toolkit).
-  2. **Dancing Girl of Mohenjo-daro** (`File:Dancing_girl_of_Mohenjo-daro.jpg`, CC0 — surfaced in initial search; resolve direct `upload.wikimedia.org` URL + attribution).
-  3. **Chola Nataraja bronze** (11th–12th c. Tamil Nadu, Government Museum Chennai or National Museum New Delhi — Wikimedia public domain).
-  4. **Odisha Pattachitra or Konark chlorite carving** (`Category:Pattachitra` or Konark wheel — Wikimedia Commons).
+* **Acronyms & Linter Traps:** Expand `ASI`, `TNSDA`, `NIAS`, `GI`, `BRW`, `NBPW`, `PVA`, `AIHB`, `PVTG`, `SCSTRTI`, `UNESCO`, `IKB`, `PNAS` (Proceedings of the National Academy of Sciences), and `CE`/`BCE` on first use. Write "years ago" instead of `BP`. `AMS` is allowlisted (as American Mathematical Society), so "accelerator mass spectrometry (AMS)" passes without a warning. Use the noun "culture" at least once for tag grounding.
+* **Image Slots (3, approved):**
+  1. **Blombos Cave engraved ochre** (73,000-year-old silcrete/ochre cross-hatching or 100,000-year-old ochre toolkit).
+  2. **Dancing Girl of Mohenjo-daro** (`File:Dancing_girl_of_Mohenjo-daro.jpg`, CC0 — direct `upload.wikimedia.org` URL and credit: Gary Todd).
+  3. **Chola Nataraja bronze** (11th–12th c. Tamil Nadu, Government Museum Chennai or National Museum New Delhi — Wikimedia public domain). Use an Odisha Pattachitra or Konark carving only as the alternate if the bronze URL fails.
 * **Primary Verified URLs:**
   - All DOIs in `global.md` & `india.md` (`https://doi.org/10.1126/science.1211535`, `10.1038/s41586-018-0514-3`, `10.1038/s41586-024-07541-7`, `10.1073/pnas.1523158113`, `10.1126/science.246.4933.1002`, `10.1126/science.1218643`, `10.1126/sciadv.1501623`, `10.1039/b606268g`, `10.1126/science.273.5272.223`, `10.1039/b801358f`, `10.1006/jasc.2001.0779`, `10.1038/ncomms13356`). Verify exact `whc.unesco.org` / `metmuseum.org` / `tnarch.gov.in` / `vam.ac.uk` sub-URLs for any hyperlinked museum records before drafting.
 
@@ -154,8 +175,8 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
 
 #### Section-by-Section Outline
 1. **Mainframes, Plotters & Early Symbolic Rules (1950–1973)**
-   - Trace the hardware-bound pioneers: Laposky's *Oscillons*, Sutherland's *Sketchpad* (1963), and the 1965 algorithmic plotter trio — **Georg Nees** (Zuse Z22), **Frieder Nake** (Zuse Z64), and **A. Michael Noll** (IBM 7094 / SC-4020 at Howard Wise Gallery, NY).
-   - **Ken Knowlton**'s BEFLIX and **Lillian Schwartz** (*Pixillation*, MoMA 1968); **Vera Molnár** coding Fortran geometric series in Paris (1968) and Jasia Reichardt's *Cybernetic Serendipity* (ICA London, 1968).
+   - Trace the hardware-bound pioneers: Laposky's *Oscillons*, Sutherland's *Sketchpad* (1963), and the 1965 algorithmic plotter trio — **Georg Nees** (Zuse Z22), **Frieder Nake** (Zuse Z64), and **A. Michael Noll** (IBM 7094 and Stromberg-Carlson 4020 plotter at Howard Wise Gallery, New York).
+   - **Ken Knowlton**'s BEFLIX (Bell Flicks) and **Lillian Schwartz**'s *Pixillation* (1970); Schwartz's sculpture *Proxima Centauri* appeared in MoMA's 1968 *The Machine as Seen at the End of the Mechanical Age*, and her films later entered MoMA's collection. **Vera Molnár** coding Fortran geometric series in Paris (1968) and Jasia Reichardt's *Cybernetic Serendipity* (ICA London, 1968).
    - **Harold Cohen**'s `AARON` (1971–1973+ SFMoMA; 2024 Whitney retrospective): encoding explicit compositional and drawing rules into robotic turtle plotters — Cohen spent decades refining *his own* aesthetic ruleset, never scraping another painter's corpus.
    - Cross-link directly to [*The Invisible Brush* Part 1](https://dev.to/ganesh_rajendran_art/the-invisible-brush-generative-art-and-the-algorithms-that-paint-32ig) and [*Part 2*](https://dev.to/ganesh_rajendran_art/who-made-this-the-author-shift-and-the-philosophy-of-generative-art-o3e).
 2. **The Pixel Studio & Virtual Space (1973–1995)**
@@ -163,11 +184,11 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
    - Trace how 3D space gained depth, shadow, and surface feel: Edwin Catmull's depth-sorting and surface textures (1974), Turner Whitted's recursive reflections and shadows (ray tracing, 1980), Robert L. Cook's modular surface descriptions (*Shade Trees*, 1984), and OpenGL (1992) making interactive spatial geometry portable. (Cross-link [*The Invisible Brush* Part 3](https://dev.to/ganesh_rajendran_art/breaking-the-2d-plane-opengl-shaders-and-the-3d-graphics-pipeline-in-clojure-quil-3663) for readers wanting the Clojure/GPU deep dive.)
 3. **The Medium Bites Back: Net Art, Hacked ROMs & Open Toolkits (1995–2018)**
    - Show artists treating browsers, protocols, hardware, and ecosystems as resistant raw material: **Jodi.org** and **Olia Lialina** (*My Boyfriend Came Back From the War*, 1996, Rhizome); **Andreas Gursky**'s monumental composite *Rhein II* (1999); **Cory Arcangel** rewriting a 1985 Nintendo cartridge to strip everything except scrolling clouds (*Super Mario Clouds*, 2002).
-   - **Processing** (Casey Reas & Ben Fry, 2001), **openFrameworks** (2005), **p5.js** (Lauren Lee McCarthy, 2013), **Shadertoy** (Inigo Quilez & Pol Jeremias, 2013), **Daniel Rozin**'s motorized *Wooden Mirror* (1999), **Ian Cheng**'s unscripted Unity simulations (*Emissaries*, MoMA), **Jakob Kudsk Steensen**'s AR/photogrammetry habitats (*The Deep Listener*, 2019), and **teamLab Borderless** (2018).
-   - **On-chain deterministic scripts:** Kevin McCoy & Anil Dash's *Quantum* (Namecoin, 2014), Ethereum **EIP-721** (2018), and **Art Blocks** / **Tyler Hobbs**'s *Fidenza* (2021) where immutable code remains the medium.
+   - **Processing** (Casey Reas & Ben Fry, 2001), **openFrameworks** (2005), **p5.js** (Lauren Lee McCarthy, 2013), **Shadertoy** (Inigo Quilez & Pol Jeremias, 2013), **Daniel Rozin**'s motorized *Wooden Mirror* (1999), **Ian Cheng**'s unscripted Unity simulations (*Emissaries*, acquired by MoMA), **Jakob Kudsk Steensen**'s AR/photogrammetry habitats (*The Deep Listener*, 2019), and **teamLab Borderless** (2018).
+   - **On-chain deterministic scripts:** Kevin McCoy & Anil Dash's *Quantum* (Namecoin, 2014), Ethereum's non-fungible token standard EIP-721 (2018), and **Art Blocks** / **Tyler Hobbs**'s *Fidenza* (2021) where immutable code remains the medium.
 4. **The Neural Fork in the Road: Self-Trained Co-Drawing vs. Latent-Space Prompting (2014–Present)**
    - **High-Friction / Provenance-Intact Neural Art:**
-     - **Sougwen Chung** (*D.O.U.G.* / *MIMICRY* / *MEMORY*, V&A): trains a recurrent neural network strictly on her *own* drawing archive and paints live alongside a robotic arm — physical gesture, resistance, and self-authored provenance stay intact.
+     - **Sougwen Chung** (*D.O.U.G.* / *Mimicry* / *Memory*, V&A): trains a recurrent neural network strictly on her *own* drawing archive and paints live alongside a robotic arm — physical gesture, resistance, and self-authored provenance stay intact.
      - **Mario Klingemann** (*Memories of Passersby I*, 2018): custom-built generative adversarial network inside a walnut/chestnut console — curated training curation, hardware craft, zero prompt-box lottery.
    - **Low-Friction / Statistical Interpolation & Spectacle:**
      - Trace the architectural pivot calmly without math jargon: Generative Adversarial Networks (Goodfellow et al. 2014) → DeepDream & Neural Style Transfer (2015) → Denoising Diffusion (Ho et al. 2020) → Contrastive text-image alignment (CLIP, Radford et al. 2021) → Latent Diffusion / Stable Diffusion (Rombach et al. 2022).
@@ -175,12 +196,10 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
    - **Comparison Table:** *Where Did the Artist's Choices Go?* (Plotter/Code vs. Photoshop/3D vs. Chung's Self-Trained RNN vs. Text-to-Image Prompt).
    - Bridge to Part 4: If provenance, micro-choices, and friction explain the *making* side, what happens on the *receiving* side inside human consciousness and the brain?
 
-* **Acronyms to Expand on First Prose Use:** `CRT` (Cathode-Ray Tube), `CAD` (Computer-Aided Design), `BEFLIX` (Bell Flicks — verify exact expansion or describe as Bell Labs animation language without standalone all-caps if not official), `SFMoMA` (San Francisco Museum of Modern Art — note mixed case), `ICA` (Institute of Contemporary Arts), `PARC` (Palo Alto Research Center), `SGI` (Silicon Graphics), `NES` (Nintendo Entertainment System), `AR` (Augmented Reality), `LED` (Light-Emitting Diode), `EIP` (Ethereum Improvement Proposal), `NFT` (Non-Fungible Token), `GAN` / `GANs` (Generative Adversarial Network), `CNN` (Convolutional Neural Network), `RNN` (Recurrent Neural Network), `DDPM` (Denoising Diffusion Probabilistic Model), `CLIP` (Contrastive Language-Image Pre-training), `LoRA` (Low-Rank Adaptation), `LDM` (Latent Diffusion Model), `NYU` (New York University), `ITP` (Interactive Telecommunications Program).
-* **Image Slots to Resolve & Verify (Wikimedia Commons / Museum Open Access):**
-  1. **Ben Laposky *Oscillon* or early analog oscilloscope waveform** (public domain / Wikimedia Commons or `compArt` verified URL).
-  2. **Ivan Sutherland *Sketchpad* TX-2 CRT photo** (MIT / Computer History Museum / Wikimedia Commons).
-  3. **Olia Lialina or Cory Arcangel or Daniel Rozin installation** (only if CC/PD licensed on Wikimedia Commons — otherwise **Early IBM / CalComp pen plotter or Vera Molnár / Frieder Nake public-domain plotter artifact** on Wikimedia).
-  4. **Sougwen Chung *D.O.U.G.* robotic co-drawing** (check Wikimedia Commons CC-BY availability; if unavailable, use a verified CC-BY/PD early GAN or plotter diagram).
+* **Acronyms & Linter Traps:** Expand `CRT`, `CAD`, `BEFLIX` as "Bell Flicks (BEFLIX)", `SFMoMA` (mixed case is safe), `ICA`, `PARC`, `SGI`, `NES`, `AR`, `LED`, `EIP` (write "Ethereum Improvement Proposals (EIPs)" before "EIP-721"), `NFT`, `GAN`, `CNN`, `RNN`, `DDPM`, `CLIP`, `NST`, `LoRA`, `LDM`, `NYU`, `ITP`, and `IBM` on first use. Avoid `TX-2` (write "the Lincoln Laboratory computer") and `SC-4020` (write "the Stromberg-Carlson 4020"); never use all-caps artwork titles.
+* **Image Slots (2, approved):**
+  1. **Ben Laposky *Oscillon* or early analog oscilloscope waveform** (public domain / Wikimedia Commons).
+  2. **Ivan Sutherland *Sketchpad* CRT photo** (MIT / Computer History Museum / Wikimedia Commons; caption must say "Lincoln Laboratory computer", not `TX-2`) or an early plotter/Molnár artifact as the alternate.
 * **Primary Verified URLs Ready:**
   - `https://eips.ethereum.org/EIPS/eip-721`
   - `https://arxiv.org/abs/1406.2661` (GANs)
@@ -190,7 +209,7 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
   - `https://arxiv.org/abs/2106.09685` (LoRA)
   - `https://arxiv.org/abs/2112.10752` (Latent Diffusion)
   - `https://arxiv.org/abs/2302.05543` (ControlNet)
-  - Plus verify exact `mit.edu` / `computerhistory.org` / `moma.org` / `whitney.org` / `vam.ac.uk` URLs for Sutherland, SuperPaint, Arcangel, Cohen, Chung.
+  - Plus verify exact `mit.edu` / `computerhistory.org` / `whitney.org` / `vam.ac.uk` URLs for Sutherland, SuperPaint, Arcangel, Cohen, Chung. Do not link bare `moma.org` (403); cite MoMA by name/year.
 
 ---
 
@@ -225,18 +244,18 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
    - **Four-Pillar Synthesis Table + ASCII Circuit Diagram:** `Maker (Consciousness + Micro-Choices + Resistant Medium)` ↔ `Shared Context (Period Eye + Cultural Symbols)` ↔ `Viewer (Embodied Simulation + Beholder's Share + DMN Resonance)`.
    - **Series Epilogue:** Return to Ben Davis's Akatsuki Venus warning from Part 1. The antidote to an era drowning in frictionless synthetic images is not abandoning technology (as Part 3 showed, algorithms and silicon can remain deeply human mediums); it is defending friction, provenance, and the irreplaceable human bridge between one conscious mind and another.
 
-* **Acronyms to Expand on First Prose Use:** `fMRI` (functional Magnetic Resonance Imaging), `DMN` (Default Mode Network), `SEP` (Stanford Encyclopedia of Philosophy — if mentioned as acronym), `IGNCA` (Indira Gandhi National Centre for the Arts).
-* **Image Slots to Resolve & Verify (Wikimedia Commons / Open-Access PLOS/Frontiers/Museum):**
-  1. **Andy Warhol / Brillo Box** OR **Fifteenth-century Renaissance panel (e.g., Piero della Francesca / Fra Angelico fresco)** illustrating Baxandall's *Period Eye* (Wikimedia Commons public domain).
-  2. **Abhinavagupta / Nāṭyaśāstra or Ajanta Cave 1 Bodhisattva Padmapani** (public domain Wikimedia Commons — connecting Indian classical *rasa* and *mud-plaster* murals visually across Parts 2 & 4!).
-  3. **Neuroscience / Default Mode Network or Chatterjee & Vartanian Aesthetic Triad diagram** (CC-BY diagram from *Frontiers* / Wikimedia Commons if available, or clean ASCII + Markdown triad table).
+* **Acronyms to Expand on First Prose Use:** `fMRI` (functional Magnetic Resonance Imaging), `DMN` (default mode network), `IGNCA` (Indira Gandhi National Centre for the Arts). Cite Danto and Tolstoy by book/year; link SEP only for Dewey, Collingwood, and Empathy. Do not use the bare acronym `SEP` in prose; write "Stanford Encyclopedia of Philosophy" instead.
+* **Image Slots (2 images + optional diagram):**
+  1. **Fifteenth-century Renaissance panel** (e.g., Piero della Francesca or Fra Angelico) illustrating Baxandall's *Period Eye* (Wikimedia Commons public domain). Do not use a Warhol *Brillo Box* photo; the artwork remains copyrighted.
+  2. **Ajanta Cave 1 Bodhisattva Padmapani** (public domain Wikimedia Commons — connecting Indian classical *rasa* and *mud-plaster* murals visually across Parts 2 & 4).
+  3. Optional: clean ASCII + Markdown aesthetic-triad table (no image URL).
 * **Primary Verified URLs Ready:**
   - `https://doi.org/10.1016/j.tics.2007.02.003` (Freedberg & Gallese 2007)
   - `https://doi.org/10.1016/j.neuroimage.2008.10.009` (Kirk et al. 2009)
   - `https://doi.org/10.3389/fnhum.2012.00066` (Vessel, Starr & Rubin 2012)
   - `https://doi.org/10.3389/fnins.2013.00258` (Vessel, Starr & Rubin 2013)
   - `https://doi.org/10.1016/j.tics.2014.03.003` (Chatterjee & Vartanian 2014)
-  - Plus verify exact `plato.stanford.edu/entries/...` URLs for Dewey, Collingwood, Danto, Tolstoy, Empathy, and `ignca.gov.in` / `pnas.org` links before drafting.
+  - SEP URLs verified: `https://plato.stanford.edu/entries/dewey-aesthetics/`, `https://plato.stanford.edu/entries/collingwood-aesthetics/`, `https://plato.stanford.edu/entries/empathy/`. Cite Danto (*"The Artworld"*, 1964; *The Transfiguration of the Commonplace*, 1981) and Tolstoy (*What Is Art?*, 1897) by book/year; no SEP links. Verify `ignca.gov.in` / `pnas.org` only if used.
 
 ---
 
@@ -245,17 +264,19 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
 Execute Parts 1 → 4 sequentially so every cross-link and series TOC stays consistent:
 
 1. **Resolve Citations & Curate Wikimedia Commons Image URLs (Per Part):**
-   - Query Wikimedia Commons API via Babashka (`action=query&prop=imageinfo&iiprop=url|extmetadata`) to retrieve exact direct `https://upload.wikimedia.org/...` URLs, verify CC0/Public Domain/CC-BY licenses, and record exact artist/photographer/museum credits for captions.
+   - Query Wikimedia Commons API via Babashka (`action=query&prop=imageinfo&iiprop=url|extmetadata`) to retrieve exact direct `https://upload.wikimedia.org/...` URLs, verify CC0/Public Domain/CC-BY licenses, and record exact artist/photographer/museum credits for captions. Strip `utm_*` query parameters from the direct URL.
    - Verify exact primary article/SEP/museum URLs for every item slated for `## References` (never include domain-only stubs or unverified URLs).
+   - Reject known-blocked URLs: `news.artnet.com` (403), bare `moma.org` (403), and anything that fails `--check-urls`. Cite blocked institutions by name/year instead.
 2. **Draft Markdown Essay into `archive/`:**
-   - Write full prose (`published: false`, standard frontmatter key order, Unicode chemistry instead of `$...$`, expanded acronyms, `## References`, standard AI footnote, Series TOC blockquote linking prior parts and listing upcoming parts in italics).
+   - Write full prose (`published: false`, standard frontmatter key order, Unicode only for mixed-case chemistry and "carbon dioxide" in prose, expanded acronyms, `## References`, standard AI footnote, Series TOC blockquote linking prior parts and listing upcoming parts in italics).
 3. **Deterministic Lint + URL Verification:**
    ```bash
    bb lint_blog.bb archive/<part-file>.md --strict --check-urls
    ```
-   Confirm `0 fail(s), 0 warning(s)` and `All N external URL(s) verified reachable`.
+   Confirm `0 fail(s), 0 warning(s)` and `All N external URL(s) verified reachable`. Re-run once on transient network failures before changing a URL.
 4. **Editorial & Render Sanity Gate (`blog-gate`):**
    - Inspect Markdown tables, ASCII diagrams, image alt texts/credits, acronym coverage, and exact numerical/historical fidelity against `archive/references/visual-art/*.md`.
+   - Confirm the `series:` string is identical across all drafted parts.
 5. **Stage on `dev.to` as Draft (`--draft`):**
    ```bash
    bb publish_devto.bb archive/<part-file>.md --draft --check-urls
