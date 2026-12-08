@@ -2,7 +2,7 @@
 
 **Target Workspace:** `/home/rgroot/MuggleBornPadawan/blogs` (`dev.to/ganesh_rajendran_art`)
 **Primary Source Corpus:** `archive/references/visual-art/` (all 8 primary-source syntheses)
-**Series Status:** Part 1 drafted in `archive/` (unpublished, `--strict --check-urls` clean); Parts 2–4 pending
+**Series Status:** Parts 1–3 published on `dev.to`; Part 4 staged as a `dev.to` draft (`id: 5213328`, `published: false`, `--strict --check-urls` clean: 0 fails, 0 warnings)
 **Target Length:** 4 long-form flagship cultural essays (~2,800–3,800 words / ~13–17 min read each)
 
 ---
@@ -129,7 +129,7 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
   - Malik: `https://www.theguardian.com/commentisfree/2025/apr/21/ai-slop-artificial-intelligence-social-media`
   - Akatsuki image: `https://upload.wikimedia.org/wikipedia/commons/5/5d/Venus_night_side_IR_%28Akatsuki%29.jpg` (JAXA Akatsuki IR2 data; rendering by Meli thev, Creative Commons Attribution 4.0).
   - Vertumnus image: `https://upload.wikimedia.org/wikipedia/commons/7/74/Giuseppe_Arcimboldo_-_Rudolf_II_of_Habsburg_as_Vertumnus_-_Google_Art_Project.jpg` (public domain).
-  - Part 1 draft passes `--strict --check-urls`: 0 fails, 0 warnings, 3,377 prose words.
+  - **Published (2026-12-08):** `archive/blog-resistant-medium-ai-slop-choice-deficit.md` is live at `https://dev.to/ganesh_rajendran_art/why-ai-makes-slop-micro-choices-friction-and-authorship-5hd9` (`devto_id: 5212531`; cover image uploaded). Passes `--strict --check-urls`: 0 fails, 0 warnings, 3,389 prose words. Needs Part 4 TOC backfill when Part 4 goes live.
 
 ---
 
@@ -168,6 +168,12 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
   3. **Chola Nataraja bronze** (11th–12th c. Tamil Nadu, Government Museum Chennai or National Museum New Delhi — Wikimedia public domain). Use an Odisha Pattachitra or Konark carving only as the alternate if the bronze URL fails.
 * **Primary Verified URLs:**
   - All DOIs in `global.md` & `india.md` (`https://doi.org/10.1126/science.1211535`, `10.1038/s41586-018-0514-3`, `10.1038/s41586-024-07541-7`, `10.1073/pnas.1523158113`, `10.1126/science.246.4933.1002`, `10.1126/science.1218643`, `10.1126/sciadv.1501623`, `10.1039/b606268g`, `10.1126/science.273.5272.223`, `10.1039/b801358f`, `10.1006/jasc.2001.0779`, `10.1038/ncomms13356`). Verify exact `whc.unesco.org` / `metmuseum.org` / `tnarch.gov.in` / `vam.ac.uk` sub-URLs for any hyperlinked museum records before drafting.
+  - **Published (2026-12-08):** `archive/blog-resistant-medium-material-friction.md` is live at `https://dev.to/ganesh_rajendran_art/100000-years-of-material-friction-ochre-to-chola-bronze-5b5m` (`devto_id: 5212812`; cover image uploaded). Final tags: `art, history, india, heritage` (`--strict` flags 1 warning because `heritage` does not appear in prose — queue fix alongside Part 4 TOC backfill). The published version added GI Journal references 16f–16g and split the treatise bundle into 16a–16e.
+  - **Verified image URLs:**
+    - Blombos 73,000-year-old drawing: `https://upload.wikimedia.org/wikipedia/commons/1/1b/Claimed_Oldest_Known_Drawing_by_Human_Hands_Discovered_in_South_African_Cave.jpg` (public domain; Henshilwood et al.).
+    - *Dancing Girl*: `https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Dancing_girl_of_Mohenjo-daro.jpg/960px-Dancing_girl_of_Mohenjo-daro.jpg` (Gary Todd, public-domain dedication).
+    - Chola Nataraja: `https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/11th_century_Nataraja%2C_Chola_period_bronze%2C_Government_Museum%2C_Chennai.jpg/960px-11th_century_Nataraja%2C_Chola_period_bronze%2C_Government_Museum%2C_Chennai.jpg` (Richard Mortel, Creative Commons Attribution 2.0).
+  - **Link policy:** Science, PNAS, and Royal Society of Chemistry DOI hosts return 403 to the linter, so those papers are cited by author/journal/year without hyperlinks. PubMed records and Nature DOI links verified reachable.
 
 ---
 
@@ -215,6 +221,12 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
   - `https://arxiv.org/abs/2112.10752` (Latent Diffusion)
   - `https://arxiv.org/abs/2302.05543` (ControlNet)
   - Plus verify exact `mit.edu` / `computerhistory.org` / `whitney.org` / `vam.ac.uk` URLs for Sutherland, SuperPaint, Arcangel, Cohen, Chung. Do not link bare `moma.org` (403); cite MoMA by name/year.
+  - **Published (2026-12-08):** `archive/blog-resistant-medium-silicon-canvases.md` is live at `https://dev.to/ganesh_rajendran_art/from-oscilloscopes-to-latent-space-when-code-was-a-canvas-49ho` (`devto_id: 5213114`; cover image uploaded). Passes `--strict --check-urls`: 0 fails, 0 warnings, 3,194 prose words, 23 URLs, 2 images. Needs Part 4 TOC backfill when Part 4 goes live.
+  - **Verified image URLs:**
+    - Analog oscilloscope Lissajous figure: `https://upload.wikimedia.org/wikipedia/commons/4/46/Lissajous-Figur_1_zu_3_%28Oszilloskop%29.jpg` (Oliver Kurmis, Creative Commons Attribution-ShareAlike 3.0).
+    - Sutherland light pen: `https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/SketchpadDissertation-Fig4-1.tif/lossy-page1-960px-SketchpadDissertation-Fig4-1.tif.jpg` (Ivan Sutherland; scan by Kerry Rodden, Creative Commons Attribution-ShareAlike 3.0).
+  - **Verified citation URLs:** Whitney AARON exhibition and *Super Mario Clouds* record; V&A *Memory* blog and *Oscillon 40* record; Computer History Museum SuperPaint lecture; Cambridge *Sketchpad* PDF; all arXiv papers; EIP-721.
+  - **Link policy:** Rhizome returns 403 to the linter, so Lialina and Rhizome are cited by name/year without hyperlinks.
 
 ---
 
@@ -260,7 +272,11 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
   - `https://doi.org/10.3389/fnhum.2012.00066` (Vessel, Starr & Rubin 2012)
   - `https://doi.org/10.3389/fnins.2013.00258` (Vessel, Starr & Rubin 2013)
   - `https://doi.org/10.1016/j.tics.2014.03.003` (Chatterjee & Vartanian 2014)
-  - SEP URLs verified: `https://plato.stanford.edu/entries/dewey-aesthetics/`, `https://plato.stanford.edu/entries/collingwood-aesthetics/`, `https://plato.stanford.edu/entries/empathy/`. Cite Danto (*"The Artworld"*, 1964; *The Transfiguration of the Commonplace*, 1981) and Tolstoy (*What Is Art?*, 1897) by book/year; no SEP links. Verify `ignca.gov.in` / `pnas.org` only if used.
+  - SEP URLs verified: `https://plato.stanford.edu/entries/dewey-aesthetics/`, `https://plato.stanford.edu/entries/collingwood-aesthetics/`, `https://plato.stanford.edu/entries/empathy/`. Cite Danto (*"The Artworld"*, 1964; *The Transfiguration of the Commonplace*, 1981) and Tolstoy (*What Is Art?*, 1897) by book/year; no SEP links.
+  - **Draft status (2026-12-08):** `archive/blog-resistant-medium-consciousness-rasa-neuroaesthetics.md` staged on `dev.to` as draft `id: 5213328` (`https://dev.to/ganesh_rajendran_art/why-your-brain-knows-it-is-art-consciousness-and-rasa-4ad5-temp-slug-1898147`; local `published: false`, `cover_image`/`canonical_url`/`devto_id` kept blank until live publish so Parts 1–3 TOC lint stays clean). Passes `--strict --check-urls`: 0 fails, 0 warnings, 2,978 prose words, 15 URLs, 2 Wikimedia Commons thumbnail images (`200 image/jpeg`). When publishing live, pass `--id 5213328`, then backfill `devto_id`/`canonical_url`/`cover_image`, update Parts 1–3 TOCs (and Part 2's `heritage` tag grounding), and update `README.md`.
+  - **Verified image URLs:**
+    - Piero della Francesca *The Baptism of Christ*: `https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Piero_della_Francesca_-_Battesimo_di_Cristo_%28National_Gallery%2C_London%29.jpg/960px-Piero_della_Francesca_-_Battesimo_di_Cristo_%28National_Gallery%2C_London%29.jpg` (public domain).
+    - Ajanta Cave 1 *Bodhisattva Padmapani*: `https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Bodhisattva_Padmapani%2C_cave_1%2C_Ajanta%2C_India.jpg/960px-Bodhisattva_Padmapani%2C_cave_1%2C_Ajanta%2C_India.jpg` (public domain).
 
 ---
 
