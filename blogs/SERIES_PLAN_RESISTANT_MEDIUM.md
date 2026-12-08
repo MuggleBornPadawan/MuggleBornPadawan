@@ -2,7 +2,7 @@
 
 **Target Workspace:** `/home/rgroot/MuggleBornPadawan/blogs` (`dev.to/ganesh_rajendran_art`)
 **Primary Source Corpus:** `archive/references/visual-art/` (all 8 primary-source syntheses)
-**Series Status:** Parts 1–2 drafted in `archive/` (Part 1 published; Part 2 unpublished and `--strict --check-urls` clean); Parts 3–4 pending
+**Series Status:** Parts 1–3 drafted in `archive/` (Parts 1–2 published; Part 3 unpublished and `--strict --check-urls` clean); Part 4 pending
 **Target Length:** 4 long-form flagship cultural essays (~2,800–3,800 words / ~13–17 min read each)
 
 ---
@@ -168,7 +168,7 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
   3. **Chola Nataraja bronze** (11th–12th c. Tamil Nadu, Government Museum Chennai or National Museum New Delhi — Wikimedia public domain). Use an Odisha Pattachitra or Konark carving only as the alternate if the bronze URL fails.
 * **Primary Verified URLs:**
   - All DOIs in `global.md` & `india.md` (`https://doi.org/10.1126/science.1211535`, `10.1038/s41586-018-0514-3`, `10.1038/s41586-024-07541-7`, `10.1073/pnas.1523158113`, `10.1126/science.246.4933.1002`, `10.1126/science.1218643`, `10.1126/sciadv.1501623`, `10.1039/b606268g`, `10.1126/science.273.5272.223`, `10.1039/b801358f`, `10.1006/jasc.2001.0779`, `10.1038/ncomms13356`). Verify exact `whc.unesco.org` / `metmuseum.org` / `tnarch.gov.in` / `vam.ac.uk` sub-URLs for any hyperlinked museum records before drafting.
-  - **Draft status (2026-12-08):** `archive/blog-resistant-medium-material-friction.md` drafted, `published: false`, and passes `--strict --check-urls`: 0 fails, 0 warnings, 3,795 prose words, 16 URLs, 3 images.
+  - **Published (2026-12-08):** `archive/blog-resistant-medium-material-friction.md` is live at `https://dev.to/ganesh_rajendran_art/100000-years-of-material-friction-ochre-to-chola-bronze-5b5m` (`devto_id: 5212812`; cover image uploaded). Final tags: `art, history, india, heritage`. The published version added GI Journal references 16f–16g and split the treatise bundle into 16a–16e.
   - **Verified image URLs:**
     - Blombos 73,000-year-old drawing: `https://upload.wikimedia.org/wikipedia/commons/1/1b/Claimed_Oldest_Known_Drawing_by_Human_Hands_Discovered_in_South_African_Cave.jpg` (public domain; Henshilwood et al.).
     - *Dancing Girl*: `https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Dancing_girl_of_Mohenjo-daro.jpg/960px-Dancing_girl_of_Mohenjo-daro.jpg` (Gary Todd, public-domain dedication).
@@ -221,6 +221,12 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
   - `https://arxiv.org/abs/2112.10752` (Latent Diffusion)
   - `https://arxiv.org/abs/2302.05543` (ControlNet)
   - Plus verify exact `mit.edu` / `computerhistory.org` / `whitney.org` / `vam.ac.uk` URLs for Sutherland, SuperPaint, Arcangel, Cohen, Chung. Do not link bare `moma.org` (403); cite MoMA by name/year.
+  - **Draft status (2026-12-08):** `archive/blog-resistant-medium-silicon-canvases.md` drafted, `published: false`, and passes `--strict --check-urls`: 0 fails, 0 warnings, 3,164 prose words, 21 URLs, 2 images.
+  - **Verified image URLs:**
+    - Analog oscilloscope Lissajous figure: `https://upload.wikimedia.org/wikipedia/commons/4/46/Lissajous-Figur_1_zu_3_%28Oszilloskop%29.jpg` (Oliver Kurmis, Creative Commons Attribution-ShareAlike 3.0).
+    - Sutherland light pen: `https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/SketchpadDissertation-Fig4-1.tif/lossy-page1-960px-SketchpadDissertation-Fig4-1.tif.jpg` (Ivan Sutherland; scan by Kerry Rodden, Creative Commons Attribution-ShareAlike 3.0).
+  - **Verified citation URLs:** Whitney AARON exhibition and *Super Mario Clouds* record; V&A *Memory* blog and *Oscillon 40* record; Computer History Museum SuperPaint lecture; Cambridge *Sketchpad* PDF; all arXiv papers; EIP-721.
+  - **Link policy:** Rhizome returns 403 to the linter, so Lialina and Rhizome are cited by name/year without hyperlinks.
 
 ---
 
