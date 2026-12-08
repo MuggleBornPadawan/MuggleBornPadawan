@@ -70,7 +70,7 @@ Unified synthesis of two foundational 2024 critiques of generative AI media—by
 | **Matteo Pasquinelli** | Media theorist & philosopher (Verso) | *The Eye of the Master* (2023) | High — platform extraction of collective knowledge (*General Intellect*) | Direct match — statistical averaging strips variance, friction, and skill |
 | **Kate Crawford & Trevor Paglen** | AI researchers & artist (*Excavating AI*) | *Excavating AI: The Politics of Training Sets* (2019) | High — exposes ideological/toxic biases baked into ImageNet datasets | High — proves ML vision is non-neutral social taxonomy rather than perception |
 | **Joanna Zylinska** | Media philosopher (*Open Humanities Press*) | *AI Art: Machine Visions and Warped Dreams* (2020) | High — critiques corporate techno-hype and energy/labor extraction | Direct match — challenges claims of autonomous machine creativity |
-| **Max Read** & **Nesrine Malik** | Tech/culture journalists (*NY Mag*, *The Guardian*) | Read, *"We're in Our Slop Era"* (2024); Malik, *"With 'AI slop' distorting our reality..."* (Apr 2025) | Direct match — Read's Kenya/Vietnam Facebook Performance Bonus reporting is cited directly by Davis | Indirect — focuses on reality distortion and platform incentives |
+| **Max Read** & **Nesrine Malik** | Tech/culture journalists (*New York* Magazine, *The Guardian*) | Read, *"Drowning in Slop"* (*New York* Magazine, 2024); Malik, *"With 'AI slop' distorting our reality..."* (Apr 2025) | Direct match — Read's Kenya/Vietnam Facebook Performance Bonus reporting is cited directly by Davis | Indirect — focuses on reality distortion and platform incentives |
 
 ### 2.2 Detailed Positions of Fine-Art Critics
 
@@ -96,7 +96,7 @@ Unified synthesis of two foundational 2024 critiques of generative AI media—by
 * **Matteo Pasquinelli (*The Eye of the Master*, Verso, 2023):** Traces AI from Babbage and Taylorism to statistical inference, arguing that computing *"statistical averages"* expropriates collective human intellectual labor (*General Intellect*) while stripping the friction, variance, and grounding of skilled craft.
 * **Kate Crawford & Trevor Paglen (*Excavating AI*, 2019):** Audited ImageNet to demonstrate that machine-vision training sets encode toxic, biased social taxonomies rather than neutral perception.
 * **Joanna Zylinska (*AI Art: Machine Visions and Warped Dreams*, Open Humanities Press, 2020):** Rejects techno-capitalist narratives of autonomous machine creativity (asking whether AI art amounts to *"Candy Crush"*), framing outputs as human-machine assemblages dependent on extracted labor, energy consumption, and pre-existing human archives.
-* **Max Read (*"We're in Our Slop Era"*, *New York* Magazine, 2024) & Nesrine Malik (*"With 'AI slop' distorting our reality..."*, *The Guardian*, April 2025):** Extend Davis's media-economy diagnosis—Read investigates how Facebook's *Performance Bonus* payouts subsidize global AI-slop farming (cited on p. 3 of Davis's essay), while Malik examines how mass synthetic imagery erodes public reality testing.
+* **Max Read (*"Drowning in Slop"*, *New York* Magazine, September 2024) & Nesrine Malik (*"With 'AI slop' distorting our reality..."*, *The Guardian*, April 2025):** Extend Davis's media-economy diagnosis—Read investigates how Facebook's *Performance Bonus* payouts subsidize global AI-slop farming (cited on p. 3 of Davis's essay), while Malik examines how mass synthetic imagery erodes public reality testing. Read announced the magazine piece in his newsletter under the headline *"We're in our slop era."*
 
 ---
 
@@ -122,6 +122,6 @@ Not all prominent contemporary art critics share Davis and Chiang's rejection of
 * **Matteo Pasquinelli:** *The Eye of the Master: A Social History of Artificial Intelligence* (Verso, 2023; `matteopasquinelli.com`).
 * **Kate Crawford & Trevor Paglen:** *Excavating AI: The Politics of Training Sets for Machine Learning Systems* (2019).
 * **Joanna Zylinska:** *AI Art: Machine Visions and Warped Dreams* (Open Humanities Press, 2020, `openhumanitiespress.org`).
-* **Max Read:** *"We're in Our Slop Era"*, *New York* Magazine (2024).
+* **Max Read:** *"Drowning in Slop"*, *New York* Magazine (September 25, 2024; announced in his newsletter as *"We're in our slop era"*).
 * **Nesrine Malik:** *"With 'AI slop' distorting our reality, the world is sleepwalking into disaster"*, *The Guardian* (April 2025).
 * **Contrasting Voices:** Jonathan Jones (*The Guardian*, 2022–2024); Dean Kissick (*"The Painted Protest"*, *Harper's Magazine*, Dec 2024).

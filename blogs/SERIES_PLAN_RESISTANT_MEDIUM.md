@@ -2,7 +2,7 @@
 
 **Target Workspace:** `/home/rgroot/MuggleBornPadawan/blogs` (`dev.to/ganesh_rajendran_art`)
 **Primary Source Corpus:** `archive/references/visual-art/` (all 8 primary-source syntheses)
-**Series Status:** Planned (10 pre-draft fixes locked; ready for sequential drafting into `archive/blog-*.md` with `published: false`)
+**Series Status:** Part 1 drafted in `archive/` (unpublished, `--strict --check-urls` clean); Parts 2–4 pending
 **Target Length:** 4 long-form flagship cultural essays (~2,800–3,800 words / ~13–17 min read each)
 
 ---
@@ -124,7 +124,12 @@ All 4 drafts live in `archive/` and must pass `bb lint_blog.bb <file> --strict -
   - Saltz: `https://www.vulture.com/article/jerry-saltz-moma-refik-anadol-unsupervised.html`
   - Chayka: `https://www.newyorker.com/culture/infinite-scroll/ai-is-homogenizing-our-thoughts`
   - Crawford & Paglen: `https://excavating.ai`
-  - Still to resolve: Read (*New York* Magazine, 2024), Malik (*The Guardian*, April 2025), official Akatsuki image URL.
+  - Crabapple & CAIR: `https://artisticinquiry.org/ai-open-letter`
+  - Read: `https://nymag.com/intelligencer/article/ai-generated-content-internet-online-slop-spam.html` (NY Mag title: *"Drowning in Slop"*; the Substack post was *"We're in our slop era"*).
+  - Malik: `https://www.theguardian.com/commentisfree/2025/apr/21/ai-slop-artificial-intelligence-social-media`
+  - Akatsuki image: `https://upload.wikimedia.org/wikipedia/commons/5/5d/Venus_night_side_IR_%28Akatsuki%29.jpg` (JAXA Akatsuki IR2 data; rendering by Meli thev, Creative Commons Attribution 4.0).
+  - Vertumnus image: `https://upload.wikimedia.org/wikipedia/commons/7/74/Giuseppe_Arcimboldo_-_Rudolf_II_of_Habsburg_as_Vertumnus_-_Google_Art_Project.jpg` (public domain).
+  - Part 1 draft passes `--strict --check-urls`: 0 fails, 0 warnings, 3,377 prose words.
 
 ---
 
