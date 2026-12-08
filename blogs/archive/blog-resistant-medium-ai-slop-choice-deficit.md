@@ -12,7 +12,7 @@ devto_id: 5212531
 > *This is **Part 1** of a 4-part series on **The Resistant Medium: Materiality, Code, and Consciousness**:*
 > 1. **Part 1: Why AI Makes Slop: Micro-Choices, Friction, and Authorship** (this article)
 > 2. [**Part 2: 100,000 Years of Material Friction: Ochre to Chola Bronze**](https://dev.to/ganesh_rajendran_art/100000-years-of-material-friction-ochre-to-chola-bronze-5b5m)
-> 3. *Part 3: From Oscilloscopes to Latent Space: When Code Was a Canvas (coming later)*
+> 3. [**Part 3: From Oscilloscopes to Latent Space: When Code Was a Canvas**](https://dev.to/ganesh_rajendran_art/from-oscilloscopes-to-latent-space-when-code-was-a-canvas-49ho)
 > 4. *Part 4: Why Your Brain Knows It Is Art: Consciousness and Rasa (coming later)*
 
 The most convincing fake photograph of 2024 turned out to be real.

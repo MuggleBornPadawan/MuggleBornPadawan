@@ -12,7 +12,7 @@ devto_id: 5212812
 > *This is **Part 2** of a 4-part series on **The Resistant Medium: Materiality, Code, and Consciousness**:*
 > 1. [**Part 1: Why AI Makes Slop: Micro-Choices, Friction, and Authorship**](https://dev.to/ganesh_rajendran_art/why-ai-makes-slop-micro-choices-friction-and-authorship-5hd9)
 > 2. **Part 2: 100,000 Years of Material Friction: Ochre to Chola Bronze** (this article)
-> 3. *Part 3: From Oscilloscopes to Latent Space: When Code Was a Canvas (coming later)*
+> 3. [**Part 3: From Oscilloscopes to Latent Space: When Code Was a Canvas**](https://dev.to/ganesh_rajendran_art/from-oscilloscopes-to-latent-space-when-code-was-a-canvas-49ho)
 > 4. *Part 4: Why Your Brain Knows It Is Art: Consciousness and Rasa (coming later)*
 
 One hundred thousand years ago, in a cave above the Indian Ocean, someone made paint.

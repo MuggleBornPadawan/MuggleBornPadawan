@@ -1,12 +1,12 @@
 ---
 title: "From Oscilloscopes to Latent Space: When Code Was a Canvas"
-published: false
+published: true
 description: "Tracing 75 years of digital art and creative coding from Laposky and AARON to Sougwen Chung and Stable Diffusion, separating craft from AI slop."
 tags: generativeart, digitalart, creativecoding, ai
 series: "The Resistant Medium: Materiality, Code, and Consciousness"
-cover_image:
-canonical_url:
-devto_id:
+cover_image: https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/hvf8ann3ypdxkmo59a6s.png
+canonical_url: https://dev.to/ganesh_rajendran_art/from-oscilloscopes-to-latent-space-when-code-was-a-canvas-49ho
+devto_id: 5213114
 ---
 
 > *This is **Part 3** of a 4-part series on **The Resistant Medium: Materiality, Code, and Consciousness**:*
@@ -29,7 +29,7 @@ Thirteen years later, Ivan Sutherland pressed a light pen against a cathode-ray 
 
 Draw a line, and the program keeps it straight. Move an endpoint, and the connected shapes follow. The drawing became a set of relationships, not a residue of graphite. Sutherland published the work as MIT Lincoln Laboratory Technical Report 296 in 1963. The report is a blueprint for computer-aided design, and also for a new kind of studio: one where the surface remembers, and the hand negotiates with a rule.
 
-![The light pen used with Ivan Sutherland's Sketchpad](https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/SketchpadDissertation-Fig4-1.tif/lossy-page1-960px-SketchpadDissertation-Fig4-1.tif.jpg)
+![The light pen used with Ivan Sutherland's Sketchpad](https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/SketchpadDissertation-Fig4-1.tif/960px-SketchpadDissertation-Fig4-1.tif.jpg)
 
 *The light pen for Ivan Sutherland's Sketchpad system, which ran on the Lincoln Laboratory computer, from his 1963 dissertation. Photograph by Ivan Sutherland, scanned by Kerry Rodden, Creative Commons Attribution-ShareAlike 3.0, via Wikimedia Commons.*
 
@@ -65,7 +65,7 @@ I have traced this lineage before, in [*The Invisible Brush* Part 1](https://dev
 
 ## The Framebuffer Becomes a Studio
 
-In 1973, Richard Shoup built SuperPaint at the Xerox Palo Alto Research Center (PARC). The system ran on a Data General Nova 800, used a graphics tablet and stylus, and stored a full image in a semiconductor framebuffer: roughly 640 by 486 pixels, eight bits deep. Shoup wire-wrapped much of the hardware by hand.
+In 1973, Richard Shoup built SuperPaint at the Xerox Palo Alto Research Center (PARC). The system ran on a Data General Nova 800, used a graphics tablet and stylus, and stored a full image in a semiconductor framebuffer: roughly 640 by 480 pixels (486 visible lines in the National Television System Committee (NTSC) standard), eight bits deep. Shoup wire-wrapped much of the hardware by hand.
 
 The framebuffer changed the physics of erasure. On paper, a mark is permanent. On film, an exposure is permanent. In a framebuffer, a mark is a number, and a number can be changed. The screen became a surface with memory and an undo.
 
@@ -85,7 +85,7 @@ The pattern is consistent. Each new tool moved the resistance. It did not remove
 
 The web made the mediation visible.
 
-In 1996, Olia Lialina made *My Boyfriend Came Back From the War*, a browser-based work built from nested frames, one-bit images, animated GIFs, and hyperlinked fragments of text. Each click divided the screen into smaller frames. The story advanced through cuts, but the cuts were made by the viewer. The work had 76 frames, and the images were black and white because one-bit files loaded faster on a dial-up connection.
+In 1996, Olia Lialina made *My Boyfriend Came Back From the War*, a browser-based work built from nested frames, one-bit images, animated GIFs, and hyperlinked fragments of text. Each click divided the screen into smaller frames. The story advanced through cuts, but the cuts were made by the viewer. The work had dozens of frames, and the images were black and white because one-bit files loaded faster on a dial-up connection.
 
 The browser was the gallery, the frame was the brush, and the network was the drying time. Lialina did not fight the medium's limits. She composed with them.
 
@@ -113,7 +113,7 @@ The script is the artwork. The hash is the seed. The chain is the provenance. Th
 
 In 2015, Sougwen Chung built the first Drawing Operations Unit, a robotic arm with a camera and custom software that tracked her drawing gestures and answered them in real time. She called the collaboration *Mimicry*. The second generation, *Memory* (2017), added a recurrent neural network (RNN) trained on two decades of her own archived drawings. The robot drew alongside her, not from a scraped corpus but from her own hand.
 
-The Victoria and Albert Museum acquired *Memory* in 2022. The acquisition included a print, a film, and the RNN model inside a 3D-printed casing designed to deteriorate over time, like data. The museum described it as the first AI model acquired by a major cultural institution.
+The Victoria and Albert Museum acquired *Memory* in 2022. The acquisition included a print, a film, and the RNN model inside a 3D-printed sculpture — the V&A notes its material evokes data decay. The museum described it as the first AI model acquired by a major cultural institution.
 
 The provenance is the point. Chung's dataset is her own archive. The machine's memory is her memory. The work is a collaboration, but it is not an average of the internet.
 
@@ -147,6 +147,8 @@ Part 4 turns from making to receiving. If friction and provenance explain how a 
 ---
 
 ## References
+
+*References grouped by era: 3a–c early plotters, 4a–b Bell Labs, 8a–d framebuffer era, 21a–e contemporary systems.*
 
 1. **Sutherland, I. E. (1963).** *Sketchpad: A Man-Machine Graphical Communication System*. MIT Lincoln Laboratory Technical Report 296. [PDF](https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-574.pdf).
 2. **Laposky, B. (1952).** *Oscillon 40*. Victoria and Albert Museum. [Object record](https://collections.vam.ac.uk/item/O187634/oscillon-40-photograph-laposky-ben/).
