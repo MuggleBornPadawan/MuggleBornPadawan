@@ -5,7 +5,7 @@ description: "How AI co-design across hardware, networking, and software archite
 tags: ai, architecture, hardware, networking
 series:
 cover_image: https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/ftzrkgzhcgex9e29xn09.png
-canonical_url:
+canonical_url: https://dev.to/ganesh_rajendran_art/the-co-design-flywheel-recursive-ai-across-all-seven-osi-layers-3863
 devto_id: 5173061
 ---
 
