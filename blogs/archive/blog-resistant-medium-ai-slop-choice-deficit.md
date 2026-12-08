@@ -1,12 +1,12 @@
 ---
 title: "Why AI Makes Slop: Micro-Choices, Friction, and Authorship"
-published: false
+published: true
 description: "From Facebook nature slop to Ted Chiang on micro-choices: why statistical prompting erodes photographic trust and strips art of human agency."
 tags: ai, generativeart, art, philosophy
 series: "The Resistant Medium: Materiality, Code, and Consciousness"
 cover_image:
-canonical_url:
-devto_id:
+canonical_url: https://dev.to/ganesh_rajendran_art/why-ai-makes-slop-micro-choices-friction-and-authorship-5hd9
+devto_id: 5212531
 ---
 
 > *This is **Part 1** of a 4-part series on **The Resistant Medium: Materiality, Code, and Consciousness**:*
