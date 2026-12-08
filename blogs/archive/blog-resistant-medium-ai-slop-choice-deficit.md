@@ -23,7 +23,7 @@ The joke is not that the commenters were gullible. The joke is that the feed had
 
 ## The Planet That Looked Fake
 
-Davis's essay, [*"A New Genre of Bad A.I. Art Takes the Stage: Nature Slop"*](https://www.benadavis.com/archives/2024/12/29/a-new-genre-of-bad-art-takes-the-stage-nature-slop/), published by Artnet News in November 2024, is nominally a taxonomy of Facebook posts. It is actually an autopsy of a visual culture that has learned to distrust itself.
+Davis's essay, [*"A New Genre of Bad A.I. Art Takes the Stage: Nature Slop"*](https://www.benadavis.com/archives/2024/12/29/a-new-genre-of-bad-art-takes-the-stage-nature-slop/) (originally published by Artnet News in November 2024; syndicated December 29, 2024 on the author's site), is nominally a taxonomy of Facebook posts. It is actually an autopsy of a visual culture that has learned to distrust itself.
 
 He begins with "Shrimp Jesus": endless variations of Christ assembled from piles of giant shrimp, a cheap hallucination with an old art-historical joke buried inside it. The reference is Arcimboldo, the sixteenth-century painter who built portraits out of fruit, flowers, and vegetables for the Habsburg court. Arcimboldo's joke was that a face is a pattern, and a pattern can be assembled from anything. The Facebook version keeps the pattern and loses the wit. It is Arcimboldo with the authorship scraped out.
 
@@ -173,7 +173,7 @@ The opposite of slop is not polish. It is evidence of a mind at work.
 
 ## References
 
-1. **Ben Davis (2024).** "A New Genre of Bad A.I. Art Takes the Stage: Nature Slop." *Artnet News*, November 24. [Author archive](https://www.benadavis.com/archives/2024/12/29/a-new-genre-of-bad-art-takes-the-stage-nature-slop/).
+1. **Ben Davis (2024).** "A New Genre of Bad A.I. Art Takes the Stage: Nature Slop." *Artnet News*, November 24 (syndicated December 29, 2024 on author site). [Author archive](https://www.benadavis.com/archives/2024/12/29/a-new-genre-of-bad-art-takes-the-stage-nature-slop/).
 2. **Ted Chiang (2024).** "Why A.I. Isn't Going to Make Art." *The New Yorker*, August 31. [Link](https://www.newyorker.com/culture/the-weekend-essay/why-ai-isnt-going-to-make-art).
 3. **Hito Steyerl (2023).** "Mean Images." *New Left Review* 140/141, March–June. [Link](https://newleftreview.org/issues/ii140/articles/hito-steyerl-mean-images).
 4. **Jerry Saltz (2023).** "MoMA's Glorified Lava Lamp: Refik Anadol's Unsupervised Is a Crowd-Pleasing, Like-Generating Mediocrity." *Vulture*, February. [Link](https://www.vulture.com/article/jerry-saltz-moma-refik-anadol-unsupervised.html).
