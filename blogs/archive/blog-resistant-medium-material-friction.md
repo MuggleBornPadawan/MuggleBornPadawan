@@ -13,7 +13,7 @@ devto_id: 5212812
 > 1. [**Part 1: Why AI Makes Slop: Micro-Choices, Friction, and Authorship**](https://dev.to/ganesh_rajendran_art/why-ai-makes-slop-micro-choices-friction-and-authorship-5hd9)
 > 2. **Part 2: 100,000 Years of Material Friction: Ochre to Chola Bronze** (this article)
 > 3. [**Part 3: From Oscilloscopes to Latent Space: When Code Was a Canvas**](https://dev.to/ganesh_rajendran_art/from-oscilloscopes-to-latent-space-when-code-was-a-canvas-49ho)
-> 4. *Part 4: Why Your Brain Knows It Is Art: Consciousness and Rasa (coming later)*
+> 4. [**Part 4: Why Your Brain Knows It Is Art: Consciousness and Rasa**](https://dev.to/ganesh_rajendran_art/why-your-brain-knows-it-is-art-consciousness-and-rasa-41hj)
 
 One hundred thousand years ago, in a cave above the Indian Ocean, someone made paint.
 

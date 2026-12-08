@@ -1,12 +1,12 @@
 ---
 title: "Why Your Brain Knows It Is Art: Consciousness and Rasa"
-published: false
+published: true
 description: "How aesthetic philosophy, Abhinavagupta rasa theory, Walter Benjamin, and neuroscience show art demands lived consciousness and viewer connection."
 tags: art, neuroscience, philosophy, aesthetics
 series: "The Resistant Medium: Materiality, Code, and Consciousness"
-cover_image:
-canonical_url:
-devto_id:
+cover_image: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Bodhisattva_Padmapani%2C_cave_1%2C_Ajanta%2C_India.jpg/960px-Bodhisattva_Padmapani%2C_cave_1%2C_Ajanta%2C_India.jpg
+canonical_url: https://dev.to/ganesh_rajendran_art/why-your-brain-knows-it-is-art-consciousness-and-rasa-41hj
+devto_id: 5213402
 ---
 
 > *This is **Part 4** of a 4-part series on **The Resistant Medium: Materiality, Code, and Consciousness**:*
@@ -152,7 +152,7 @@ The brain knows it is art when it finds another mind on the other side of the su
 8. **Jung, C. G. (1922).** "On the Relation of Analytical Psychology to Poetry."
 9. **Benjamin, W. (1935).** *The Work of Art in the Age of Mechanical Reproduction*.
 10. **Baxandall, M. (1972).** *Painting and Experience in Fifteenth-Century Italy*.
-11. **Vischer, R. (1873).** *Über das optische Formgefühl*. **Lipps, T.** *Ästhetik*. [Stanford Encyclopedia of Philosophy: Empathy](https://plato.stanford.edu/entries/empathy/).
+11. **Vischer, R. (1873).** *Über das optische Formgefühl*. **Lipps, T. (1903–1906).** *Ästhetik: Psychologie des Schönen und der Kunst*. [Stanford Encyclopedia of Philosophy: Empathy](https://plato.stanford.edu/entries/empathy/).
 12. **Gombrich, E. H. (1960).** *Art and Illusion*.
 13. **Kirk, U., Skov, M., Hulme, O., Christensen, M. S., & Zeki, S. (2009).** "Modulation of aesthetic value by semantic context: An fMRI study." *NeuroImage*, 44(3), 1125–1132. [Paper](https://doi.org/10.1016/j.neuroimage.2008.10.009).
 14. **Freedberg, D., & Gallese, V. (2007).** "Motion, emotion and empathy in esthetic experience." *Trends in Cognitive Sciences*, 11(5), 197–203. [Paper](https://doi.org/10.1016/j.tics.2007.02.003).
@@ -160,7 +160,7 @@ The brain knows it is art when it finds another mind on the other side of the su
 16. **Vessel, E. A., Starr, G. G., & Rubin, N. (2013).** "Art reaches within: aesthetic experience, the self and the default-mode network." *Frontiers in Neuroscience*, 7, 258. [Paper](https://doi.org/10.3389/fnins.2013.00258).
 17. **Chatterjee, A., & Vartanian, O. (2014).** "Neuroaesthetics." *Trends in Cognitive Sciences*, 18(7), 370–375. [Paper](https://doi.org/10.1016/j.tics.2014.03.003).
 18. **Chiang, T. (2024).** "Why A.I. Isn't Going to Make Art." *The New Yorker*. [Link](https://www.newyorker.com/culture/the-weekend-essay/why-ai-isnt-going-to-make-art).
-19. **Davis, B. (2024).** "A New Genre of Bad A.I. Art Takes the Stage: Nature Slop." *Artnet News*. [Author archive](https://www.benadavis.com/archives/2024/12/29/a-new-genre-of-bad-art-takes-the-stage-nature-slop/).
+19. **Davis, B. (2024).** "A New Genre of Bad A.I. Art Takes the Stage: Nature Slop." *benadavis.com* (archived from *Artnet News*). [Author archive](https://www.benadavis.com/archives/2024/12/29/a-new-genre-of-bad-art-takes-the-stage-nature-slop/).
 
 ---
 
