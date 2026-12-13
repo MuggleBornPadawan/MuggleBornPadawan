@@ -10,6 +10,6 @@
   },
   "animations": true,
   "tabs": {
-    "mode": "auto"
+    "mode": "on"
   }
 }
