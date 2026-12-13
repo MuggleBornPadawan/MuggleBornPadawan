@@ -2,6 +2,40 @@
   "opencode": {
     "models": [
       {
+        "id": "amazon-ergo-1.0",
+        "name": "Amazon Ergo 1.0",
+        "api": "openai-completions",
+        "provider": "opencode",
+        "baseUrl": "https://opencode.ai/inference/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text"
+        ],
+        "cost": {
+          "input": 1.1,
+          "output": 3.3,
+          "cacheRead": 0.033,
+          "cacheWrite": 1.375
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 131072,
+        "compat": {
+          "supportsStore": false,
+          "supportsStrictMode": true,
+          "maxTokensField": "max_tokens"
+        },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
+        "type": "chat"
+      },
+      {
         "id": "big-pickle",
         "name": "Big Pickle",
         "api": "openai-completions",
@@ -212,8 +246,8 @@
           "max": "max"
         },
         "compat": {
-          "supportsTemperature": false,
           "forceAdaptiveThinking": true,
+          "supportsTemperature": false,
           "supportsMidConvoSystemMessages": true,
           "supportsMidConvoEffort": true
         },
@@ -321,8 +355,8 @@
           "max": "max"
         },
         "compat": {
-          "supportsTemperature": false,
-          "forceAdaptiveThinking": true
+          "forceAdaptiveThinking": true,
+          "supportsTemperature": false
         },
         "inputLimits": {
           "images": {
@@ -360,8 +394,8 @@
           "max": "max"
         },
         "compat": {
-          "supportsTemperature": false,
           "forceAdaptiveThinking": true,
+          "supportsTemperature": false,
           "supportsMidConvoSystemMessages": true
         },
         "inputLimits": {
@@ -400,8 +434,8 @@
           "max": "max"
         },
         "compat": {
-          "supportsTemperature": false,
           "forceAdaptiveThinking": true,
+          "supportsTemperature": false,
           "supportsMidConvoSystemMessages": true,
           "supportsMidConvoEffort": true
         },
@@ -442,51 +476,11 @@
           "off": null
         },
         "compat": {
-          "supportsTemperature": false,
           "forceAdaptiveThinking": true,
+          "supportsTemperature": false,
           "supportsMidConvoSystemMessages": true,
           "supportsMidConvoEffort": true
         },
-        "inputLimits": {
-          "images": {
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
-        },
-        "type": "chat"
-      },
-      {
-        "id": "claude-sonnet-4-5",
-        "name": "Claude Sonnet 4.5",
-        "api": "anthropic-messages",
-        "provider": "opencode",
-        "baseUrl": "https://opencode.ai/inference/anthropic",
-        "reasoning": true,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 3,
-          "output": 15,
-          "cacheRead": 0.3,
-          "cacheWrite": 3.75,
-          "tiers": [
-            {
-              "inputTokensAbove": 200000,
-              "input": 6,
-              "output": 22.5,
-              "cacheRead": 0.6,
-              "cacheWrite": 7.5
-            }
-          ]
-        },
-        "contextWindow": 200000,
-        "maxTokens": 64000,
         "inputLimits": {
           "images": {
             "resize": {
@@ -560,8 +554,8 @@
           "max": "max"
         },
         "compat": {
-          "supportsTemperature": false,
-          "forceAdaptiveThinking": true
+          "forceAdaptiveThinking": true,
+          "supportsTemperature": false
         },
         "inputLimits": {
           "images": {
@@ -600,8 +594,8 @@
           "off": null
         },
         "compat": {
-          "supportsTemperature": false,
           "forceAdaptiveThinking": true,
+          "supportsTemperature": false,
           "supportsMidConvoSystemMessages": true,
           "supportsMidConvoEffort": true
         },
@@ -793,8 +787,8 @@
         "type": "chat"
       },
       {
-        "id": "flint-40b-free",
-        "name": "Flint 40B Free",
+        "id": "flint-v1.1-free",
+        "name": "Flint 1.1 Free",
         "api": "openai-completions",
         "provider": "opencode",
         "baseUrl": "https://opencode.ai/inference/openai/v1",
@@ -809,20 +803,11 @@
           "cacheWrite": 0
         },
         "contextWindow": 262144,
-        "maxTokens": 65536,
+        "maxTokens": 262144,
         "compat": {
           "supportsStore": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens"
-        },
-        "thinkingLevelMap": {
-          "off": null,
-          "minimal": null,
-          "low": "low",
-          "medium": "medium",
-          "high": "high",
-          "xhigh": "xhigh",
-          "max": "max"
         },
         "type": "chat"
       },
@@ -1286,7 +1271,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": false,
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1331,7 +1315,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": false,
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1376,7 +1359,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": false,
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1421,7 +1403,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1466,7 +1447,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1511,7 +1491,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1556,7 +1535,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1601,7 +1579,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1646,7 +1623,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1691,7 +1667,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1745,7 +1720,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsOpenAIGrammarTools": true
         },
@@ -1791,7 +1765,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsOpenAIGrammarTools": true
         },
@@ -1837,7 +1810,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1882,7 +1854,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsOpenAIGrammarTools": true
         },
@@ -1937,7 +1908,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsOpenAIGrammarTools": true
         },
@@ -1983,7 +1953,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -2037,7 +2006,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2093,7 +2061,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2149,7 +2116,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2205,7 +2171,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2261,7 +2226,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2317,7 +2281,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2373,7 +2336,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2429,7 +2391,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2485,7 +2446,61 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
+          "supportsMidConvoSystemMessages": true,
+          "supportsAdditionalTools": true,
+          "supportsOpenAIGrammarTools": true
+        },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "gpt-6.3-astra",
+        "name": "GPT-6.3 Astra",
+        "api": "openai-responses",
+        "provider": "opencode",
+        "baseUrl": "https://opencode.ai/inference/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 8,
+          "output": 40,
+          "cacheRead": 0.4,
+          "cacheWrite": 10,
+          "tiers": [
+            {
+              "inputTokensAbove": 272000,
+              "input": 16,
+              "output": 60,
+              "cacheRead": 0.8,
+              "cacheWrite": 20
+            }
+          ]
+        },
+        "contextWindow": 1050000,
+        "maxTokens": 128000,
+        "compat": {
+          "sessionAffinityFormat": "openai-nosession",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -3093,6 +3108,49 @@
         "type": "chat"
       },
       {
+        "id": "muse-ember-1.1-free",
+        "name": "Muse Ember 1.1 Free",
+        "api": "openai-responses",
+        "provider": "opencode",
+        "baseUrl": "https://opencode.ai/inference/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 270000,
+        "compat": {
+          "sessionAffinityFormat": "openai-nosession"
+        },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": "minimal",
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
         "id": "muse-spark-1.2",
         "name": "Muse Spark 1.2",
         "api": "openai-responses",
@@ -3433,22 +3491,23 @@
         "type": "chat"
       },
       {
-        "id": "seaglass-alpha-free",
-        "name": "Seaglass Alpha Free",
+        "id": "qwen3.8-omni-flash",
+        "name": "Qwen3.8 Omni Flash",
         "api": "openai-completions",
         "provider": "opencode",
         "baseUrl": "https://opencode.ai/inference/openai/v1",
         "reasoning": true,
         "input": [
-          "text"
+          "text",
+          "image"
         ],
         "cost": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
+          "input": 0.113,
+          "output": 0.382,
+          "cacheRead": 0.014,
+          "cacheWrite": 0.113
         },
-        "contextWindow": 1048576,
+        "contextWindow": 1000000,
         "maxTokens": 131072,
         "compat": {
           "supportsStore": false,
@@ -3456,13 +3515,23 @@
           "maxTokensField": "max_tokens"
         },
         "thinkingLevelMap": {
-          "off": null,
-          "minimal": "minimal",
+          "off": "none",
+          "minimal": null,
           "low": "low",
           "medium": "medium",
-          "high": "high",
+          "high": null,
           "xhigh": "xhigh",
-          "max": "max"
+          "max": null
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
         },
         "type": "chat"
       },
@@ -3540,49 +3609,6 @@
           "high": "high",
           "xhigh": "xhigh",
           "max": "max"
-        },
-        "type": "chat"
-      },
-      {
-        "id": "tinsel-alpha-free",
-        "name": "Tinsel Alpha Free",
-        "api": "openai-responses",
-        "provider": "opencode",
-        "baseUrl": "https://opencode.ai/inference/openai/v1",
-        "reasoning": true,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
-        },
-        "contextWindow": 1048576,
-        "maxTokens": 524288,
-        "compat": {
-          "sessionAffinityFormat": "openai-nosession"
-        },
-        "thinkingLevelMap": {
-          "off": null,
-          "minimal": null,
-          "low": null,
-          "medium": null,
-          "high": null,
-          "xhigh": null,
-          "max": "max"
-        },
-        "inputLimits": {
-          "images": {
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
         },
         "type": "chat"
       },
@@ -3711,9 +3737,9 @@
         }
       }
     ],
-    "lastModified": 1796650305000,
-    "etag": "W/\"43082b78b777dc7127d85ef3e0d6425f\"",
-    "checkedAt": 1796715352803
+    "lastModified": 1797171280000,
+    "etag": "W/\"bd7385816d08a9ba29fecc762567d660\"",
+    "checkedAt": 1797173424793
   },
   "opencode-go": {
     "models": [
@@ -3784,8 +3810,8 @@
           "max": "max"
         },
         "compat": {
-          "supportsTemperature": false,
           "forceAdaptiveThinking": true,
+          "supportsTemperature": false,
           "supportsMidConvoEffort": true
         },
         "inputLimits": {
@@ -4075,7 +4101,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true
         },
@@ -4130,7 +4155,6 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
-          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true
         },
@@ -4641,6 +4665,49 @@
         "type": "chat"
       },
       {
+        "id": "muse-ember-1.1-free",
+        "name": "Muse Ember 1.1 Free",
+        "api": "openai-responses",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 270000,
+        "compat": {
+          "sessionAffinityFormat": "openai-nosession"
+        },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": "minimal",
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
         "id": "muse-spark-1.2-contributor",
         "name": "Muse Spark 1.2 Contributor",
         "api": "openai-responses",
@@ -4886,6 +4953,15 @@
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens"
         },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
         "inputLimits": {
           "images": {
             "resize": {
@@ -5020,9 +5096,9 @@
         }
       }
     ],
-    "lastModified": 1796650307000,
-    "etag": "W/\"5105478577bb4a4380e7db17932ac658\"",
-    "checkedAt": 1796715352921
+    "lastModified": 1796995621000,
+    "etag": "W/\"3630b6597d34331d0dc5798af8841540\"",
+    "checkedAt": 1797173424787
   },
   "google": {
     "models": [
@@ -6033,7 +6109,7 @@
     ],
     "lastModified": 1796650266000,
     "etag": "W/\"f0c7518d18f6d8104e1e1529e01fcb6a\"",
-    "checkedAt": 1796715352801
+    "checkedAt": 1797173424791
   },
   "meta": {
     "models": [
@@ -6062,6 +6138,46 @@
               "cacheWrite": 0
             }
           ]
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 524288,
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": "minimal",
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "muse-ember-1.1",
+        "name": "Muse Ember 1.1",
+        "api": "openai-responses",
+        "provider": "meta",
+        "baseUrl": "https://api.meta.ai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.07,
+          "output": 0.35,
+          "cacheRead": 0.002,
+          "cacheWrite": 0
         },
         "contextWindow": 1048576,
         "maxTokens": 524288,
@@ -6327,8 +6443,8 @@
         "type": "chat"
       }
     ],
-    "lastModified": 1794569973000,
-    "etag": "W/\"4734aba09818a066c7f2dca4bb08da6c\"",
-    "checkedAt": 1796715352809
+    "lastModified": 1796995600000,
+    "etag": "W/\"911b393263c3ac27c38ed15a9063217b\"",
+    "checkedAt": 1797173424965
   }
 }
