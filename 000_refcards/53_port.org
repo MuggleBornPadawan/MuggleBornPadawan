@@ -4,12 +4,14 @@
 - [[#trivia][trivia]]
   - [[#art][art]]
   - [[#read-laterrrr][read laterrrr]]
+  - [[#clojure-repl][clojure repl]]
   - [[#random-notes][random notes]]
   - [[#lenny---simon-willison---coding-is-solved-now-what-do-we-do][lenny - simon willison - coding is solved: now what do we do?]]
   - [[#lisp-in-the-age-of-ai---cameron-barre---krisa-jenkins][lisp in the age of ai - cameron barre - krisa jenkins]]
   - [[#lean-programming-language][lean programming language]]
   - [[#john-carmack][john carmack]]
   - [[#coding-harness-skills][coding harness skills]]
+  - [[#rob-pike][rob pike]]
   - [[#anti-patterns][anti patterns]]
   - [[#20-books-to-become-a-world-class-software-engineer][20 books to become a world-class software engineer]]
   - [[#principal-engineer---puneet-patwari][principal engineer - puneet patwari]]
@@ -64,9 +66,20 @@
 - https://x.com/ColinAlexndrArt (ink sketches)
 - https://x.com/JimenaBuenaVida/status/2126057612475265384 (processing)
 - https://x.com/rezaafsharr (pen on paper) 
+
 ** read laterrrr
+- babashka - https://book.babashka.org/master.html
+- repl - https://clojure.org/guides/repl/introduction
+- clojure tutorials - https://gist.github.com/yogthos/be323be0361c589570a6da4ccc85f58f 
 - ai engineering from scratch https://aiengineeringfromscratch.com/
-- clojure from scratch https://tcds.dev/blog/learning-clojure-1-hello-world 
+** clojure repl 
+*** tasks
+- launching local development environments
+- running automated test suites
+- one-off database queries and interventions
+- debugging
+- orchestrating remote machines
+- getting familiar with libraries and APIs
 ** random notes
 - techniques to shrink a language model: quantization, pruning, distillation 
   - https://open.substack.com/pub/bytebytego/p/how-to-shrink-a-language-model-without-295?
@@ -170,6 +183,13 @@
 - https://github.com/obviousworks/Claude-AI-skills-collection-2026
 - https://github.com/Graphify-Labs/graphify
 - https://github.com/juliusbrussee/caveman
+** rob pike
+in 1989, rob pike outlined five foundational rules of programming in his notes on programming in c, emphasizing empirical measurement over speculation, algorithmic simplicity, and the supremacy of data structures.
+1. you cannot tell where a program will spend its time. bottlenecks occur in surprising places, so do not guess. measure before you optimize.
+2. measure. do not tune code until you have measured it. even then, do not tune unless a part of the code keeps the majority of the cpu time.
+3. fancy algorithms are slow when $n$ is small, and $n$ is usually small. fancy algorithms have large constants. until you know that $n$ is frequently large, do not use complex algorithms.
+4. simple data structures and complex code work better than the other way around.
+5. data dominates. if you have chosen the right data structures and organized things well, the algorithms will almost always be self-evident. data structures, not algorithms, are central to programming.
 ** anti patterns
 -   **god object**: a single class that controls too much of the system
 -   **spaghetti code**: programs with a complex and tangled control structure

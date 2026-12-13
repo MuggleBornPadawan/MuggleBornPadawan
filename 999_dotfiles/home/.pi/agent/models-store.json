@@ -2,40 +2,6 @@
   "opencode": {
     "models": [
       {
-        "id": "beam-free",
-        "name": "Beam Free",
-        "api": "openai-completions",
-        "provider": "opencode",
-        "baseUrl": "https://opencode.ai/inference/openai/v1",
-        "reasoning": true,
-        "input": [
-          "text"
-        ],
-        "cost": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
-        },
-        "contextWindow": 1048576,
-        "maxTokens": 131072,
-        "compat": {
-          "supportsStore": false,
-          "supportsStrictMode": true,
-          "maxTokensField": "max_tokens"
-        },
-        "thinkingLevelMap": {
-          "off": null,
-          "minimal": null,
-          "low": "low",
-          "medium": "medium",
-          "high": "high",
-          "xhigh": "xhigh",
-          "max": "max"
-        },
-        "type": "chat"
-      },
-      {
         "id": "big-pickle",
         "name": "Big Pickle",
         "api": "openai-completions",
@@ -246,8 +212,8 @@
           "max": "max"
         },
         "compat": {
-          "forceAdaptiveThinking": true,
           "supportsTemperature": false,
+          "forceAdaptiveThinking": true,
           "supportsMidConvoSystemMessages": true,
           "supportsMidConvoEffort": true
         },
@@ -355,8 +321,8 @@
           "max": "max"
         },
         "compat": {
-          "forceAdaptiveThinking": true,
-          "supportsTemperature": false
+          "supportsTemperature": false,
+          "forceAdaptiveThinking": true
         },
         "inputLimits": {
           "images": {
@@ -394,8 +360,8 @@
           "max": "max"
         },
         "compat": {
-          "forceAdaptiveThinking": true,
           "supportsTemperature": false,
+          "forceAdaptiveThinking": true,
           "supportsMidConvoSystemMessages": true
         },
         "inputLimits": {
@@ -434,8 +400,8 @@
           "max": "max"
         },
         "compat": {
-          "forceAdaptiveThinking": true,
           "supportsTemperature": false,
+          "forceAdaptiveThinking": true,
           "supportsMidConvoSystemMessages": true,
           "supportsMidConvoEffort": true
         },
@@ -476,8 +442,8 @@
           "off": null
         },
         "compat": {
-          "forceAdaptiveThinking": true,
           "supportsTemperature": false,
+          "forceAdaptiveThinking": true,
           "supportsMidConvoSystemMessages": true,
           "supportsMidConvoEffort": true
         },
@@ -594,8 +560,8 @@
           "max": "max"
         },
         "compat": {
-          "forceAdaptiveThinking": true,
-          "supportsTemperature": false
+          "supportsTemperature": false,
+          "forceAdaptiveThinking": true
         },
         "inputLimits": {
           "images": {
@@ -634,8 +600,8 @@
           "off": null
         },
         "compat": {
-          "forceAdaptiveThinking": true,
           "supportsTemperature": false,
+          "forceAdaptiveThinking": true,
           "supportsMidConvoSystemMessages": true,
           "supportsMidConvoEffort": true
         },
@@ -753,6 +719,52 @@
         },
         "contextWindow": 200000,
         "maxTokens": 32000,
+        "compat": {
+          "supportsStore": false,
+          "supportsStrictMode": true,
+          "maxTokensField": "max_tokens",
+          "requiresReasoningContentOnAssistantMessages": true
+        },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": null,
+          "low": "low",
+          "medium": null,
+          "high": "high",
+          "xhigh": null,
+          "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "deepseek-v4.1-flash-ultra-fast",
+        "name": "DeepSeek V4.1 Flash Ultra Fast",
+        "api": "openai-completions",
+        "provider": "opencode",
+        "baseUrl": "https://opencode.ai/inference/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 1.2,
+          "output": 4.8,
+          "cacheRead": 0.024,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 384000,
         "compat": {
           "supportsStore": false,
           "supportsStrictMode": true,
@@ -1274,6 +1286,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": false,
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1318,6 +1331,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": false,
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1362,6 +1376,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": false,
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1406,6 +1421,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1450,6 +1466,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1494,6 +1511,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1538,6 +1556,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1582,6 +1601,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1626,6 +1646,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1670,6 +1691,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1723,6 +1745,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsOpenAIGrammarTools": true
         },
@@ -1768,6 +1791,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsOpenAIGrammarTools": true
         },
@@ -1813,6 +1837,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -1857,6 +1882,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsOpenAIGrammarTools": true
         },
@@ -1911,6 +1937,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsOpenAIGrammarTools": true
         },
@@ -1956,6 +1983,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsOpenAIGrammarTools": true
         },
         "thinkingLevelMap": {
@@ -2009,6 +2037,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2064,6 +2093,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2119,6 +2149,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2174,6 +2205,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2229,6 +2261,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2284,6 +2317,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2339,6 +2373,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2394,6 +2429,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -2449,6 +2485,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true,
           "supportsOpenAIGrammarTools": true
@@ -3430,6 +3467,49 @@
         "type": "chat"
       },
       {
+        "id": "subq-savant-1.4-free",
+        "name": "SubQ Savant 1.4 Free",
+        "api": "openai-responses",
+        "provider": "opencode",
+        "baseUrl": "https://opencode.ai/inference/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 4194304,
+        "maxTokens": 4194304,
+        "compat": {
+          "sessionAffinityFormat": "openai-nosession"
+        },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": null,
+          "low": "low",
+          "medium": null,
+          "high": "high",
+          "xhigh": null,
+          "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
         "id": "tidepool-alpha-free",
         "name": "Tidepool Alpha Free",
         "api": "openai-completions",
@@ -3464,6 +3544,104 @@
         "type": "chat"
       },
       {
+        "id": "tinsel-alpha-free",
+        "name": "Tinsel Alpha Free",
+        "api": "openai-responses",
+        "provider": "opencode",
+        "baseUrl": "https://opencode.ai/inference/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 524288,
+        "compat": {
+          "sessionAffinityFormat": "openai-nosession"
+        },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": null,
+          "low": null,
+          "medium": null,
+          "high": null,
+          "xhigh": null,
+          "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "type": "classifier",
+        "id": "gemini-decision-1",
+        "name": "Gemini Decision 1",
+        "api": "typesafe-system-one",
+        "provider": "opencode",
+        "baseUrl": "https://opencode.ai/inference/systemone/v1",
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.1,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 262144,
+        "compat": {
+          "imageInput": "state-image-urls",
+          "sendImageOptInHeader": false
+        }
+      },
+      {
+        "type": "classifier",
+        "id": "gpt-6-luna-decision",
+        "name": "GPT-6 Luna Decision",
+        "api": "typesafe-system-one",
+        "provider": "opencode",
+        "baseUrl": "https://opencode.ai/inference/systemone/v1",
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.1,
+          "output": 0,
+          "cacheRead": 0.01,
+          "cacheWrite": 0.125,
+          "tiers": [
+            {
+              "inputTokensAbove": 272000,
+              "input": 0.2,
+              "output": 0,
+              "cacheRead": 0.02,
+              "cacheWrite": 0.25
+            }
+          ]
+        },
+        "contextWindow": 922000,
+        "compat": {
+          "imageInput": "state-image-urls",
+          "sendImageOptInHeader": false
+        }
+      },
+      {
         "type": "classifier",
         "id": "jev-1.13",
         "name": "Jev 1.13",
@@ -3471,7 +3649,8 @@
         "provider": "opencode",
         "baseUrl": "https://opencode.ai/inference/systemone/v1",
         "input": [
-          "text"
+          "text",
+          "image"
         ],
         "cost": {
           "input": 0.042,
@@ -3479,7 +3658,11 @@
           "cacheRead": 0,
           "cacheWrite": 0
         },
-        "contextWindow": 32000
+        "contextWindow": 64000,
+        "compat": {
+          "imageInput": "state-image-urls",
+          "sendImageOptInHeader": false
+        }
       },
       {
         "type": "classifier",
@@ -3489,7 +3672,8 @@
         "provider": "opencode",
         "baseUrl": "https://opencode.ai/inference/systemone/v1",
         "input": [
-          "text"
+          "text",
+          "image"
         ],
         "cost": {
           "input": 0,
@@ -3497,18 +3681,45 @@
           "cacheRead": 0,
           "cacheWrite": 0
         },
-        "contextWindow": 32000
+        "contextWindow": 64000,
+        "compat": {
+          "imageInput": "state-image-urls",
+          "sendImageOptInHeader": false
+        }
+      },
+      {
+        "type": "classifier",
+        "id": "jev-1.14",
+        "name": "Jev 1.14",
+        "api": "typesafe-system-one",
+        "provider": "opencode",
+        "baseUrl": "https://opencode.ai/inference/systemone/v1",
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.042,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 64000,
+        "compat": {
+          "imageInput": "state-image-urls",
+          "sendImageOptInHeader": false
+        }
       }
     ],
-    "lastModified": 1796130352000,
-    "etag": "W/\"82d64c8b6acb137c42ddc04d8cca1f26\"",
-    "checkedAt": 1796543321822
+    "lastModified": 1796650305000,
+    "etag": "W/\"43082b78b777dc7127d85ef3e0d6425f\"",
+    "checkedAt": 1796715352803
   },
   "opencode-go": {
     "models": [
       {
-        "id": "beam-free",
-        "name": "Beam Free",
+        "id": "beam-contributor",
+        "name": "Beam Contributor",
         "api": "openai-completions",
         "provider": "opencode-go",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1",
@@ -3573,8 +3784,8 @@
           "max": "max"
         },
         "compat": {
-          "forceAdaptiveThinking": true,
           "supportsTemperature": false,
+          "forceAdaptiveThinking": true,
           "supportsMidConvoEffort": true
         },
         "inputLimits": {
@@ -3790,6 +4001,51 @@
         "type": "chat"
       },
       {
+        "id": "glm-5.4",
+        "name": "GLM-5.4",
+        "api": "openai-completions",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 131072,
+        "compat": {
+          "supportsStore": false,
+          "supportsStrictMode": true,
+          "maxTokensField": "max_tokens"
+        },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": null,
+          "low": "low",
+          "medium": null,
+          "high": "high",
+          "xhigh": null,
+          "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
         "id": "gpt-5.6-luna",
         "name": "GPT-5.6 Luna",
         "api": "openai-responses",
@@ -3819,6 +4075,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true
         },
@@ -3873,6 +4130,7 @@
         "maxTokens": 128000,
         "compat": {
           "sessionAffinityFormat": "openai-nosession",
+          "supportsTemperature": "effort-none",
           "supportsMidConvoSystemMessages": true,
           "supportsAdditionalTools": true
         },
@@ -3946,40 +4204,6 @@
               "jpegQuality": 80
             }
           }
-        },
-        "type": "chat"
-      },
-      {
-        "id": "hy3",
-        "name": "Hy3",
-        "api": "openai-completions",
-        "provider": "opencode-go",
-        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
-        "reasoning": true,
-        "input": [
-          "text"
-        ],
-        "cost": {
-          "input": 0.14,
-          "output": 0.58,
-          "cacheRead": 0.035,
-          "cacheWrite": 0
-        },
-        "contextWindow": 256000,
-        "maxTokens": 128000,
-        "compat": {
-          "supportsStore": false,
-          "supportsStrictMode": true,
-          "maxTokensField": "max_tokens"
-        },
-        "thinkingLevelMap": {
-          "off": "none",
-          "minimal": null,
-          "low": "low",
-          "medium": null,
-          "high": "high",
-          "xhigh": null,
-          "max": null
         },
         "type": "chat"
       },
@@ -4070,40 +4294,6 @@
               "jpegQuality": 80
             }
           }
-        },
-        "type": "chat"
-      },
-      {
-        "id": "hy4-preview",
-        "name": "Hy4 preview",
-        "api": "openai-completions",
-        "provider": "opencode-go",
-        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
-        "reasoning": true,
-        "input": [
-          "text"
-        ],
-        "cost": {
-          "input": 0.834,
-          "output": 2.501,
-          "cacheRead": 0.042,
-          "cacheWrite": 0
-        },
-        "contextWindow": 1048576,
-        "maxTokens": 65536,
-        "compat": {
-          "supportsStore": false,
-          "supportsStrictMode": true,
-          "maxTokensField": "max_tokens"
-        },
-        "thinkingLevelMap": {
-          "off": "none",
-          "minimal": null,
-          "low": null,
-          "medium": null,
-          "high": "high",
-          "xhigh": null,
-          "max": null
         },
         "type": "chat"
       },
@@ -4392,7 +4582,7 @@
           "cacheWrite": 0
         },
         "contextWindow": 1000000,
-        "maxTokens": 512000,
+        "maxTokens": 524288,
         "compat": {
           "supportsStore": false,
           "supportsStrictMode": true,
@@ -4407,6 +4597,37 @@
           "xhigh": "xhigh",
           "max": "max"
         },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "minimax-m4",
+        "name": "MiniMax M4",
+        "api": "anthropic-messages",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/anthropic",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.8,
+          "output": 3.1,
+          "cacheRead": 0.05,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 262144,
         "inputLimits": {
           "images": {
             "resize": {
@@ -4676,11 +4897,132 @@
           }
         },
         "type": "chat"
+      },
+      {
+        "id": "subq-savant-1.4-free",
+        "name": "SubQ Savant 1.4 Free",
+        "api": "openai-responses",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 4194304,
+        "maxTokens": 4194304,
+        "compat": {
+          "sessionAffinityFormat": "openai-nosession"
+        },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": null,
+          "low": "low",
+          "medium": null,
+          "high": "high",
+          "xhigh": null,
+          "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "type": "classifier",
+        "id": "gemini-decision-1",
+        "name": "Gemini Decision 1",
+        "api": "typesafe-system-one",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/systemone/v1",
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.1,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 262144,
+        "compat": {
+          "imageInput": "state-image-urls",
+          "sendImageOptInHeader": false
+        }
+      },
+      {
+        "type": "classifier",
+        "id": "gpt-6-luna-decision",
+        "name": "GPT-6 Luna Decision",
+        "api": "typesafe-system-one",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/systemone/v1",
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.1,
+          "output": 0,
+          "cacheRead": 0.01,
+          "cacheWrite": 0.125,
+          "tiers": [
+            {
+              "inputTokensAbove": 272000,
+              "input": 0.2,
+              "output": 0,
+              "cacheRead": 0.02,
+              "cacheWrite": 0.25
+            }
+          ]
+        },
+        "contextWindow": 922000,
+        "compat": {
+          "imageInput": "state-image-urls",
+          "sendImageOptInHeader": false
+        }
+      },
+      {
+        "type": "classifier",
+        "id": "jev-1.14",
+        "name": "Jev 1.14",
+        "api": "typesafe-system-one",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/systemone/v1",
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.042,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 64000,
+        "compat": {
+          "imageInput": "state-image-urls",
+          "sendImageOptInHeader": false
+        }
       }
     ],
-    "lastModified": 1796130354000,
-    "etag": "W/\"637368867896570ee90e09bb8e448f92\"",
-    "checkedAt": 1796543322138
+    "lastModified": 1796650307000,
+    "etag": "W/\"5105478577bb4a4380e7db17932ac658\"",
+    "checkedAt": 1796715352921
   },
   "google": {
     "models": [
@@ -4846,19 +5188,10 @@
           "image"
         ],
         "cost": {
-          "input": 1.25,
-          "output": 10,
-          "cacheRead": 0.125,
-          "cacheWrite": 0,
-          "tiers": [
-            {
-              "inputTokensAbove": 200000,
-              "input": 2.5,
-              "output": 15,
-              "cacheRead": 0.25,
-              "cacheWrite": 0
-            }
-          ]
+          "input": 0.75,
+          "output": 3.75,
+          "cacheRead": 0.075,
+          "cacheWrite": 0
         },
         "contextWindow": 1048576,
         "maxTokens": 65536,
@@ -5284,9 +5617,9 @@
           "image"
         ],
         "cost": {
-          "input": 2,
-          "output": 10,
-          "cacheRead": 0.1,
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
           "cacheWrite": 0
         },
         "contextWindow": 1048576,
@@ -5326,9 +5659,9 @@
           "image"
         ],
         "cost": {
-          "input": 2,
-          "output": 10,
-          "cacheRead": 0.1,
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
           "cacheWrite": 0
         },
         "contextWindow": 1048576,
@@ -5698,9 +6031,9 @@
         "type": "chat"
       }
     ],
-    "lastModified": 1795526524000,
-    "etag": "W/\"430f47cc3730962787ad8f9f5b38734f\"",
-    "checkedAt": 1796543321834
+    "lastModified": 1796650266000,
+    "etag": "W/\"f0c7518d18f6d8104e1e1529e01fcb6a\"",
+    "checkedAt": 1796715352801
   },
   "meta": {
     "models": [
@@ -5996,6 +6329,6 @@
     ],
     "lastModified": 1794569973000,
     "etag": "W/\"4734aba09818a066c7f2dca4bb08da6c\"",
-    "checkedAt": 1796543321537
+    "checkedAt": 1796715352809
   }
 }
