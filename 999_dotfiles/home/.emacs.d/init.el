@@ -477,6 +477,14 @@
         :models '("muse-spark-1.3-contributor"
                   "muse-spark-1.2-contributor"))))
 
+  ;; Define local llama.cpp server backend
+  (gptel-make-openai "llama.cpp"
+    :host "localhost:8080"
+    :protocol "http"
+    :endpoint "/v1/chat/completions"
+    :stream t
+    :models '("qwen2.5-3b-instruct-q4_k_m"))
+
   ;; Set pass store time 
   (setenv "PASSWORD_STORE_CLIP_TIME" "3600")
 
@@ -501,6 +509,25 @@
 
   ;; Update the system message since gptel--system-message is a defvar and won't automatically update from gptel-directives configuration set in :config
   (setq gptel--system-message (alist-get 'default gptel-directives)))
+
+(defun my/gptel-llama ()
+  "Open a gptel chat buffer using the local llama.cpp backend, starting llama-server if needed."
+  (interactive)
+  (require 'gptel)
+  (unless (or (process-live-p (get-process "llama-server"))
+              (condition-case nil
+                  (let ((proc (open-network-stream "llama-check" nil "localhost" 8080)))
+                    (delete-process proc)
+                    t)
+                (error nil)))
+    (start-process "llama-server" "*llama-server*"
+                   "llama-server"
+                   "-m" (expand-file-name "~/models/qwen2.5-3b-instruct-q4_k_m.gguf")
+                   "--port" "8080")
+    (message "Started llama-server on port 8080"))
+  (with-current-buffer (gptel "*llama.cpp*")
+    (setq-local gptel-backend (gptel-get-backend "llama.cpp")
+                gptel-model 'qwen2.5-3b-instruct-q4_k_m)))
 
 ;; trivia
 (global-set-key (kbd "C-j") 'eval-print-last-sexp)

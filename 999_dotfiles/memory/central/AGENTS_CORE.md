@@ -5,7 +5,7 @@
 
 ## [Safety] Machine & Lean Box Safety
 - Lean box: 6.3 GiB RAM, 31 GiB btrfs disk, 8-thread CPU (Crostini Debian 12). Prefer `bb` (~15ms/30MB).
-- No `ollama run`/`docker pull`/`clojure -P`/`lein deps` or >100MB downloads without ask.
+- No `llama-cli`/`llama-server` model downloads, `docker pull`, `clojure -P`, `lein deps`, or >100MB downloads without ask. (Local LLM: `llama.cpp` at `~/.local/bin/llama-{cli,server}`; `ollama` removed.)
 
 ## Primary & Exclusive Stack: Lean Clojure
 - Stack: Clojure (JVM) or Babashka (`bb`).
