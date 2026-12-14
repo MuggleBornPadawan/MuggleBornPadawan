@@ -1,0 +1,1247 @@
+[{:updated-at "2026-12-14T05:29:19.820440392Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/ibrahimmahama3"],
+  :name "Ibrahim Mahama",
+  :nationality "GH",
+  :rank 1,
+  :artreview-url "https://artreview.com/artist/ibrahim-mahama/",
+  :phones ["+44 (0) 207 930 5373"],
+  :website "https://www.whitecube.com",
+  :emails ["enquiries@whitecube.com"]}
+ {:updated-at "2026-12-14T05:29:24.646075605Z",
+  :category "Artist",
+  :socials
+  ["https://www.instagram.com/gladstone.gallery"
+   "https://www.youtube.com/@gladstonegallery"],
+  :name "Arthur Jafa",
+  :nationality "-",
+  :rank 2,
+  :artreview-url "https://artreview.com/artist/arthur-jafa/",
+  :phones ["+1 212-206-9300"],
+  :website "https://www.gladstonegallery.com",
+  :emails
+  ["info@gladstonegallery.com"
+   "sales@gladstonegallery.com"
+   "press@gladstonegallery.com"]}
+ {:updated-at "2026-12-14T05:29:28.420318880Z",
+  :category "Curator",
+  :socials [],
+  :name "Beatrix Ruf",
+  :nationality "DE",
+  :rank 3,
+  :artreview-url "https://artreview.com/artist/beatrix-ruf/",
+  :phones [],
+  :website "https://hartwigartfoundation.nl",
+  :emails
+  ["contact@hartwigartfoundation.nl" "press@hartwigartfoundation.nl"]}
+ {:updated-at "2026-12-14T05:38:48.764311501Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/kiangmalingue"],
+  :name "Ho Tzu Nyen",
+  :nationality "-",
+  :rank 4,
+  :artreview-url "https://artreview.com/artist/ho-tzu-nyen/",
+  :phones ["+852 2810 0317" "+1 (917) 722 8228"],
+  :website "https://kiangmalingue.com",
+  :emails
+  ["office@kiangmalingue.com"
+   "sarah@kiangmalingue.com"
+   "ella@kiangmalingue.com"]}
+ {:updated-at "2026-12-14T05:38:52.345725992Z",
+  :category "Artist",
+  :socials [],
+  :name "Cao Fei",
+  :nationality "CN",
+  :rank 5,
+  :artreview-url "https://artreview.com/artist/cao-fei/",
+  :phones [],
+  :website "https://www.caofei.com",
+  :emails ["info@caofei.com"]}
+ {:updated-at "2026-12-14T05:38:57.055392846Z",
+  :category "Funder",
+  :socials [],
+  :name "Vincent Worms & Sandra Terdjman",
+  :nationality "-",
+  :rank 6,
+  :artreview-url
+  "https://artreview.com/artist/vincent-worms-sandra-terdjman/",
+  :phones ["+33 1 42 51 83 49"],
+  :website "https://kadist.org",
+  :emails ["contact@kadist.org"]}
+ {:updated-at "2026-12-14T05:39:00.229623702Z",
+  :category "Curator",
+  :socials [],
+  :name "Sheikha Hoor Al Qasimi",
+  :nationality "-",
+  :rank 7,
+  :artreview-url
+  "https://artreview.com/artist/sheikha-hoor-al-qasimi/",
+  :phones ["+971 6 548 1381" "+971 6 568 5050"],
+  :website "https://www.sharjahart.org",
+  :emails
+  ["info@sharjahart.org"
+   "shop@sharjahart.org"
+   "institute@sharjahart.org"]}
+ {:updated-at "2026-12-14T05:39:06.476023615Z",
+  :category "Artist",
+  :socials [],
+  :name "Theaster Gates",
+  :nationality "-",
+  :rank 8,
+  :artreview-url "https://artreview.com/artist/theaster-gates/",
+  :phones [],
+  :website "https://www.theastergates.com",
+  :emails
+  ["studio@theastergates.com"
+   "florie.hutchinson@gmail.com"
+   "info@rebuild-foundation.org"]}
+ {:updated-at "2026-12-14T05:39:11.188725966Z",
+  :category "Thinker",
+  :socials [],
+  :name "Yuk Hui",
+  :nationality "HK",
+  :rank 9,
+  :artreview-url "https://artreview.com/artist/yuk-hui/",
+  :phones [],
+  :website "https://www.eur.nl/en/people/yuk-hui",
+  :emails []}
+ {:updated-at "2026-12-14T05:39:16.191939574Z",
+  :category "Funder",
+  :socials ["https://www.instagram.com/almayassahamad"],
+  :name "Sheikha Al-Mayassa bint Hamad bin Khalifa Al-Thani",
+  :nationality "QA",
+  :rank 10,
+  :artreview-url
+  "https://artreview.com/artist/sheikha-al-mayassa-bint-hamad-bin-khalifa-al-thani/",
+  :phones ["+974 4452 5555"],
+  :website "https://qm.org.qa",
+  :emails
+  ["visitorexperience@qm.org.qa"
+   "sponsorships@qm.org.qa"
+   "infonmoq@qm.org.qa"]}
+ {:updated-at "2026-12-14T05:39:22.372148802Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/francoisghebaly"],
+  :name "Christine Sun Kim",
+  :nationality "-",
+  :rank 11,
+  :artreview-url "https://artreview.com/artist/christine-sun-kim/",
+  :phones ["+1 323 282 5187" "+1 646 559 9400" "+86 10 84562054"],
+  :website "https://www.ghebaly.com",
+  :emails
+  ["info@ghebaly.com"
+   "salesteam@ghebaly.com"
+   "press@ghebaly.com"
+   "info@whitespace.cn"]}
+ {:updated-at "2026-12-14T05:39:28.801580495Z",
+  :category "Artist Collective",
+  :socials [],
+  :name "Forensic Architecture",
+  :nationality "ITL",
+  :rank 12,
+  :artreview-url "https://artreview.com/artist/forensic-architecture/",
+  :phones [],
+  :website "https://forensic-architecture.org",
+  :emails
+  ["info@forensic-architecture.org" "am@forensic-architecture.org"]}
+ {:updated-at "2026-12-14T05:39:32.692316829Z",
+  :category "Artist Collective",
+  :socials
+  ["https://www.facebook.com/blaxtarlines"
+   "https://twitter.com/blaxtarlines"
+   "https://www.instagram.com/blaxtarlines"],
+  :name "blaxTARLINES",
+  :nationality "GH",
+  :rank 13,
+  :artreview-url "https://artreview.com/artist/blaxtarlines/",
+  :phones ["+233244464571" "+233244258425"],
+  :website "https://blaxtarlineskumasi.wordpress.com",
+  :emails ["blaxtarlines@gmail.com"]}
+ {:updated-at "2026-12-14T05:39:36.159474145Z",
+  :category "Funder",
+  :socials [],
+  :name "Yana Peel",
+  :nationality "CA",
+  :rank 14,
+  :artreview-url "https://artreview.com/artist/yana-peel/",
+  :phones [],
+  :website "https://www.chanel.com",
+  :emails []}
+ {:updated-at "2026-12-14T05:39:42.633435740Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/maureenpaley"],
+  :name "Lawrence Abu Hamdan",
+  :nationality "GB-LB",
+  :rank 15,
+  :artreview-url "https://artreview.com/artist/lawrence-abu-hamdan/",
+  :phones ["+44 20 7729 4112" "+33 1 44 54 01 58"],
+  :website "https://www.maureenpaley.com",
+  :emails ["info@maureenpaley.com" "contact@mor-charpentier.com"]}
+ {:updated-at "2026-12-14T05:39:48.768710290Z",
+  :category "Funder",
+  :socials [],
+  :name "Kiran Nadar",
+  :nationality "IN",
+  :rank 16,
+  :artreview-url "https://artreview.com/artist/kiran-nadar/",
+  :phones ["+91 11 4916 0000"],
+  :website "https://www.knma.in",
+  :emails
+  ["info@knma.org"
+   "knma@hcl.com"
+   "knma@shivnadarfoundation.org"
+   "press@knma.org"]}
+ {:updated-at "2026-12-14T05:39:53.064409415Z",
+  :category "Curator",
+  :socials ["https://www.instagram.com/dhakadiana"],
+  :name "Diana Campbell",
+  :nationality "-",
+  :rank 17,
+  :artreview-url "https://artreview.com/artist/diana-campbell/",
+  :phones ["+8802 8878784"],
+  :website "https://www.samdani.com.bd",
+  :emails
+  ["info@samdani.com.bd"
+   "contact@hartwigartfoundation.nl"
+   "press@hartwigartfoundation.nl"]}
+ {:updated-at "2026-12-14T05:39:57.982969992Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/mariangoodmangallery"],
+  :name "Nan Goldin",
+  :nationality "-",
+  :rank 18,
+  :artreview-url "https://artreview.com/artist/nan-goldin/",
+  :phones ["+1 212 977 7160" "+33 1 48 04 70 52"],
+  :website "https://www.mariangoodman.com",
+  :emails ["newyork@mariangoodman.com" "paris@mariangoodman.com"]}
+ {:updated-at "2026-12-14T05:40:04.915098380Z",
+  :category "Artist",
+  :socials [],
+  :name "Wael Shawky",
+  :nationality "EG",
+  :rank 19,
+  :artreview-url "https://artreview.com/artist/wael-shawky/",
+  :phones ["+44 20 7724 2739" "+49 40 37 51 99 40" "+961 1 566 550"],
+  :website "https://www.lissongallery.com",
+  :emails
+  ["contact@lissongallery.com"
+   "galerie@sfeir-semler.com"
+   "beirut@sfeir-semler.com"]}
+ {:updated-at "2026-12-14T05:40:13.328359227Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/yanceyrichardsongallery"],
+  :name "Zanele Muholi",
+  :nationality "-",
+  :rank 20,
+  :artreview-url "https://artreview.com/artist/zanele-muholi/",
+  :phones ["+1 646-230-9610" "+27 21 462 1500"],
+  :website "https://www.yanceyrichardson.com",
+  :emails ["info@yanceyrichardson.com" "info@stevenson.info"]}
+ {:updated-at "2026-12-14T05:40:19.796194021Z",
+  :category "Funder",
+  :socials
+  ["https://www.instagram.com/luma_arles"
+   "https://www.facebook.com/lumaarles"
+   "https://www.youtube.com/channel/UC-luma"
+   "https://www.linkedin.com/company/luma-arles"],
+  :name "Maja Hoffmann",
+  :nationality "CH",
+  :rank 21,
+  :artreview-url "https://artreview.com/artist/maja-hoffmann/",
+  :phones ["+33465881000"],
+  :website "https://www.luma.org",
+  :emails
+  ["info@luma-arles.org"
+   "press@luma-arles.org"
+   "accueil@luma-arles.org"]}
+ {:updated-at "2026-12-14T05:40:24.814431379Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/yinkashonibarestudio"],
+  :name "Yinka Shonibare",
+  :nationality "GB-NG",
+  :rank 22,
+  :artreview-url "https://artreview.com/artist/yinka-shonibare/",
+  :phones [],
+  :website "https://yinkashonibare.com",
+  :emails ["info@yinkashonibare.com"]}
+ {:updated-at "2026-12-14T05:40:30.035407501Z",
+  :category "Artist",
+  :socials [],
+  :name "Tracey Emin",
+  :nationality "GB",
+  :rank 23,
+  :artreview-url "https://artreview.com/artist/tracey-emin/",
+  :phones ["+33 (0) 1 87 39 85 97"],
+  :website "https://whitecube.com",
+  :emails []}
+ {:updated-at "2026-12-14T05:40:35.347174642Z",
+  :category "Artist",
+  :socials [],
+  :name "Rirkrit Tiravanija",
+  :nationality "-",
+  :rank 24,
+  :artreview-url "https://artreview.com/artist/rirkrit-tiravanija/",
+  :phones [],
+  :website "https://www.davidzwirner.com/artists/rirkrit-tiravanija",
+  :emails []}
+ {:updated-at "2026-12-14T05:40:40.932769872Z",
+  :category "Artist",
+  :socials
+  ["https://twitter.com/trevorpaglen"
+   "https://www.facebook.com/paglen"],
+  :name "Trevor Paglen",
+  :nationality "-",
+  :rank 25,
+  :artreview-url "https://artreview.com/artist/trevor-paglen/",
+  :phones ["+1 212 421 3292" "+1 415 255-9508"],
+  :website "https://paglen.com",
+  :emails
+  ["info@pacegallery.com"
+   "inquiries@pacegallery.com"
+   "info@jessicasilvermangallery.com"
+   "communications@jessicasilvermangallery.com"]}
+ {:updated-at "2026-12-14T05:40:49.184995991Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/sikkemamalloyjenkins"],
+  :name "Raven Chacon",
+  :nationality "INDIG-US",
+  :rank 26,
+  :artreview-url "https://artreview.com/artist/raven-chacon/",
+  :phones ["+1 212-929-2262"],
+  :website "https://www.smjny.com",
+  :emails ["gallery@smjny.com"]}
+ {:updated-at "2026-12-14T05:40:52.661346450Z",
+  :category "Funder",
+  :socials
+  ["https://www.instagram.com/fondazioneprada"
+   "https://www.facebook.com/fondazioneprada"],
+  :name "Miuccia Prada",
+  :nationality "IT",
+  :rank 27,
+  :artreview-url "https://artreview.com/artist/miuccia-prada/",
+  :phones ["+39 02 5666 2611" "+39 02 550281"],
+  :website "https://www.fondazioneprada.org",
+  :emails
+  ["info@fondazioneprada.org"
+   "press@fondazioneprada.org"
+   "corporatepress@prada.com"]}
+ {:updated-at "2026-12-14T05:40:56.250820496Z",
+  :category "Curator",
+  :socials [],
+  :name "Raphael Fonseca",
+  :nationality "BR",
+  :rank 28,
+  :artreview-url "https://artreview.com/artist/raphael-fonseca/",
+  :phones [],
+  :website "https://www.denverartmuseum.org",
+  :emails ["raphaelfonseca@gmail.com"]}
+ {:updated-at "2026-12-14T05:41:02.622744074Z",
+  :category "Curator, Museum Director",
+  :socials [],
+  :name "Suhanya Raffel & Doryun Chong",
+  :nationality "AU-KR",
+  :rank 29,
+  :artreview-url
+  "https://artreview.com/artist/suhanya-raffel-doryun-chong/",
+  :phones ["+852 2200 0217" "+852 2200 0022" "+852 2200 0800"],
+  :website "https://www.mplus.org.hk",
+  :emails
+  ["ticketinfo@wkcda.hk"
+   "members@mplus.org.hk"
+   "patrons@mplus.org.hk"
+   "supportmplus@mplus.org.hk"
+   "learn@mplus.org.hk"
+   "eventsales@mplus.org.hk"]}
+ {:updated-at "2026-12-14T05:41:08.026441961Z",
+  :category "Funder",
+  :socials
+  ["https://www.instagram.com/fsrr_torino/"
+   "https://www.facebook.com/FondazioneSandrettoReRebaudengo/"],
+  :name "Patrizia Sandretto Re Rebaudengo",
+  :nationality "IT",
+  :rank 30,
+  :artreview-url
+  "https://artreview.com/artist/patrizia-sandretto-re-rebaudengo/",
+  :phones ["+39 011 3797600" "+39 011 3797361" "+39 011 3797631"],
+  :website "https://fsrr.org",
+  :emails
+  ["info@fsrr.org"
+   "press@fsrr.org"
+   "dip.educativo@fsrr.org"
+   "convegni@fsrr.org"
+   "campo@fsrr.org"
+   "exhibition@fsrr.org"
+   "venezia@fsrr.org"
+   "accessibilita@fsrr.org"]}
+ {:updated-at "2026-12-14T05:41:13.925240036Z",
+  :category "Curator",
+  :socials [],
+  :name "Natasha Ginwala",
+  :nationality "IN-LK",
+  :rank 31,
+  :artreview-url "https://artreview.com/artist/natasha-ginwala/",
+  :phones ["+49 30 254860"],
+  :website "https://natashaginwala.com",
+  :emails ["post@gropiusbau.de"]}
+ {:updated-at "2026-12-14T05:41:19.701738283Z",
+  :category "Curator, Funder",
+  :socials [],
+  :name "Beatrice Bulgari, Alessandro Rabottini & Leonardo Bigazzi",
+  :nationality "IT",
+  :rank 32,
+  :artreview-url
+  "https://artreview.com/artist/beatrice-bulgari-alessandro-rabottini-leonardo-bigazzi/",
+  :phones ["+447989446557" "+393492529989" "+393397041657"],
+  :website "https://inbetweenartfilm.com/",
+  :emails
+  ["inbetweenartfilm@gmail.com"
+   "matthew@sam-talbot.com"
+   "lara@larafacco.com"
+   "claudia@larafacco.com"]}
+ {:updated-at "2026-12-14T05:41:24.412669537Z",
+  :category "Thinker",
+  :socials [],
+  :name "Fred Moten",
+  :nationality "-",
+  :rank 33,
+  :artreview-url "https://artreview.com/artist/fred-moten/",
+  :phones ["+1 212 998 1638"],
+  :website
+  "https://tisch.nyu.edu/performance-studies/faculty-and-staff/fred-moten",
+  :emails ["fred.moten@nyu.edu"]}
+ {:updated-at "2026-12-14T05:41:29.531457297Z",
+  :category "Artist",
+  :socials [],
+  :name "Ayoung Kim",
+  :nationality "KR",
+  :rank 34,
+  :artreview-url "https://artreview.com/artist/ayoung-kim/",
+  :phones [],
+  :website "https://www.galleryhyundai.com",
+  :emails ["ayoungkimstudio@gmail.com" "ms.kim@galleryhyundai.com"]}
+ {:updated-at "2026-12-14T05:41:34.299271316Z",
+  :category "Artist",
+  :socials [],
+  :name "Basel Abbas & Ruanne Abou-Rahme",
+  :nationality "CY-US",
+  :rank 35,
+  :artreview-url
+  "https://artreview.com/artist/basel-abbas-ruanne-abou-rahme/",
+  :phones [],
+  :website "",
+  :emails []}
+ {:updated-at "2026-12-14T05:41:40.583532511Z",
+  :category "Curator",
+  :socials
+  ["https://instagram.com/serpentineuk"
+   "https://facebook.com/SerpentineGalleries"
+   "https://twitter.com/SerpentineUK"],
+  :name "Amal Khalaf",
+  :nationality "BH-SG",
+  :rank 36,
+  :artreview-url "https://artreview.com/artist/amal-khalaf/",
+  :phones ["+44 20 7402 6075"],
+  :website "https://www.serpentinegalleries.org",
+  :emails
+  ["information@serpentinegalleries.org"
+   "ticketing@serpentinegalleries.org"
+   "shop@serpentinegalleries.org"
+   "feedback@serpentinegalleries.org"
+   "nicolass@serpentinegalleries.org"]}
+ {:updated-at "2026-12-14T05:41:46.013962396Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/florentinaholzinger/"],
+  :name "Florentina Holzinger",
+  :nationality "AT",
+  :rank 37,
+  :artreview-url "https://artreview.com/artist/florentina-holzinger/",
+  :phones [],
+  :website "https://www.ropac.net/artists/50-florentina-holzinger/",
+  :emails ["office@neonlobster.org"]}
+ {:updated-at "2026-12-14T05:41:51.392629363Z",
+  :category "Artist",
+  :socials [],
+  :name "Josh Kline",
+  :nationality "-",
+  :rank 38,
+  :artreview-url "https://artreview.com/artist/josh-kline-2/",
+  :phones ["+44 (0)20 7724 2739" "+1 212 505 6431" "+1 646 415 7712"],
+  :website "https://www.lissongallery.com/artists/josh-kline",
+  :emails ["contact@lissongallery.com" "office@47canal.us"]}
+ {:updated-at "2026-12-14T05:41:55.034555667Z",
+  :category "Curator",
+  :socials ["https://www.instagram.com/hansulrichobrist"],
+  :name "Hans Ulrich Obrist",
+  :nationality "CH",
+  :rank 39,
+  :artreview-url "https://artreview.com/artist/hans-ulrich-obrist/",
+  :phones ["+44 20 7402 6075"],
+  :website "https://www.serpentinegalleries.org",
+  :emails
+  ["information@serpentinegalleries.org"
+   "feedback@serpentinegalleries.org"]}
+ {:updated-at "2026-12-14T05:41:58.880750328Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/saodatismailova"],
+  :name "Saodat Ismailova",
+  :nationality "-",
+  :rank 40,
+  :artreview-url "https://artreview.com/artist/saodat-ismailova/",
+  :phones [],
+  :website "",
+  :emails ["isaodat@gmail.com"]}
+ {:updated-at "2026-12-14T05:42:04.655997069Z",
+  :category "Museum Director",
+  :socials [],
+  :name "Adriano Pedrosa",
+  :nationality "BR",
+  :rank 41,
+  :artreview-url "https://artreview.com/artist/adriano-pedrosa/",
+  :phones ["+55 11 3149 5959"],
+  :website "https://masp.art.br",
+  :emails ["acervo@masp.org.br"]}
+ {:updated-at "2026-12-14T05:42:10.785327257Z",
+  :category "Curator",
+  :socials
+  ["https://www.instagram.com/newmuseum"
+   "https://www.facebook.com/newmuseum"
+   "https://x.com/newmuseum"
+   "https://www.linkedin.com/company/new-museum-of-contemporary-art"],
+  :name "Massimiliano Gioni",
+  :nationality "IT",
+  :rank 42,
+  :artreview-url "https://artreview.com/artist/massimiliano-gioni/",
+  :phones ["+1 212-219-1222" "+39 02 84183012"],
+  :website "https://www.newmuseum.org",
+  :emails
+  ["info@newmuseum.org"
+   "info@fondazionenicolatrussardi.com"
+   "press@fondazionenicolatrussardi.com"]}
+ {:updated-at "2026-12-14T05:42:15.001250654Z",
+  :category "Funder",
+  :socials [],
+  :name "Francesca Thyssen-Bornemisza, Markus Reymann & Rosa Ferré",
+  :nationality "CH-DE-ES",
+  :rank 43,
+  :artreview-url
+  "https://artreview.com/artist/francesca-thyssen-bornemisza-markus-reymann-rosa-ferre/",
+  :phones ["+34 91 527 59 86"],
+  :website "https://tba21.org",
+  :emails
+  ["office@tba21.org"
+   "ludovic.assemat@tba21.org"
+   "leticia.vilamea@tba21.org"]}
+ {:updated-at "2026-12-14T05:42:19.913956630Z",
+  :category "Museum Director",
+  :socials [],
+  :name "Eugene Tan",
+  :nationality "-",
+  :rank 44,
+  :artreview-url "https://artreview.com/artist/eugene-tan/",
+  :phones ["+65 9455 9507" "+65 6697 9747"],
+  :website "https://www.singaporeartmuseum.sg",
+  :emails ["asri.hanapi@singaporeartmuseum.sg"]}
+ {:updated-at "2026-12-14T05:42:25.850777873Z",
+  :category "Museum Director",
+  :socials [],
+  :name "Mami Kataoka",
+  :nationality "JP",
+  :rank 45,
+  :artreview-url "https://artreview.com/artist/mami-kataoka/",
+  :phones ["+81-3-6406-6606" "+81-47-316-2772" "050-5541-8600"],
+  :website "https://www.mori.art.museum",
+  :emails ["mam-pr@kyodo-pr.co.jp" "koho@mori.co.jp"]}
+ {:updated-at "2026-12-14T05:42:29.539173758Z",
+  :category "Funder",
+  :socials [],
+  :name "François Pinault",
+  :nationality "FR",
+  :rank 46,
+  :artreview-url "https://artreview.com/artist/francois-pinault/",
+  :phones [],
+  :website "https://www.pinaultcollection.com",
+  :emails
+  ["recrutement@pinaultcollection.com"
+   "boursedecommerce@finnpartners.com"]}
+ {:updated-at "2026-12-14T05:42:35.989134184Z",
+  :category "Curator",
+  :socials
+  ["https://www.instagram.com/antoniamcarver/"
+   "https://www.instagram.com/art_jameel/"],
+  :name "Antonia Carver",
+  :nationality "GB",
+  :rank 47,
+  :artreview-url "https://artreview.com/artist/antonia-carver/",
+  :phones ["+971 4 873 9800" "+966 12 228 3430"],
+  :website "https://artjameel.org",
+  :emails ["hello@artjameel.org" "info@artjameel.org"]}
+ {:updated-at "2026-12-14T05:42:40.074473025Z",
+  :category "Thinker",
+  :socials [],
+  :name "Catherine Liu",
+  :nationality "-",
+  :rank 48,
+  :artreview-url "https://artreview.com/artist/catherine-liu/",
+  :phones [],
+  :website "https://www.faculty.uci.edu/profile.cfm?faculty_id=5454",
+  :emails []}
+ {:updated-at "2026-12-14T05:42:44.591725996Z",
+  :category "Funder",
+  :socials
+  ["https://www.linkedin.com/company/lvmh"
+   "https://www.instagram.com/lvmh"
+   "https://x.com/lvmh"
+   "https://www.facebook.com/lvmh"],
+  :name "Bernard Arnault",
+  :nationality "FR",
+  :rank 49,
+  :artreview-url "https://artreview.com/artist/bernard-arnault/",
+  :phones ["+33 (0)1 44 13 22 22"],
+  :website "https://www.lvmh.com",
+  :emails ["press@lvmh.com"]}
+ {:updated-at "2026-12-14T05:42:50.018081523Z",
+  :category "Museum Director",
+  :socials [],
+  :name "Fatima Hellberg",
+  :nationality "-",
+  :rank 50,
+  :artreview-url "https://artreview.com/artist/fatima-hellberg/",
+  :phones ["+43-1-52500-0"],
+  :website "https://www.mumok.at",
+  :emails ["info@mumok.at"]}
+ {:updated-at "2026-12-14T05:42:54.217784463Z",
+  :category "Artist",
+  :socials [],
+  :name "Anne Imhof",
+  :nationality "DE",
+  :rank 51,
+  :artreview-url "https://artreview.com/artist/anne-imhof/",
+  :phones ["+49 30 88624056" "+49 30 28884030"],
+  :website "https://www.galeriebuchholz.de",
+  :emails ["post@galeriebuchholz.de" "info@spruethmagers.com"]}
+ {:updated-at "2026-12-14T05:43:00.463986186Z",
+  :category "Funder",
+  :socials
+  ["https://www.facebook.com/kamellazaarfoundation"
+   "https://www.twitter.com/FoundationKL"],
+  :name "Lina Lazaar",
+  :nationality "-",
+  :rank 52,
+  :artreview-url "https://artreview.com/artist/lina-lazaar/",
+  :phones ["+216 70 147 165" "+216 70 147 160"],
+  :website "https://www.kamellazaarfoundation.org",
+  :emails ["contact-tunis@kamellazaarfoundation.org"]}
+ {:updated-at "2026-12-14T05:43:05.686555996Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/emalinlondon"],
+  :name "Sung Tieu",
+  :nationality "DE",
+  :rank 53,
+  :artreview-url "https://artreview.com/artist/sung-tieu/",
+  :phones ["+44 (0)20 3951 4541"],
+  :website "https://emalin.co.uk",
+  :emails ["info@emalin.co.uk"]}
+ {:updated-at "2026-12-14T05:43:10.593835286Z",
+  :category "Funder",
+  :socials
+  ["https://www.instagram.com/hannefkensfoundation"
+   "https://www.facebook.com/hannefkensfoundation"
+   "https://twitter.com/hnfoundation"],
+  :name "Han Nefkens",
+  :nationality "NL",
+  :rank 54,
+  :artreview-url "https://artreview.com/artist/han-nefkens/",
+  :phones [],
+  :website "https://www.hannefkensfoundation.com",
+  :emails ["comunicacion@hnfoundation.com"]}
+ {:updated-at "2026-12-14T05:43:16.321385089Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/goodman_gallery"],
+  :name "Nolan Oswald Dennis",
+  :nationality "-",
+  :rank 55,
+  :artreview-url "https://artreview.com/artist/nolan-oswald-dennis/",
+  :phones ["+27117881113" "+442081254065"],
+  :website "https://goodman-gallery.com",
+  :emails ["info@goodman-gallery.com" "jhb@goodman-gallery.com"]}
+ {:updated-at "2026-12-14T05:43:20.317243148Z",
+  :category "Artist",
+  :socials [],
+  :name "Ali Cherri",
+  :nationality "FR-LB",
+  :rank 56,
+  :artreview-url "https://artreview.com/artist/ali-cherri/",
+  :phones ["+33 1 46 33 13 13" "+33 145 83 71 90"],
+  :website "http://www.alicherri.com/",
+  :emails ["contact@imanefares.com"]}
+ {:updated-at "2026-12-14T05:43:24.425653458Z",
+  :category "Thinker",
+  :socials [],
+  :name "Saidiya Hartman",
+  :nationality "-",
+  :rank 57,
+  :artreview-url "https://artreview.com/artist/saidiya-hartman/",
+  :phones ["+1 212 854 6421"],
+  :website "https://english.columbia.edu/content/saidiya-v-hartman",
+  :emails ["svh2102@columbia.edu"]}
+ {:updated-at "2026-12-14T05:43:28.624963727Z",
+  :category "Artist",
+  :socials [],
+  :name "Jitish Kallat",
+  :nationality "IN",
+  :rank 58,
+  :artreview-url "https://artreview.com/artist/jitish-kallat/",
+  :phones [],
+  :website "https://jitishkallat.com",
+  :emails ["jitishkallatstudio@gmail.com"]}
+ {:updated-at "2026-12-14T05:43:33.383787217Z",
+  :category "Artist",
+  :socials [],
+  :name "Hito Steyerl",
+  :nationality "DE",
+  :rank 59,
+  :artreview-url "https://artreview.com/artist/hito-steyerl/",
+  :phones ["+49 30 37 44 33 133" "+1 212-741-8849"],
+  :website "https://www.hitosteyerl.net",
+  :emails ["office@estherschipper.com" "contact@andrewkreps.com"]}
+ {:updated-at "2026-12-14T05:43:38.558830689Z",
+  :category "Museum Director",
+  :socials
+  ["https://www.instagram.com/centrepompidou"
+   "https://www.facebook.com/centrepompidou"],
+  :name "Laurent Le Bon",
+  :nationality "FR",
+  :rank 60,
+  :artreview-url "https://artreview.com/artist/laurent-le-bon/",
+  :phones ["+33144781233"],
+  :website "https://www.centrepompidou.fr",
+  :emails ["contact@contact-centrepompidou.fr"]}
+ {:updated-at "2026-12-14T05:43:44.394701633Z",
+  :category "Artist Collective",
+  :socials
+  ["https://www.facebook.com/humanactivities"
+   "https://www.facebook.com/CATPC.Congo"
+   "https://www.instagram.com/catpc_congo"],
+  :name "Cercle d’Art des Travailleurs de Plantation Congolaise",
+  :nationality "CG",
+  :rank 61,
+  :artreview-url
+  "https://artreview.com/artist/cercle-dart-des-travailleurs-de-plantation-congolaise/",
+  :phones [],
+  :website "https://www.humanactivities.org",
+  :emails ["office@humanactivities.org"]}
+ {:updated-at "2026-12-14T05:43:49.413452042Z",
+  :category "Artist",
+  :socials [],
+  :name "Amar Kanwar",
+  :nationality "IN",
+  :rank 62,
+  :artreview-url "https://artreview.com/artist/amar-kanwar/",
+  :phones [],
+  :website "https://www.amarkanwar.com",
+  :emails ["amarkanwar@gmail.com"]}
+ {:updated-at "2026-12-14T05:43:53.697085096Z",
+  :category "Gallerist",
+  :socials ["https://www.instagram.com/hauserwirth"],
+  :name "Iwan Wirth, Manuela Wirth & Marc Payot",
+  :nationality "CH",
+  :rank 63,
+  :artreview-url
+  "https://artreview.com/artist/iwan-wirth-manuela-wirth-marc-payot/",
+  :phones
+  ["+1 212 542 5660"
+   "+1 213 943 1620"
+   "+44 0 2072872300"
+   "+41 44 446 80 50"
+   "+852 3958 7188"],
+  :website "https://www.hauserwirth.com",
+  :emails
+  ["newyork@hauserwirth.com"
+   "losangeles@hauserwirth.com"
+   "london@hauserwirth.com"
+   "somerset@hauserwirth.com"
+   "zurich@hauserwirth.com"
+   "stmoritz@hauserwirth.com"
+   "basel@hauserwirth.com"
+   "paris@hauserwirth.com"
+   "monaco@hauserwirth.com"
+   "menorca@hauserwirth.com"
+   "hongkong@hauserwirth.com"]}
+ {:updated-at "2026-12-14T05:43:58.340617605Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/jamescohangallery"],
+  :name "Tuan Andrew Nguyen",
+  :nationality "-",
+  :rank 64,
+  :artreview-url "https://artreview.com/artist/tuan-andrew-nguyen/",
+  :phones ["+1 212-714-9500"],
+  :website "https://www.jamescohan.com",
+  :emails ["info@jamescohan.com"]}
+ {:updated-at "2026-12-14T05:44:02.063157412Z",
+  :category "Museum Director",
+  :socials
+  ["https://www.instagram.com/diaartfoundation"
+   "https://www.facebook.com/diaartfoundation"
+   "https://twitter.com/DiaArtFound"],
+  :name "Jessica Morgan",
+  :nationality "GB",
+  :rank 65,
+  :artreview-url "https://artreview.com/artist/jessica-morgan/",
+  :phones ["+1 212-989-5566"],
+  :website "https://www.diaart.org",
+  :emails []}
+ {:updated-at "2026-12-14T05:44:07.271496582Z",
+  :category "Gallerist",
+  :socials ["https://www.instagram.com/davidzwirner"],
+  :name "David Zwirner",
+  :nationality "DE",
+  :rank 66,
+  :artreview-url "https://artreview.com/artist/david-zwirner/",
+  :phones
+  ["+1 212 727 2070"
+   "+44 203 538 3165"
+   "+852 2119 5900"
+   "+1 212 517 8677"],
+  :website "https://www.davidzwirner.com",
+  :emails
+  ["information@davidzwirner.com"
+   "info@davidzwirner.com"
+   "flavininfo@davidzwirner.com"
+   "rights@davidzwirner.com"]}
+ {:updated-at "2026-12-14T05:44:13.171215417Z",
+  :category "Curator",
+  :socials ["https://www.instagram.com/storefrontnyc"],
+  :name "José Esparza Chong Cuy",
+  :nationality "MX",
+  :rank 67,
+  :artreview-url
+  "https://artreview.com/artist/jose-esparza-chong-cuy/",
+  :phones ["+1 212-431-5795"],
+  :website "https://storefrontnews.org",
+  :emails ["info@storefront.nyc"]}
+ {:updated-at "2026-12-14T05:44:18.495634721Z",
+  :category "Artist Collective",
+  :socials ["https://www.facebook.com/taringpadi"],
+  :name "Taring Padi",
+  :nationality "ID",
+  :rank 68,
+  :artreview-url "https://artreview.com/artist/taring-padi/",
+  :phones ["+62 8175410837"],
+  :website "https://www.taringpadi.com",
+  :emails ["taringpadimasihkerja@gmail.com"]}
+ {:updated-at "2026-12-14T05:44:25.156073583Z",
+  :category "Curator",
+  :socials ["https://www.instagram.com/steffihessler"],
+  :name "Stefanie Hessler",
+  :nationality "DE",
+  :rank 69,
+  :artreview-url "https://artreview.com/artist/stefanie-hessler/",
+  :phones ["+1 (212) 925-2035"],
+  :website "https://stefaniehessler.com",
+  :emails ["director@swissinstitute.net" "info@swissinstitute.net"]}
+ {:updated-at "2026-12-14T05:44:28.354923516Z",
+  :category "Curator",
+  :socials [],
+  :name "Ekow Eshun",
+  :nationality "GB",
+  :rank 70,
+  :artreview-url "https://artreview.com/artist/ekow-eshun/",
+  :phones [],
+  :website "https://www.ekoweshun.co.uk",
+  :emails ["info@ekoweshun.co.uk" "info@ekoweshun.uk"]}
+ {:updated-at "2026-12-14T05:44:34.570725676Z",
+  :category "Curator",
+  :socials
+  ["https://www.instagram.com/aau_anastas"
+   "https://www.facebook.com/aauanastas"
+   "https://www.linkedin.com/company/aau-anastas"],
+  :name "Elias Anastas & Yousef Anastas",
+  :nationality "PS",
+  :rank 71,
+  :artreview-url
+  "https://artreview.com/artist/elias-anastas-yousef-anastas/",
+  :phones ["+97222741972"],
+  :website "https://www.aauanastas.com",
+  :emails []}
+ {:updated-at "2026-12-14T05:44:39.748360991Z",
+  :category "Gallerist",
+  :socials
+  ["https://www.instagram.com/gagosian"
+   "https://www.facebook.com/GagosianGallery"
+   "https://x.com/gagosian"
+   "https://www.linkedin.com/company/gagosian"],
+  :name "Larry Gagosian",
+  :nationality "-",
+  :rank 72,
+  :artreview-url "https://artreview.com/artist/larry-gagosian/",
+  :phones
+  ["+1 212 744 2313"
+   "+1 212 741 1111"
+   "+1 310 271 9400"
+   "+44 207 495 1500"],
+  :website "https://gagosian.com",
+  :emails
+  ["newyork@gagosian.com"
+   "london@gagosian.com"
+   "paris@gagosian.com"
+   "losangeles@gagosian.com"
+   "roma@gagosian.com"
+   "hongkong@gagosian.com"]}
+ {:updated-at "2026-12-14T05:44:44.914394506Z",
+  :category "Artists",
+  :socials [],
+  :name "Jeebesh Bagchi, Monica Narula & Shuddhabrata Sengupta",
+  :nationality "IN",
+  :rank 73,
+  :artreview-url
+  "https://artreview.com/artist/jeebesh-bagchi-monica-narula-shuddhabrata-sengupta/",
+  :phones [],
+  :website "https://works.raqsmediacollective.net",
+  :emails ["studio@raqsmediacollective.net"]}
+ {:updated-at "2026-12-14T05:44:50.271053825Z",
+  :category "Gallerist",
+  :socials
+  ["https://www.instagram.com/whitecube" "https://x.com/whitecube"],
+  :name "Jay Jopling",
+  :nationality "GB",
+  :rank 74,
+  :artreview-url "https://artreview.com/artist/jay-jopling/",
+  :phones ["+44 20 7930 5373"],
+  :website "https://www.whitecube.com",
+  :emails ["enquiries@whitecube.com"]}
+ {:updated-at "2026-12-14T05:44:54.820931093Z",
+  :category "Curator",
+  :socials
+  ["https://www.instagram.com/zeitzmocaa"
+   "https://www.facebook.com/zeitzmocaa"
+   "https://twitter.com/zeitzmocaa"],
+  :name "Elvira Dyangani Ose",
+  :nationality "ES",
+  :rank 75,
+  :artreview-url "https://artreview.com/artist/elvira-dyangani-ose/",
+  :phones ["+27 (0)87 350 4777"],
+  :website "https://zeitzmocaa.museum",
+  :emails ["info@zeitzmocaa.museum"]}
+ {:updated-at "2026-12-14T05:44:58.738734476Z",
+  :category "Artist",
+  :socials [],
+  :name "Wolfgang Tillmans",
+  :nationality "DE",
+  :rank 76,
+  :artreview-url "https://artreview.com/artist/wolfgang-tillmans/",
+  :phones ["03020969370"],
+  :website "https://tillmans.co.uk",
+  :emails ["datenschutz@tillmans.co.uk"]}
+ {:updated-at "2026-12-14T05:45:03.241275659Z",
+  :category "Gallerist",
+  :socials
+  ["https://www.instagram.com/experimenterkolkata"
+   "https://twitter.com/experimenter_in"
+   "https://www.facebook.com/experimenterkolkata"],
+  :name "Prateek Raja & Priyanka Raja",
+  :nationality "IN",
+  :rank 77,
+  :artreview-url "https://artreview.com/artist/prateek-priyanka-raja/",
+  :phones ["+91 98300 77312" "+91 93245 87317"],
+  :website "https://experimenter.in",
+  :emails ["admin@experimenter.in" "experimentergallery@gmail.com"]}
+ {:updated-at "2026-12-14T05:45:09.593439471Z",
+  :category "Artist",
+  :socials
+  ["https://www.instagram.com/galeriesultana"
+   "https://www.instagram.com/chapterny"],
+  :name "Jesse Darling",
+  :nationality "GB",
+  :rank 78,
+  :artreview-url "https://artreview.com/artist/jesse-darling/",
+  :phones ["+33 1 44 54 08 90" "+1 646 850 7486"],
+  :website "https://www.galeriesultana.com",
+  :emails ["contact@galeriesultana.com" "info@chapter-ny.com"]}
+ {:updated-at "2026-12-14T05:45:16.801589795Z",
+  :category "Curator",
+  :socials [],
+  :name "Aaron Cezar",
+  :nationality "-",
+  :rank 79,
+  :artreview-url "https://artreview.com/artist/aaron-cezar/",
+  :phones ["+44 (0)207 233 5344"],
+  :website "https://www.delfinafoundation.com",
+  :emails ["info@delfinafoundation.com" "press@delfinafoundation.com"]}
+ {:updated-at "2026-12-14T05:45:21.209817915Z",
+  :category "Gallerist",
+  :socials
+  ["https://www.instagram.com/spruethmagers"
+   "https://www.facebook.com/spruethmagers"
+   "https://twitter.com/spruethmagers"],
+  :name "Monika Sprüth & Philomene Magers",
+  :nationality "DE",
+  :rank 80,
+  :artreview-url
+  "https://artreview.com/artist/monika-spruth-philomene-magers/",
+  :phones
+  ["+49 30 28884030"
+   "+44 20 7408 1613"
+   "+1 323 634 0600"
+   "+1 917 722 2370"],
+  :website "https://spruethmagers.com",
+  :emails ["info@spruethmagers.com"]}
+ {:updated-at "2026-12-14T05:45:27.912180528Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/alisonjacquesgallery"],
+  :name "Sheila Hicks",
+  :nationality "-",
+  :rank 81,
+  :artreview-url "https://artreview.com/artist/sheila-hicks/",
+  :phones ["+44 (0)20 7631 4720"],
+  :website "https://alisonjacques.com",
+  :emails ["info@alisonjacques.com"]}
+ {:updated-at "2026-12-14T05:45:32.877677134Z",
+  :category "Gallerist",
+  :socials [],
+  :name "Andrée Sfeir-Semler",
+  :nationality "LB-DE",
+  :rank 82,
+  :artreview-url "https://artreview.com/artist/andree-sfeir-semler/",
+  :phones ["+49 40 37519940" "+961 1 566550"],
+  :website "https://www.sfeir-semler.com",
+  :emails ["galerie@sfeir-semler.com" "beirut@sfeir-semler.com"]}
+ {:updated-at "2026-12-14T05:45:39.263809449Z",
+  :category "Gallerist",
+  :socials ["https://www.instagram.com/bangkokcitycity"],
+  :name "Akapol Op Sudasna & Supamas Phahulo",
+  :nationality "-",
+  :rank 83,
+  :artreview-url
+  "https://artreview.com/artist/akapol-op-sudasna-supamas-phahulo/",
+  :phones ["+66 83 087 2725"],
+  :website "https://bangkokcitycity.com",
+  :emails
+  ["info@bangkokcitycity.com"
+   "sales@bangkokcitycity.com"
+   "venue@bangkokcitycity.com"]}
+ {:updated-at "2026-12-14T05:45:44.632619689Z",
+  :category "Artist",
+  :socials ["https://www.instagram.com/mariangoodmangallery"],
+  :name "Andrea Fraser",
+  :nationality "-",
+  :rank 84,
+  :artreview-url "https://artreview.com/artist/andrea-fraser/",
+  :phones ["+1 212-977-7160" "+33 1 48 04 70 52"],
+  :website "https://www.mariangoodman.com",
+  :emails
+  ["newyork@mariangoodman.com"
+   "paris@mariangoodman.com"
+   "losangeles@mariangoodman.com"]}
+ {:updated-at "2026-12-14T05:45:51.604478919Z",
+  :category "Museum Director",
+  :socials [],
+  :name "Hamza Walker",
+  :nationality "-",
+  :rank 85,
+  :artreview-url "https://artreview.com/artist/hamza-walker/",
+  :phones ["+1 323-871-4140"],
+  :website "https://laxart.org",
+  :emails ["info@laxart.org"]}
+ {:updated-at "2026-12-14T05:45:55.976264886Z",
+  :category "Art Fair Director",
+  :socials [],
+  :name "Noah Horowitz & Vincenzo de Bellis",
+  :nationality "-",
+  :rank 86,
+  :artreview-url
+  "https://artreview.com/artist/noah-horowitz-vincenzo-de-bellis/",
+  :phones ["+41 58 206 58 95"],
+  :website "https://www.artbasel.com",
+  :emails []}
+ {:updated-at "2026-12-14T05:46:01.918723143Z",
+  :category "Gallerist",
+  :socials [],
+  :name "José Kuri & Mónica Manzutto",
+  :nationality "MX",
+  :rank 87,
+  :artreview-url
+  "https://artreview.com/artist/jose-kuri-monica-manzutto/",
+  :phones ["+52 55 52 56 24 08" "+1 212 933 4470"],
+  :website "https://www.kurimanzutto.com",
+  :emails
+  ["info@kurimanzutto.com"
+   "newyork@kurimanzutto.com"
+   "fher@kurimanzutto.com"]}
+ {:updated-at "2026-12-14T05:46:07.317180048Z",
+  :category "Gallerist",
+  :socials
+  ["https://www.instagram.com/goodman_gallery/"
+   "https://www.facebook.com/GoodmanGallery"],
+  :name "Liza Essers",
+  :nationality "-",
+  :rank 88,
+  :artreview-url "https://artreview.com/artist/liza-essers/",
+  :phones
+  ["+27832872700"
+   "+27117881113"
+   "+27214627573"
+   "+442081254065"
+   "+16466843022"],
+  :website "https://www.goodman-gallery.com",
+  :emails
+  ["liza@goodman-gallery.com"
+   "info@goodman-gallery.com"
+   "nyc@goodman-gallery.com"
+   "jhb@goodman-gallery.com"]}
+ {:updated-at "2026-12-14T05:46:13.888976470Z",
+  :category "Artist",
+  :socials [],
+  :name "Emily Jacir",
+  :nationality "PS",
+  :rank 89,
+  :artreview-url "https://artreview.com/artist/emily-jacir/",
+  :phones ["+44 20 7439 2201" "+91 98300 77312"],
+  :website "https://www.anthonyreynolds.com",
+  :emails ["info@anthonyreynolds.com" "admin@experimenter.in"]}
+ {:updated-at "2026-12-14T05:46:19.274834756Z",
+  :category "Gallerist",
+  :socials
+  ["https://www.instagram.com/perrotin/"
+   "https://www.facebook.com/galerieperrotin"
+   "https://www.linkedin.com/company/perrotin"],
+  :name "Emmanuel Perrotin",
+  :nationality "FR",
+  :rank 90,
+  :artreview-url "https://artreview.com/artist/emmanuel-perrotin/",
+  :phones ["+33 1 42 16 79 79" "+1 212 812 2902"],
+  :website "https://www.perrotin.com",
+  :emails
+  ["paris@perrotin.com" "newyork@perrotin.com" "dubai@perrotin.com"]}
+ {:updated-at "2026-12-14T05:46:25.174487946Z",
+  :category "Gallerist",
+  :socials
+  ["https://www.instagram.com/pacegallery"
+   "https://www.facebook.com/pacegallery"
+   "https://www.tiktok.com/@pacegallery"
+   "https://www.youtube.com/@pacegallery"],
+  :name "Marc Glimcher",
+  :nationality "-",
+  :rank 91,
+  :artreview-url "https://artreview.com/artist/marc-glimcher/",
+  :phones ["+12124213292" "+12123715242" "+442032067600"],
+  :website "https://www.pacegallery.com",
+  :emails
+  ["info@pacegallery.com"
+   "inquiries@pacegallery.com"
+   "londoninfo@pacegallery.com"]}
+ {:updated-at "2026-12-14T05:46:30.295876318Z",
+  :category "Artist",
+  :socials [],
+  :name "Nathan Fielder",
+  :nationality "CA",
+  :rank 92,
+  :artreview-url "https://artreview.com/artist/nathan-fielder/",
+  :phones [],
+  :website "",
+  :emails []}
+ {:updated-at "2026-12-14T05:46:36.121296107Z",
+  :category "Gallerist",
+  :socials
+  ["https://www.instagram.com/kukjegallery"
+   "https://www.facebook.com/kukjegallery"
+   "https://www.youtube.com/user/kukjegallery"],
+  :name "Hyun-Sook Lee",
+  :nationality "KR",
+  :rank 93,
+  :artreview-url "https://artreview.com/artist/hyun-sook-lee/",
+  :phones ["+82 2-735-8449" "+82 51-758-2239"],
+  :website "https://www.kukjegallery.com",
+  :emails ["kukje@kukjegallery.com"]}
+ {:updated-at "2026-12-14T05:46:42.901861335Z",
+  :category "Gallerist",
+  :socials [],
+  :name "Atsuko Ninagawa",
+  :nationality "JP",
+  :rank 94,
+  :artreview-url "https://artreview.com/artist/atsuko-ninagawa/",
+  :phones ["+81-3-5571-5844"],
+  :website "https://www.takeninagawa.com",
+  :emails ["info@takeninagawa.com"]}
+ {:updated-at "2026-12-14T05:46:47.590571651Z",
+  :category "Gallerists",
+  :socials ["https://www.instagram.com/mendeswooddm"],
+  :name "Felipe Dmab, Pedro Mendes & Matthew Wood",
+  :nationality "BR-US",
+  :rank 95,
+  :artreview-url
+  "https://artreview.com/artist/felipe-dmab-pedro-mendes-matthew-wood/",
+  :phones
+  ["+55 11 3081 1735"
+   "+32 2 502 09 64"
+   "+33 1 73 70 84 16"
+   "+1 212 220 9943"],
+  :website "https://mendeswooddm.com",
+  :emails
+  ["info@mendeswooddm.com"
+   "iramaia@mendeswooddm.com"
+   "brussels@mendeswooddm.com"
+   "paris@mendeswooddm.com"
+   "newyork@mendeswooddm.com"
+   "germantown@mendeswooddm.com"]}
+ {:updated-at "2026-12-14T05:46:52.096392453Z",
+  :category "Artist",
+  :socials [],
+  :name "Anawana Haloba",
+  :nationality "-",
+  :rank 96,
+  :artreview-url "https://artreview.com/artist/anawana-haloba/",
+  :phones [],
+  :website "https://khio.no",
+  :emails ["annihobo@khio.no"]}
+ {:updated-at "2026-12-14T05:47:01.620493463Z",
+  :category "Curator, Funder",
+  :socials
+  ["https://www.facebook.com/dibbangkok"
+   "https://www.instagram.com/dibbangkok"
+   "https://www.youtube.com/@dibbangkok"],
+  :name "Purat ‘Chang’ Osathanugrah & Miwako Tezuka",
+  :nationality "-",
+  :rank 97,
+  :artreview-url
+  "https://artreview.com/artist/purat-chang-osathanugrah-miwako-tezuka/",
+  :phones [],
+  :website "https://dibbangkok.org",
+  :emails
+  ["info@dibbangkok.org"
+   "press@dibbangkok.org"
+   "reservations@dibbangkok.org"
+   "membership@dibbangkok.org"
+   "support@dibbangkok.org"]}
+ {:updated-at "2026-12-14T05:47:08.402758373Z",
+  :category "Art Fair Director",
+  :socials
+  ["https://www.instagram.com/friezeofficial"
+   "https://x.com/friezeofficial"
+   "https://www.facebook.com/friezeofficial"],
+  :name "Ariel Emanuel & Simon Fox",
+  :nationality "GB",
+  :rank 98,
+  :artreview-url "https://artreview.com/artist/ari-emanuel-simon-fox/",
+  :phones ["+442033726139"],
+  :website "https://www.frieze.com",
+  :emails ["tours@frieze.com"]}
+ {:updated-at "2026-12-14T05:47:14.321579399Z",
+  :category "Funder",
+  :socials [],
+  :name "Eliana Hidalgo",
+  :nationality "EC",
+  :rank 99,
+  :artreview-url "https://artreview.com/artist/eliana-hidalgo/",
+  :phones [],
+  :website "",
+  :emails []}
+ {:updated-at "2026-12-14T05:47:19.131215770Z",
+  :category "Art Fair Director",
+  :socials [],
+  :name "Touria El Glaoui",
+  :nationality "MA",
+  :rank 100,
+  :artreview-url "https://artreview.com/artist/touria-el-glaoui/",
+  :phones [],
+  :website "https://www.1-54.com",
+  :emails ["info@1-54.com"]}]

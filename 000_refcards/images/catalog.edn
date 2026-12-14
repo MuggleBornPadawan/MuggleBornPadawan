@@ -81,6 +81,7 @@
 {:file "x_docker_cli.jpg" :category "dev-tools"}
 {:file "x_docker_kubernates_podman.jpeg" :category "dev-tools"}
 {:file "x_docker_layers.jpeg" :category "dev-tools"}
+{:file "x_done_it_all.jpeg" :category "meta-misc"}
 {:file "x_doppler_effect.jpeg" :category "physics"}
 {:file "x_dsa.jpeg" :category "dsa"}
 {:file "x_dsa_constraints.jpeg" :category "dsa"}
