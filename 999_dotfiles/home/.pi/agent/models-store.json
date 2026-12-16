@@ -649,7 +649,7 @@
       },
       {
         "id": "deepseek-v4.1-flash",
-        "name": "DeepSeek V4.1 Flash 1017",
+        "name": "DeepSeek V4.1 Flash 1214",
         "api": "openai-completions",
         "provider": "opencode",
         "baseUrl": "https://opencode.ai/inference/openai/v1",
@@ -695,8 +695,54 @@
         "type": "chat"
       },
       {
+        "id": "deepseek-v4.1-flash-fast",
+        "name": "DeepSeek V4.1 Flash 1214 Fast",
+        "api": "openai-completions",
+        "provider": "opencode",
+        "baseUrl": "https://opencode.ai/inference/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.6,
+          "output": 2.4,
+          "cacheRead": 0.012,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 384000,
+        "compat": {
+          "supportsStore": false,
+          "supportsStrictMode": true,
+          "maxTokensField": "max_tokens",
+          "requiresReasoningContentOnAssistantMessages": true
+        },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": null,
+          "low": "low",
+          "medium": null,
+          "high": "high",
+          "xhigh": null,
+          "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
         "id": "deepseek-v4.1-flash-free",
-        "name": "DeepSeek V4.1 Flash Free",
+        "name": "DeepSeek V4.1 Flash 1214 Free",
         "api": "openai-completions",
         "provider": "opencode",
         "baseUrl": "https://opencode.ai/inference/openai/v1",
@@ -742,7 +788,7 @@
       },
       {
         "id": "deepseek-v4.1-flash-ultra-fast",
-        "name": "DeepSeek V4.1 Flash Ultra Fast",
+        "name": "DeepSeek V4.1 Flash 1214 Ultra Fast",
         "api": "openai-completions",
         "provider": "opencode",
         "baseUrl": "https://opencode.ai/inference/openai/v1",
@@ -3737,9 +3783,9 @@
         }
       }
     ],
-    "lastModified": 1797171280000,
-    "etag": "W/\"bd7385816d08a9ba29fecc762567d660\"",
-    "checkedAt": 1797229182376
+    "lastModified": 1797341262000,
+    "etag": "W/\"c506b1bb53b0873439ff01b6d3f7ded5\"",
+    "checkedAt": 1797408596054
   },
   "opencode-go": {
     "models": [
@@ -3862,7 +3908,7 @@
       },
       {
         "id": "deepseek-v4.1-flash",
-        "name": "DeepSeek V4.1 Flash 1017",
+        "name": "DeepSeek V4.1 Flash 1214",
         "api": "openai-completions",
         "provider": "opencode-go",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1",
@@ -5096,9 +5142,9 @@
         }
       }
     ],
-    "lastModified": 1796995621000,
-    "etag": "W/\"3630b6597d34331d0dc5798af8841540\"",
-    "checkedAt": 1797229182424
+    "lastModified": 1797333962000,
+    "etag": "W/\"2010f92003fcc35abf923c6e88ca0f10\"",
+    "checkedAt": 1797408596101
   },
   "google": {
     "models": [
@@ -6109,7 +6155,7 @@
     ],
     "lastModified": 1796650266000,
     "etag": "W/\"f0c7518d18f6d8104e1e1529e01fcb6a\"",
-    "checkedAt": 1797229182419
+    "checkedAt": 1797408596084
   },
   "meta": {
     "models": [
@@ -6445,6 +6491,6 @@
     ],
     "lastModified": 1796995600000,
     "etag": "W/\"911b393263c3ac27c38ed15a9063217b\"",
-    "checkedAt": 1797229182346
+    "checkedAt": 1797408596032
   }
 }

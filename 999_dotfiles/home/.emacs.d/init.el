@@ -31,6 +31,7 @@
 (savehist-mode 1)
 (save-place-mode 1)
 (setq history-length 25)
+(put 'eww-prompt-history 'history-length 5)
 
 ;; Recentf configuration (robust history of manually opened files)
 (use-package recentf
