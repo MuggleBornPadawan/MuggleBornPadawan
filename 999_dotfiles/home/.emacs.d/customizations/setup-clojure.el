@@ -50,6 +50,9 @@
 ;; Cider
 ;;;;
 
+;; Inject latest nREPL on jack-in (CIDER 2.1 defaults to 1.7.0).
+(setq cider-injected-nrepl-version "1.8.0")
+
 ;; provides minibuffer documentation for the code you're typing into the repl
 (add-hook 'cider-mode-hook 'eldoc-mode)
 

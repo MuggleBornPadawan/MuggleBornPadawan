@@ -1,7 +1,7 @@
 {
   "lastChangelogVersion": "1.10.0",
-  "defaultProvider": "google",
-  "defaultModel": "gemini-flash-lite-latest",
+  "defaultProvider": "opencode",
+  "defaultModel": "deepseek-v4.1-flash",
   "defaultThinkingLevel": "high",
   "enabledModels": [
     "google/gemini-3.1-flash-lite",
@@ -9,7 +9,8 @@
     "meta/muse-spark-1.3-contributor",
     "meta/muse-spark-1.2-contributor",
     "google/gemini-flash-latest",
-    "google/gemini-flash-lite-latest"
+    "google/gemini-flash-lite-latest",
+    "opencode/deepseek-v4.1-flash"
   ],
   "skills": [
     "+skills/codebase-design/SKILL.md"
