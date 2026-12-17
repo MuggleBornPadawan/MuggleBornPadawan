@@ -3683,6 +3683,29 @@
       },
       {
         "type": "classifier",
+        "id": "gemini-decision-2",
+        "name": "Gemini Decision 2",
+        "api": "typesafe-system-one",
+        "provider": "opencode",
+        "baseUrl": "https://opencode.ai/inference/systemone/v1",
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.1,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 262144,
+        "compat": {
+          "imageInput": "state-image-urls",
+          "sendImageOptInHeader": false
+        }
+      },
+      {
+        "type": "classifier",
         "id": "gpt-6-luna-decision",
         "name": "GPT-6 Luna Decision",
         "api": "typesafe-system-one",
@@ -3783,9 +3806,9 @@
         }
       }
     ],
-    "lastModified": 1797341262000,
-    "etag": "W/\"c506b1bb53b0873439ff01b6d3f7ded5\"",
-    "checkedAt": 1797408596054
+    "lastModified": 1797428775000,
+    "etag": "W/\"d383adedcff7dca52749311ea9fd28b5\"",
+    "checkedAt": 1797532249620
   },
   "opencode-go": {
     "models": [
@@ -3940,6 +3963,51 @@
           "maxTokensField": "max_tokens",
           "requiresReasoningContentOnAssistantMessages": true,
           "thinkingFormat": "deepseek"
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "deepseek-v4.1-flash-fast",
+        "name": "DeepSeek V4.1 Flash 1214 Fast",
+        "api": "openai-completions",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.006,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 384000,
+        "compat": {
+          "supportsStore": false,
+          "supportsStrictMode": true,
+          "maxTokensField": "max_tokens",
+          "requiresReasoningContentOnAssistantMessages": true,
+          "thinkingFormat": "deepseek"
+        },
+        "thinkingLevelMap": {
+          "minimal": null,
+          "low": null,
+          "medium": null,
+          "high": "high",
+          "max": "max"
         },
         "inputLimits": {
           "images": {
@@ -4711,8 +4779,8 @@
         "type": "chat"
       },
       {
-        "id": "muse-ember-1.1-free",
-        "name": "Muse Ember 1.1 Free",
+        "id": "muse-ember-1.1",
+        "name": "Muse Ember 1.1",
         "api": "openai-responses",
         "provider": "opencode-go",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1",
@@ -4722,9 +4790,9 @@
           "image"
         ],
         "cost": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
+          "input": 0.07,
+          "output": 0.35,
+          "cacheRead": 0.002,
           "cacheWrite": 0
         },
         "contextWindow": 1048576,
@@ -4740,92 +4808,6 @@
           "high": "high",
           "xhigh": "xhigh",
           "max": "max"
-        },
-        "inputLimits": {
-          "images": {
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
-        },
-        "type": "chat"
-      },
-      {
-        "id": "muse-spark-1.2-contributor",
-        "name": "Muse Spark 1.2 Contributor",
-        "api": "openai-responses",
-        "provider": "opencode-go",
-        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
-        "reasoning": true,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 0.1,
-          "output": 0.2,
-          "cacheRead": 0.002,
-          "cacheWrite": 0
-        },
-        "contextWindow": 1048576,
-        "maxTokens": 131072,
-        "compat": {
-          "sessionAffinityFormat": "openai-nosession"
-        },
-        "thinkingLevelMap": {
-          "off": null,
-          "minimal": "minimal",
-          "low": "low",
-          "medium": "medium",
-          "high": "high",
-          "xhigh": "xhigh",
-          "max": null
-        },
-        "inputLimits": {
-          "images": {
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
-        },
-        "type": "chat"
-      },
-      {
-        "id": "muse-spark-1.3-contributor",
-        "name": "Muse Spark 1.3 Contributor",
-        "api": "openai-responses",
-        "provider": "opencode-go",
-        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
-        "reasoning": true,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 0.1,
-          "output": 0.2,
-          "cacheRead": 0.002,
-          "cacheWrite": 0
-        },
-        "contextWindow": 1048576,
-        "maxTokens": 131072,
-        "compat": {
-          "sessionAffinityFormat": "openai-nosession"
-        },
-        "thinkingLevelMap": {
-          "off": null,
-          "minimal": "minimal",
-          "low": "low",
-          "medium": "medium",
-          "high": "high",
-          "xhigh": "xhigh",
-          "max": null
         },
         "inputLimits": {
           "images": {
@@ -5088,6 +5070,29 @@
       },
       {
         "type": "classifier",
+        "id": "gemini-decision-2",
+        "name": "Gemini Decision 2",
+        "api": "typesafe-system-one",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/systemone/v1",
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.1,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 262144,
+        "compat": {
+          "imageInput": "state-image-urls",
+          "sendImageOptInHeader": false
+        }
+      },
+      {
+        "type": "classifier",
         "id": "gpt-6-luna-decision",
         "name": "GPT-6 Luna Decision",
         "api": "typesafe-system-one",
@@ -5142,9 +5147,9 @@
         }
       }
     ],
-    "lastModified": 1797333962000,
-    "etag": "W/\"2010f92003fcc35abf923c6e88ca0f10\"",
-    "checkedAt": 1797408596101
+    "lastModified": 1797513910000,
+    "etag": "W/\"9513b0b12613f53c622f91035dc0c239\"",
+    "checkedAt": 1797532249623
   },
   "google": {
     "models": [
@@ -6155,7 +6160,7 @@
     ],
     "lastModified": 1796650266000,
     "etag": "W/\"f0c7518d18f6d8104e1e1529e01fcb6a\"",
-    "checkedAt": 1797408596084
+    "checkedAt": 1797532249621
   },
   "meta": {
     "models": [
@@ -6491,6 +6496,6 @@
     ],
     "lastModified": 1796995600000,
     "etag": "W/\"911b393263c3ac27c38ed15a9063217b\"",
-    "checkedAt": 1797408596032
+    "checkedAt": 1797532249886
   }
 }

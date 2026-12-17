@@ -534,3 +534,9 @@
 (global-set-key (kbd "C-j") 'eval-print-last-sexp)
 
 
+
+;; ECA (Editor Code Assistant)
+(use-package eca
+  :ensure t
+  :custom
+  (eca-custom-command '("/home/rgroot/.local/bin/eca" "server")))
