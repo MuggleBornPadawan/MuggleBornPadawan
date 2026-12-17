@@ -2,7 +2,7 @@
 
 Technical essays and `dev.to` publishing tooling for [`dev.to/ganesh_rajendran_art`](https://dev.to/ganesh_rajendran_art). Published posts conform to [`CHECKLIST.md`](CHECKLIST.md) (frontmatter schema, SEO limits, grounded tags, acronym expansion, references, and AI footnotes).
 
-**22 essays** (`4` series · `7` standalone) · **Jump to:** [Tooling & Docs](#tooling--docs) · [Published Series](#published-series) · [Standalone Essays](#standalone-essays) · [Usage](#usage) · [Acronym Glossary](#acronym-glossary)
+**23 essays** (`5` series · `7` standalone) · **Jump to:** [Tooling & Docs](#tooling--docs) · [Published Series](#published-series) · [Standalone Essays](#standalone-essays) · [Usage](#usage) · [Acronym Glossary](#acronym-glossary)
 
 ---
 
@@ -55,6 +55,13 @@ Technical essays and `dev.to` publishing tooling for [`dev.to/ganesh_rajendran_a
 | 3 | [From Oscilloscopes to Latent Space: When Code Was a Canvas](https://dev.to/ganesh_rajendran_art/from-oscilloscopes-to-latent-space-when-code-was-a-canvas-49ho) | [`blog-resistant-medium-silicon-canvases.md`](archive/blog-resistant-medium-silicon-canvases.md) | 75 years of digital craft from Laposky and AARON to Sougwen Chung and Stable Diffusion, separating creative coding from AI slop. |
 | 4 | [Why Your Brain Knows It Is Art: Consciousness and Rasa](https://dev.to/ganesh_rajendran_art/why-your-brain-knows-it-is-art-consciousness-and-rasa-41hj) | [`blog-resistant-medium-consciousness-rasa-neuroaesthetics.md`](archive/blog-resistant-medium-consciousness-rasa-neuroaesthetics.md) | Aesthetic philosophy, Abhinavagupta's *rasa* theory, Walter Benjamin, and neuroaesthetics showing why art requires lived consciousness. |
 
+### Quantum Computing for the Rest of Us (2 Parts)
+
+| Part | Title | Archive | Summary |
+|:---:|:---|:---|:---|
+| 1 | [Quantum Computing for the Rest of Us (No Math, No PhD)](https://dev.to/ganesh_rajendran_art/quantum-computing-for-the-rest-of-us-no-math-no-phd-21nc) | [`quantum-computing-for-dummies.md`](archive/quantum-computing-for-dummies.md) | Zero-math explainer of qubits, superposition, entanglement, and interference, with a grounded look at what quantum computers can and cannot do. |
+| 2 | [Why Quantum Computers Still Can't Beat Your Laptop](https://dev.to/ganesh_rajendran_art/why-quantum-computers-still-cant-beat-your-laptop-31b4) | [`blog-quantum-computing-intro.md`](archive/blog-quantum-computing-intro.md) | Quantum computing without hype: interference, error correction, realistic 2033 milestones, and post-quantum cryptography transitions. |
+
 ---
 
 ## Standalone Essays
@@ -66,7 +73,6 @@ Technical essays and `dev.to` publishing tooling for [`dev.to/ganesh_rajendran_a
 | [The Carmack Pipeline: How DOOM Hacks Predict LLM Architecture](https://dev.to/ganesh_rajendran_art/the-carmack-pipeline-how-dooms-1993-hacks-predict-modern-llm-architecture-392d) | [`blog-carmack-pipeline-doom-to-llms.md`](archive/blog-carmack-pipeline-doom-to-llms.md) | Maps DOOM's 1993 engine techniques (fixed-point math, BSP trees, dirty rectangles, lockstep networking, WAD caching) to frontier LLM serving. |
 | [Proving What AI Generates: Lean 4 Inside Clojure](https://dev.to/ganesh_rajendran_art/proving-what-ai-generates-running-formally-verified-lean-4-inside-clojure-services-3hip) | [`blog-lean-jvm-ai-agents.md`](archive/blog-lean-jvm-ai-agents.md) | Bridges formal verification and JVM microservices via the Ansatz Lean/JVM SDK (`org.replikativ/ansatz-lean-jvm`), REPL invocation, and forkable state. |
 | [Lean AI Second Brain: Babashka, Git & Local LLMs](https://dev.to/ganesh_rajendran_art/lean-ai-second-brain-babashka-git-local-llms-14gk) | [`blog-lean-ai-second-brain.md`](archive/blog-lean-ai-second-brain.md) | Zero-leak AI second brain built with Markdown, Git, Babashka, and local Ollama (`15ms` search, no vector DB bloat). |
-| [Why Quantum Computers Still Can't Beat Your Laptop](https://dev.to/ganesh_rajendran_art/why-quantum-computers-still-cant-beat-your-laptop-31b4) | [`blog-quantum-computing-intro.md`](archive/blog-quantum-computing-intro.md) | Quantum computing without hype: interference, error correction, realistic 2033 milestones, and post-quantum cryptography transitions. |
 | [The Co-Design Flywheel: Recursive AI Across All Seven OSI Layers](https://dev.to/ganesh_rajendran_art/the-co-design-flywheel-recursive-ai-across-all-seven-osi-layers-3863) | [`blog-recursive-osi-codesign.md`](archive/blog-recursive-osi-codesign.md) | How recursive AI co-design across hardware, networking, and software beats horizontal stacks from IoT sensors to RoCEv2 GPU clusters. |
 
 ---

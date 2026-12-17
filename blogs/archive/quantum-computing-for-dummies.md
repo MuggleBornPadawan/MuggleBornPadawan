@@ -1,11 +1,21 @@
 ---
 title: "Quantum Computing for the Rest of Us (No Math, No PhD)"
-published: false
+published: true
 description: "A zero-math, jargon-free introduction to how quantum computers actually work, what they are good for, and why they won't replace your laptop."
-tags: quantum, superposition, physics, cryptography
+tags: quantum, superposition, physics, encryption
+series: Quantum Computing for the Rest of Us
+cover_image: https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/ajl8q5bhk6qmi8fxt683.png
+canonical_url: https://dev.to/ganesh_rajendran_art/quantum-computing-for-the-rest-of-us-no-math-no-phd-21nc
+devto_id: 5296262
 ---
 
-If you've ever read a headline about quantum computing, it probably sounded like science fiction: *"New quantum chip solves a 10,000-year problem in 4 minutes!"*
+> *This is **Part 1** of a 2-part series on **Quantum Computing for the Rest of Us**:*
+> 1. **Part 1: Quantum Computing for the Rest of Us (No Math, No PhD)** (this article)
+> 2. [Part 2: Why Quantum Computers Still Can't Beat Your Laptop](https://dev.to/ganesh_rajendran_art/why-quantum-computers-still-cant-beat-your-laptop-31b4)
+
+---
+
+If you've ever read a headline about quantum computing, it probably sounded like science fiction: *"New quantum chip solves in under five minutes a problem that would take today's fastest supercomputers 10 septillion years!"* That claim came from Google's Willow chip announcement in 2024.
 
 And if you're like most people, your next thought was: *"Cool... what does that actually mean? And when do I get one in my phone?"*
 
@@ -59,9 +69,9 @@ In the quantum world, two qubits can become **entangled**. Once they're entangle
 
 Imagine you have a pair of magic coins. You keep one in New York and send the other to Tokyo. If you flip yours and it lands **heads**, the coin in Tokyo will *instantly* land on **heads** too, every single time.
 
-They aren't sending secret radio signals to each other. They're acting like two halves of the same coin.
+Here's the catch: neither coin is rigged. Each flip is random on its own—you can't choose heads to send a message. The match only shows up when you bring the two results together and compare them, so no faster-than-light message is possible. They have linked outcomes, not pre-set values waiting inside the coins.
 
-Why does this matter? Not because entanglement adds more combinations—it ties outcomes together. Measure one qubit and you instantly know what its partner will show, no matter the distance. Algorithms use that correlation to coordinate many qubits as one system, which is what makes tricks like quantum error correction possible.
+Why does this matter? Not because entanglement adds more combinations—it ties outcomes together. Measure one qubit and you know what its partner will show, no matter the distance, once the two results are brought together. Algorithms use that correlation to coordinate many qubits as one system, which is what makes tricks like quantum error correction possible.
 
 ---
 
@@ -121,6 +131,7 @@ And now, the next time you see a headline about qubits, you know what's actually
 - National Institute of Standards and Technology (NIST) — *Post-Quantum Cryptography*, FIPS (Federal Information Processing Standards) 203/204/205, August 2024
 - Craig Gidney & Martin Ekerå — *How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits*, Quantum 5, 433 (2021). RSA (Rivest–Shamir–Adleman) is one of the schemes at risk.
 - Richard Feynman — *Simulating Physics with Computers* (1982)
+- Google Quantum AI — *Meet Willow, our state-of-the-art quantum chip*, December 2024
 
 ---
 *Crafted with AI: Research, drafting, review, and refinement assisted by frontier AI models.*
