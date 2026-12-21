@@ -1,0 +1,27 @@
+note: press C-c C-c to execute code blocks 
+
+#+begin_src clojure
+;; Multiply each number by 2
+(map (fn [x] (* x 3)) [1 2 3 5 6]) 
+;; Result: (2 4 6)
+#+end_src
+
+#+RESULTS:
+
+
+#+begin_src clojure
+;; Create a list
+(def my-list '(1 2 3))
+
+;; Add an item to the front
+(println (conj my-list 0)) ; Returns (0 1 2 3)
+
+;; Get the first item
+(first my-list)
+
+;; Get the remaining items
+(rest my-list)
+#+end_src
+
+#+RESULTS:
+: (2 3)

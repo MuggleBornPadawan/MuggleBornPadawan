@@ -4,6 +4,7 @@
 - [[#trivia][trivia]]
   - [[#art][art]]
   - [[#read-laterrrr][read laterrrr]]
+  - [[#llm-llama][llm llama]]
   - [[#clojure-repl][clojure repl]]
   - [[#random-notes][random notes]]
   - [[#lenny---simon-willison---coding-is-solved-now-what-do-we-do][lenny - simon willison - coding is solved: now what do we do?]]
@@ -72,6 +73,15 @@
 - repl - https://clojure.org/guides/repl/introduction
 - clojure tutorials - https://gist.github.com/yogthos/be323be0361c589570a6da4ccc85f58f 
 - ai engineering from scratch https://aiengineeringfromscratch.com/
+** llm llama
+- quant size
+- ngram 
+- llm.asm and fine tuning - Alexey Fateev (@superalesha) - https://x.com/superalesha/status/2133993585678917959?a=4QYKmzEWpSMMCpdmTO4&s=20 
+- context size (kv cache (k) / token) 
+- prompt processing (pp) pp512?
+- token generation (tg) tg128?
+- flash attention (fa) on/off
+
 ** clojure repl 
 *** tasks
 - launching local development environments
