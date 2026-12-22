@@ -377,16 +377,14 @@
          ("C-c g b" . gptel-abort)
          ("C-c g r" . gptel-rewrite))
   :config
-  ;; Retrieve the Gemini API key securely from 'pass'
-  (defun my/get-gemini-key-from-pass ()
-    "Retrieve the Gemini API key securely from the pass password manager."
-    (if (executable-find "pass")
-        (let ((key (shell-command-to-string "pass show GEMINI_API_KEY")))
-          (if (string-empty-p key)
-              (progn (message "Warning: 'pass show GEMINI_API_KEY' returned empty.") nil)
-            (string-trim-right key)))
-      (message "Error: 'pass' executable not found on this system.")
-      nil))
+  ;; Retrieve secrets from pass via Emacs' own EPA decryption.
+  ;; This avoids shell-command-to-string, which mixes stderr into the key.
+  (require 'auth-source-pass)
+  (defun my/pass-secret (entry)
+    "Return the first line of pass ENTRY, or nil when unavailable."
+    (when-let* ((secret (ignore-errors (auth-source-pass-get 'secret entry)))
+                (key (and (stringp secret) (string-trim secret))))
+      (unless (string-empty-p key) key)))
 
   ;; Define Ollama backend — tuned for creativity (balanced)
   (gptel-make-ollama "Ollama"
@@ -404,7 +402,7 @@
         gptel-model "hermes3:3b"
         gptel-temperature 0.9)
 
-  (let ((secret-key (my/get-gemini-key-from-pass)))
+  (let ((secret-key (my/pass-secret "GEMINI_API_KEY")))
     (when secret-key
       ;; Create the Gemini backend object
       (let ((gemini-backend (gptel-make-gemini "Gemini"
@@ -415,38 +413,22 @@
         (setq gptel-backend gemini-backend
               gptel-model 'gemini-flash-lite-latest))))
 
-  ;; Retrieve OpenCode API key securely from 'pass'
-  (defun my/get-opencode-key-from-pass ()
-    "Retrieve OpenCode API key securely from pass."
-    (when (executable-find "pass")
-      (let ((key (shell-command-to-string "pass show OPENCODE_API_KEY")))
-        (unless (string-empty-p key)
-          (string-trim-right key)))))
-
-  ;; Define OpenCode Zen backend with the primary Pareto models
-  (let ((opencode-key (my/get-opencode-key-from-pass)))
+  ;; Define OpenCode Zen backend
+  (let ((opencode-key (my/pass-secret "OPENCODE_API_KEY")))
     (when opencode-key
       (gptel-make-openai "OpenCode-Zen"
         :host "opencode.ai"
         :endpoint "/zen/v1/chat/completions"
         :stream t
         :key opencode-key
-        :models '("deepseek-v4-flash"
+        :models '("deepseek-v4.1-flash"
                   "qwen3.6-plus"
-                  "kimi-k2.6"
                   "kimi-k3"
+                  "kimi-k3.1-pro"
                   "deepseek-v4-pro"))))
 
-  ;; Retrieve Mistral API key securely from 'pass'
-  (defun my/get-mistral-key-from-pass ()
-    "Retrieve Mistral API key securely from pass."
-    (when (executable-find "pass")
-      (let ((key (shell-command-to-string "pass show MISTRAL_API_KEY")))
-        (unless (string-empty-p key)
-          (string-trim-right key)))))
-
   ;; Define Mistral backend with standard models
-  (let ((mistral-key (my/get-mistral-key-from-pass)))
+  (let ((mistral-key (my/pass-secret "MISTRAL_API_KEY")))
     (when mistral-key
       (gptel-make-openai "Mistral"
         :host "api.mistral.ai"
@@ -459,24 +441,17 @@
                   "codestral-latest"
                   "open-mistral-nemo"))))
 
-  ;; Retrieve Meta API key securely from 'pass'
-  (defun my/get-meta-key-from-pass ()
-    "Retrieve Meta API key securely from pass."
-    (when (executable-find "pass")
-      (let ((key (shell-command-to-string "pass show META_API_KEY")))
-        (unless (string-empty-p key)
-          (string-trim-right key)))))
-
-  ;; Define Meta Muse backend with Meta Muse Spark contributor models only
-  (let ((meta-key (my/get-meta-key-from-pass)))
+  ;; Define Meta Muse backend with standard Muse Spark models
+  (let ((meta-key (my/pass-secret "META_API_KEY")))
     (when meta-key
       (gptel-make-openai "Meta-Muse"
         :host "api.meta.ai"
         :endpoint "/v1/chat/completions"
         :stream t
         :key meta-key
-        :models '("muse-spark-1.3-contributor"
-                  "muse-spark-1.2-contributor"))))
+        :models '("muse-spark-1.3"
+                  "muse-spark-1.2"
+                  "muse-spark-1.1"))))
 
   ;; Define local llama.cpp server backend
   (gptel-make-openai "llama.cpp"
@@ -511,6 +486,27 @@
   ;; Update the system message since gptel--system-message is a defvar and won't automatically update from gptel-directives configuration set in :config
   (setq gptel--system-message (alist-get 'default gptel-directives)))
 
+(defun my/llama-server-healthy-p ()
+  "Return non-nil when llama-server on port 8080 reports healthy."
+  (with-temp-buffer
+    (and (eq 0 (ignore-errors
+                 (call-process "curl" nil t nil "-sf" "-m" "2"
+                               "http://127.0.0.1:8080/health")))
+         (progn
+           (goto-char (point-min))
+           (re-search-forward "\"status\"[[:space:]]*:[[:space:]]*\"ok\"" nil t)))))
+
+(defun my/wait-for-llama-server (&optional timeout)
+  "Wait until llama-server is ready, up to TIMEOUT seconds."
+  (let ((deadline (+ (float-time) (or timeout 180)))
+        ready)
+    (while (and (not ready) (< (float-time) deadline))
+      (setq ready (my/llama-server-healthy-p))
+      (unless ready
+        (message "Waiting for llama-server to load model...")
+        (sleep-for 1)))
+    ready))
+
 (defun my/gptel-llama ()
   "Open a gptel chat buffer using the local llama.cpp backend, starting llama-server if needed."
   (interactive)
@@ -526,6 +522,8 @@
                    "-m" (expand-file-name "~/models/qwen2.5-3b-instruct-q4_k_m.gguf")
                    "--port" "8080")
     (message "Started llama-server on port 8080"))
+  (unless (my/wait-for-llama-server 180)
+    (user-error "llama-server did not become ready on port 8080"))
   (with-current-buffer (gptel "*llama.cpp*")
     (setq-local gptel-backend (gptel-get-backend "llama.cpp")
                 gptel-model 'qwen2.5-3b-instruct-q4_k_m)))
