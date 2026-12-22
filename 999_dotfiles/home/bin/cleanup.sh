@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # cleanup.sh — monthly lean cleanup for penguin (Crostini, 31G disk, no swap)
-# Safe to run anytime. Prints before/after. Asks before rm of ollama models.
+# Safe to run anytime. Prints before/after.
 set -euo pipefail
 
 echo "== cleanup.sh $(date -Iseconds) =="
@@ -58,13 +58,6 @@ done
 echo "--- cache sizes ---"
 du -sh ~/.cache ~/.config/nvm 2>/dev/null | sort -rh | head -n10 || true
 du -sh ~/.m2 ~/.lein 2>/dev/null | head -n5 || true
-
-# 8. ollama hint (don't auto-remove, just report)
-if [ -d ~/.ollama/models ]; then
-  echo "--- ollama models (manual rm if unused: ollama rm <name>) ---"
-  du -sh ~/.ollama/models/* 2>/dev/null | sort -rh | head -n10 || true
-  ls ~/.ollama/models/manifests/registry.ollama.ai/library/*/* 2>/dev/null | head -n20 || true
-fi
 
 # 9. Clojure pre-fetch cleanup (old SNAPSHOT jars >30d, comment out if you want to keep)
 # find ~/.m2 -name "*-SNAPSHOT.jar" -atime +30 -delete 2>/dev/null || true

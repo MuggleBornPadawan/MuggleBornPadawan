@@ -49,7 +49,6 @@ alias pigp='pi -p "add, commit and push. branch, main and remote"'
 
 # ── NPM ──
 alias nu='npm list -g --depth=0 && npm outdated && npm update && npm audit fix --force && npm install -g npm-check-updates'
-alias abc="cd && echo '/show info' > ./.ollama/history && cd -"
 
 # ── System / Security ──
 alias pw='pass unKnoWn'
@@ -70,7 +69,6 @@ alias sl="s && c && echo 'sleeping for few mins... $(date)' && sleep $((RANDOM %
 alias info='./MuggleBornPadawan/700_linux/scripts/info.sh | less'
 alias ii='./MuggleBornPadawan/700_linux/scripts/sysinfo.sh --tech'
 alias pp='./MuggleBornPadawan/700_linux/scripts/ping_test.sh'
-alias eo='emacs -nw -q -l /home/rgroot/MuggleBornPadawan/dummy/ollama-init.el'
 alias my='bb /home/rgroot/MuggleBornPadawan/machine.bb > machine_spec.md'
 
 # ── Tmux ──

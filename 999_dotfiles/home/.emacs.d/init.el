@@ -386,21 +386,7 @@
                 (key (and (stringp secret) (string-trim secret))))
       (unless (string-empty-p key) key)))
 
-  ;; Define Ollama backend — tuned for creativity (balanced)
-  (gptel-make-ollama "Ollama"
-    :host "localhost:11434"
-    :models '("hermes3:3b" "qwen2.5-coder:3b")
-    :stream t
-    :request-params '(:options (:temperature 0.9
-                                :top_p 0.95
-                                :top_k 40
-                                :repeat_penalty 1.1
-                                :repeat_last_n 64)))
-
-  ;; Set Ollama as default fallback — Hermes for creativity
-  (setq gptel-backend (gptel-get-backend "Ollama")
-        gptel-model "hermes3:3b"
-        gptel-temperature 0.9)
+  (setq gptel-temperature 0.9)
 
   (let ((secret-key (my/pass-secret "GEMINI_API_KEY")))
     (when secret-key
@@ -459,7 +445,7 @@
     :protocol "http"
     :endpoint "/v1/chat/completions"
     :stream t
-    :models '("qwen2.5-3b-instruct-q4_k_m"))
+    :models '("qwen2.5-coder-3b-instruct-q4_k_m"))
 
   ;; Set pass store time 
   (setenv "PASSWORD_STORE_CLIP_TIME" "3600")
@@ -519,14 +505,14 @@
                 (error nil)))
     (start-process "llama-server" "*llama-server*"
                    "llama-server"
-                   "-m" (expand-file-name "~/models/qwen2.5-3b-instruct-q4_k_m.gguf")
+                   "-m" (expand-file-name "~/models/qwen2.5-coder-3b-instruct-q4_k_m.gguf")
                    "--port" "8080")
     (message "Started llama-server on port 8080"))
   (unless (my/wait-for-llama-server 180)
     (user-error "llama-server did not become ready on port 8080"))
   (with-current-buffer (gptel "*llama.cpp*")
     (setq-local gptel-backend (gptel-get-backend "llama.cpp")
-                gptel-model 'qwen2.5-3b-instruct-q4_k_m)))
+                gptel-model 'qwen2.5-coder-3b-instruct-q4_k_m)))
 
 ;; trivia
 (global-set-key (kbd "C-j") 'eval-print-last-sexp)
