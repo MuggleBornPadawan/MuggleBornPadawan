@@ -494,6 +494,48 @@
         "type": "chat"
       },
       {
+        "id": "claude-opus-5-6",
+        "name": "Claude Opus 5.6",
+        "api": "anthropic-messages",
+        "provider": "opencode",
+        "baseUrl": "https://opencode.ai/inference/anthropic",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
+          "cacheWrite": 5
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 128000,
+        "thinkingLevelMap": {
+          "xhigh": "xhigh",
+          "max": "max",
+          "off": null
+        },
+        "compat": {
+          "forceAdaptiveThinking": true,
+          "supportsTemperature": false,
+          "supportsMidConvoSystemMessages": true,
+          "supportsMidConvoEffort": true
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
         "id": "claude-sonnet-4-6",
         "name": "Claude Sonnet 4.6",
         "api": "anthropic-messages",
@@ -572,6 +614,48 @@
       {
         "id": "claude-sonnet-5-5",
         "name": "Claude Sonnet 5.5",
+        "api": "anthropic-messages",
+        "provider": "opencode",
+        "baseUrl": "https://opencode.ai/inference/anthropic",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 2,
+          "output": 10,
+          "cacheRead": 0.1,
+          "cacheWrite": 2.5
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 128000,
+        "thinkingLevelMap": {
+          "xhigh": "xhigh",
+          "max": "max",
+          "off": null
+        },
+        "compat": {
+          "forceAdaptiveThinking": true,
+          "supportsTemperature": false,
+          "supportsMidConvoSystemMessages": true,
+          "supportsMidConvoEffort": true
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "claude-sonnet-5-6",
+        "name": "Claude Sonnet 5.6",
         "api": "anthropic-messages",
         "provider": "opencode",
         "baseUrl": "https://opencode.ai/inference/anthropic",
@@ -4135,9 +4219,9 @@
         }
       }
     ],
-    "lastModified": 1797861126000,
-    "etag": "W/\"df280f93d94b54e0c8ccf5a0f71833dc\"",
-    "checkedAt": 1797872462478
+    "lastModified": 1797947370000,
+    "etag": "W/\"a64ad8abdeed257f9a2bf56fd73f8202\"",
+    "checkedAt": 1797963685890
   },
   "opencode-go": {
     "models": [
@@ -5587,7 +5671,7 @@
     ],
     "lastModified": 1797861129000,
     "etag": "W/\"af00dfe85498663304d260d660c31585\"",
-    "checkedAt": 1797872462480
+    "checkedAt": 1797963685739
   },
   "google": {
     "models": [
@@ -6637,9 +6721,9 @@
           "image"
         ],
         "cost": {
-          "input": 1,
-          "output": 5,
-          "cacheRead": 0.1,
+          "input": 2,
+          "output": 10,
+          "cacheRead": 0.2,
           "cacheWrite": 0
         },
         "contextWindow": 131072,
@@ -6763,9 +6847,9 @@
         "type": "chat"
       }
     ],
-    "lastModified": 1797861090000,
-    "etag": "W/\"d2de4d159330b789beab79e520180155\"",
-    "checkedAt": 1797872462449
+    "lastModified": 1797947334000,
+    "etag": "W/\"1348fac8e3ceea523899ee2e2ac106c1\"",
+    "checkedAt": 1797963685675
   },
   "meta": {
     "models": [
@@ -7021,7 +7105,7 @@
     ],
     "lastModified": 1797626676000,
     "etag": "W/\"f42368661024e8ad0fd3cbc5d78815e9\"",
-    "checkedAt": 1797872462375
+    "checkedAt": 1797963685644
   },
   "llama.cpp": {
     "models": [

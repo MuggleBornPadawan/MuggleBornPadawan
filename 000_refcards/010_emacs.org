@@ -247,6 +247,10 @@ Org tables are converted automatically to beautiful LaTeX tables:
 | =dvisvgm=    | Vector SVG formula rendering          | [ ] Untested   |
 | =latexmk=    | Automated multi-pass PDF compilation  | [ ] Untested   |
 | =dvipng=     | Raster PNG formula rendering fallback | [ ] Untested   |
+To delete the current column in an Org mode table, use this key sequence:
+
+`C-c S left` (Press **Ctrl+C**, then **Shift+Left Arrow**). 
+
 *** Cross-Referencing
 Since we configured Org-mode to use =latexmk=, LaTeX cross-references are automatically resolved.
 ** marks

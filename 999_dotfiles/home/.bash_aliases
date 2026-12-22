@@ -71,6 +71,7 @@ alias info='./MuggleBornPadawan/700_linux/scripts/info.sh | less'
 alias ii='./MuggleBornPadawan/700_linux/scripts/sysinfo.sh --tech'
 alias pp='./MuggleBornPadawan/700_linux/scripts/ping_test.sh'
 alias eo='emacs -nw -q -l /home/rgroot/MuggleBornPadawan/dummy/ollama-init.el'
+alias my='bb /home/rgroot/MuggleBornPadawan/machine.bb > machine_spec.md'
 
 # ── Tmux ──
 alias t='tmux a'
