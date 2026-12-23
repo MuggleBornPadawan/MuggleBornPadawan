@@ -2,7 +2,7 @@
 
 Technical essays and `dev.to` publishing tooling for [`dev.to/ganesh_rajendran_art`](https://dev.to/ganesh_rajendran_art). Published posts conform to [`CHECKLIST.md`](CHECKLIST.md) (frontmatter schema, SEO limits, grounded tags, acronym expansion, references, and AI footnotes).
 
-**23 essays** (`5` series · `7` standalone) · **Jump to:** [Tooling & Docs](#tooling--docs) · [Published Series](#published-series) · [Standalone Essays](#standalone-essays) · [Usage](#usage) · [Acronym Glossary](#acronym-glossary)
+**24 essays** (`5` series · `8` standalone) · **Jump to:** [Tooling & Docs](#tooling--docs) · [Published Series](#published-series) · [Standalone Essays](#standalone-essays) · [Usage](#usage) · [Acronym Glossary](#acronym-glossary)
 
 ---
 
@@ -74,6 +74,7 @@ Technical essays and `dev.to` publishing tooling for [`dev.to/ganesh_rajendran_a
 | [Proving What AI Generates: Lean 4 Inside Clojure](https://dev.to/ganesh_rajendran_art/proving-what-ai-generates-running-formally-verified-lean-4-inside-clojure-services-3hip) | [`blog-lean-jvm-ai-agents.md`](archive/blog-lean-jvm-ai-agents.md) | Bridges formal verification and JVM microservices via the Ansatz Lean/JVM SDK (`org.replikativ/ansatz-lean-jvm`), REPL invocation, and forkable state. |
 | [Lean AI Second Brain: Babashka, Git & Local LLMs](https://dev.to/ganesh_rajendran_art/lean-ai-second-brain-babashka-git-local-llms-14gk) | [`blog-lean-ai-second-brain.md`](archive/blog-lean-ai-second-brain.md) | Zero-leak AI second brain built with Markdown, Git, Babashka, and local Ollama (`15ms` search, no vector DB bloat). |
 | [The Co-Design Flywheel: Recursive AI Across All Seven OSI Layers](https://dev.to/ganesh_rajendran_art/the-co-design-flywheel-recursive-ai-across-all-seven-osi-layers-3863) | [`blog-recursive-osi-codesign.md`](archive/blog-recursive-osi-codesign.md) | How recursive AI co-design across hardware, networking, and software beats horizontal stacks from IoT sensors to RoCEv2 GPU clusters. |
+| [Local Clojure Coding with Pi: Glimmer Q4 + SQLite FTS5 REPL](https://dev.to/ganesh_rajendran_art/local-clojure-coding-with-pi-glimmer-q4-sqlite-fts5-repl-c36) | [`blog-local-clojure-coding-pi-rag-repl.md`](archive/blog-local-clojure-coding-pi-rag-repl.md) | Zero-cloud Clojure workflow on a 32 GB Mac Studio pairing Pi with Muse Glimmer 1.5 Q4, SQLite FTS5 form-level RAG, and 3-stage REPL/test verification. |
 
 ---
 
