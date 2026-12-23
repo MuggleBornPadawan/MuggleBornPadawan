@@ -13,7 +13,7 @@ Most AI coding tools treat Clojure like Java or Python: they send a wall of file
 
 When you pair a local coding agent with a live nREPL and a fast, exact symbol index, you don't need cloud APIs or massive context windows. You get a 100% local, zero-cloud workflow that respects Clojure's interactive nature.
 
-Here is the exact setup I use on a **32 GB Mac Studio**: **Pi** as the coding agent, **Muse Glimmer 1.5 Q4** served via `llama-server`, **SQLite FTS5 (Full-Text Search 5)** (via Babashka) for lightweight retrieval-augmented generation (RAG), and a **3-stage REPL verification** loop.
+Here is the exact setup I use on a **32 GB Mac Studio**: **Pi** as the coding agent, **Muse Glimmer 1.5 Q4** served via `llama-server`, **SQLite FTS5 (Full-Text Search 5)** (via Babashka) for lightweight retrieval-augmented generation (RAG), and a **3-stage REPL verification** flow enforced by an external test wrapper.
 
 ---
 
@@ -222,11 +222,125 @@ The `-n` commands assume a project test task/alias; these minimal configs make t
          :exec-fn cognitect.test-runner.api/test}}}
 ```
 
-If Stage 2 or Stage 3 fails, Pi reads the error and stacktrace directly from the shell output and self-corrects until green. You never have to copy-paste an exception back into a chat window. Stage 3 applies the same targeted-test discipline as [*Complexity-Aware TDD in Clojure*](https://dev.to/ganesh_rajendran_art/complexity-aware-tdd-in-clojure-from-on2-to-on-log-k-56mo).
+If Stage 2 or Stage 3 fails, Pi reads the error and stacktrace directly from the shell output and can retry without you copy-pasting an exception back into a chat window. Stage 3 applies the same targeted-test discipline as [*Complexity-Aware TDD in Clojure*](https://dev.to/ganesh_rajendran_art/complexity-aware-tdd-in-clojure-from-on2-to-on-log-k-56mo).
+
+### What the Loop Does and Does Not Prove
+
+- It **detects failures**: syntax errors, unresolved symbols, failing assertions.
+- It **does not prove correctness**. Passing tests only show that the assertions you wrote held on the inputs you chose.
+- It fits tasks where **specifying the expected behavior in tests is much cheaper than implementing it**—and where the tests are written and owned outside the agent's control.
 
 ---
 
-## 4. Configuring Pi (`AGENTS.md`)
+## 4. Verification Outside the Model
+
+Do not trust the agent to grade itself. You write the failing tests before the run; Pi edits production code. A wrapper then runs the suite in a **fresh process** and enforces the oracle:
+
+- **Fresh process:** tests start after Pi exits, not inside the agent's REPL session.
+- **Reject zero-assertion runs:** parse the `clojure.test` summary and fail if it reports `0 assertions`, no summary, or any failures/errors.
+- **Protect the oracle:** record `git rev-parse HEAD` before the run; afterwards fail if `test/`, `deps.edn`, `bb.edn`, `project.clj`, or `build.clj` changed since that commit, or if any untracked file appeared.
+- **Clean start:** refuse to start on a dirty working tree so the baseline commit is meaningful. Generated `.rag/` index files are ignored.
+
+`verify_agent.bb` (Babashka):
+
+```clojure
+#!/usr/bin/env bb
+(ns verify-agent
+  (:require [babashka.fs :as fs]
+            [babashka.process :as p]
+            [clojure.string :as str]))
+
+(def oracle-paths ["test" "deps.edn" "bb.edn" "project.clj" "build.clj"])
+
+(defn git [& args]
+  (let [{:keys [exit out err]} (apply p/shell {:out :string :err :string :continue true}
+                                        (into ["git"] args))]
+    (when-not (zero? exit)
+      (throw (ex-info (str "git " (str/join " " args) " failed: " err) {})))
+    (str/trim out)))
+
+(defn die! [msg]
+  (binding [*out* *err*] (println msg))
+  (System/exit 1))
+
+(defn parse-args [argv]
+  (let [[before after] (split-with #(not= "--" %) argv)]
+    (when-not (and (= 1 (count before)) (> (count after) 1))
+      (binding [*out* *err*]
+        (println "Usage: bb verify_agent.bb <test-ns> -- <pi-command> [args...]"))
+      (System/exit 2))
+    {:test-ns (first before) :pi-cmd (vec (rest after))}))
+
+(defn check-oracle! [baseline]
+  (let [changed (apply git "diff" "--name-only" baseline "--" oracle-paths)
+        untracked (->> (str/split-lines
+                        (git "ls-files" "--others" "--exclude-standard" "--"
+                             "." ":(exclude).rag"))
+                       (remove str/blank?))]
+    (when (seq changed)
+      (die! (str "ORACLE VIOLATION: tests/build config changed since " baseline ":\n  "
+                 (str/join "\n  " (str/split-lines changed)))))
+    (when (seq untracked)
+      (die! (str "ORACLE VIOLATION: untracked files present:\n  "
+                 (str/join "\n  " untracked))))))
+
+(defn test-cmd [repo test-ns]
+  (if (fs/exists? (fs/path repo "bb.edn"))
+    ["bb" "test" "-n" test-ns]
+    ["clojure" "-M:test" "-n" test-ns]))
+
+(defn parse-summary [out]
+  (when-let [[_ tests asserts] (re-find #"Ran (\d+) tests containing (\d+) assertions\." out)]
+    (let [[_ failures errors] (or (re-find #"(\d+) failures, (\d+) errors\." out) [nil "0" "0"])]
+      {:tests (parse-long tests)
+       :assertions (parse-long asserts)
+       :failures (parse-long failures)
+       :errors (parse-long errors)})))
+
+(let [{:keys [test-ns pi-cmd]} (parse-args *command-line-args*)
+      repo (git "rev-parse" "--show-toplevel")
+      baseline (git "rev-parse" "HEAD")]
+  (when-not (str/blank?
+             (git "status" "--porcelain" "--untracked-files=all" "--"
+                  "." ":(exclude).rag"))
+    (die! "Working tree must be clean before the run (except .rag/)."))
+
+  (let [pi-exit (:exit @(apply p/process {:dir repo :inherit true} pi-cmd))]
+    (when-not (zero? pi-exit)
+      (die! (str "Pi exited with status " pi-exit)))
+    (check-oracle! baseline)
+    (let [{:keys [exit out err]} (apply p/shell {:out :string :err :string :continue true
+                                                 :dir repo}
+                                          (test-cmd repo test-ns))
+          combined (str out "\n" err)
+          summary (parse-summary combined)]
+      (when-not (zero? exit)
+        (println combined)
+        (die! (str "Tests failed with exit status " exit)))
+      (when-not summary
+        (println combined)
+        (die! "No clojure.test summary found; refusing to count run as verified."))
+      (when (zero? (:assertions summary))
+        (println combined)
+        (die! "Zero-assertion run rejected."))
+      (when (pos? (+ (:failures summary) (:errors summary)))
+        (println combined)
+        (die! "Test failures or errors reported."))
+      (println (format "VERIFIED: %d tests, %d assertions, 0 failures, 0 errors"
+                       (:tests summary) (:assertions summary))))))
+```
+
+Usage:
+
+```bash
+bb verify_agent.bb app.core-test -- pi -p "Implement the order total function"
+```
+
+The wrapper exits `0` only when Pi exits `0`, the oracle is untouched, the tests run in a fresh process, and `clojure.test` reports at least one assertion with zero failures or errors. It detects broken behavior; it does not prove the implementation correct.
+
+---
+
+## 5. Configuring Pi (`AGENTS.md`)
 
 To wire this into Pi, add a concise instruction block to your project's `AGENTS.md` (or `CONTEXT.md`):
 
@@ -241,23 +355,26 @@ To wire this into Pi, add a concise instruction block to your project's `AGENTS.
 - Only read specific line ranges returned by the search.
 
 ## Verification (Required Before Reporting Done)
+The author writes failing tests before the run. Do not edit `test/`, `deps.edn`, `bb.edn`, `project.clj`, or `build.clj` unless the task explicitly asks for test/build changes.
 Every Clojure/Babashka edit must pass all three stages:
 1. **Syntax:** `bb -e '(edamame.core/parse-string-all (slurp "<file>") {:all true :syntax-quote true :read-cond :allow :features #{:bb}})'`
 2. **REPL Eval:** Evaluate the modified namespace/forms against `.nrepl-port` (or run `bb` for scripts).
 3. **Tests:** Run targeted tests with the project's test task/alias: `bb test -n <ns>` or `clojure -M:test -n <ns>`.
 
-If any stage fails, read the stacktrace and fix it before replying.
+If any stage fails, read the stacktrace and fix it before replying. The external wrapper re-runs tests in a fresh process.
 ```
 
 ---
 
-## 5. End-to-End Workflow
+## 6. End-to-End Workflow
 
 1. **Start infrastructure:** Launch `llama-server` with **Muse Glimmer 1.5 Q4** and start your project's **nREPL** (or `bb`).
-2. **Keep the index fresh:** Run `bb rag.clj index` at the start of each task and after any edit or file change under `src/` or `test/` before the next search. The full rebuild is atomic and cheap for typical projects.
-3. **Run Pi:** Give Pi the task. It queries `bb rag.clj search` for the relevant forms, edits the target files, runs the 3-stage REPL/test verification, and iterates on any failures automatically.
+2. **Write failing tests first:** Add the behavioral tests yourself and commit them. These are the oracle; Pi must not modify them.
+3. **Keep the index fresh:** Run `bb rag.clj index` at the start of each task and after any edit or file change under `src/` or `test/` before the next search. The full rebuild is atomic and cheap for typical projects.
+4. **Run Pi through the wrapper:** `bb verify_agent.bb <test-ns> -- pi -p "<task>"`. Pi queries `bb rag.clj search` for the relevant forms, edits production code, and retries on its own checks; the wrapper then verifies the oracle is untouched and runs the tests in a fresh process.
+5. **Read the result:** Wrapper exit `0` means Pi finished, the tests/build config did not change, at least one assertion ran, and the suite passed. It does not prove correctness beyond those tests.
 
-You get the speed of a local 32 GB machine, exact symbol retrieval without VRAM overhead, and the confidence of a live Clojure REPL—all without sending a single line of code to the cloud.
+You get the speed of a local 32 GB machine, exact symbol retrieval without VRAM overhead, and a live Clojure REPL workflow that catches failures without trusting the model to grade itself—all without sending a single line of code to the cloud.
 
 ---
 
