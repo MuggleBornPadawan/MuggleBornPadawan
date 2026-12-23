@@ -1,8 +1,12 @@
 ---
 title: "Local Clojure Coding with Pi: Glimmer Q4 + SQLite FTS5 REPL"
-published: false
+published: true
 description: "A local, zero-cloud AI coding workflow for Clojure and Babashka on a 32 GB Mac Studio: Muse Glimmer Q4, SQLite FTS5 form chunking, and 3-stage REPL checks."
 tags: clojure, babashka, localllm, sqlite
+series:
+cover_image:
+canonical_url: https://dev.to/ganesh_rajendran_art/local-clojure-coding-with-pi-glimmer-q4-sqlite-fts5-repl-c36
+devto_id: 5345435
 ---
 
 Most AI coding tools treat Clojure like Java or Python: they send a wall of file context to a cloud API and hope the generated code compiles. That misses the entire point of Clojure. Clojure is built around a **live REPL**—an interactive feedback loop where you evaluate forms, inspect state, and run targeted tests in milliseconds.
@@ -196,12 +200,12 @@ The `-n` commands assume a project test task/alias; these minimal configs make t
  :tasks
  {test {:doc "Run one test namespace: bb test -n <ns>"
         :requires ([clojure.test :as t])
-        :task (let [[flag ns-str] *command-line-args*
-                    ns-sym (symbol ns-str)]
-                (when-not (= "-n" flag)
+        :task (let [[flag ns-str] *command-line-args*]
+                (when-not (and (= "-n" flag) ns-str)
                   (throw (ex-info "Usage: bb test -n <ns>" {})))
-                (require ns-sym)
-                (let [{:keys [fail error]} (t/run-tests ns-sym)]
+                (let [ns-sym (symbol ns-str)
+                      {:keys [fail error]} (do (require ns-sym)
+                                               (t/run-tests ns-sym))]
                   (System/exit (if (zero? (+ fail error)) 0 1))))}}}
 ```
 
@@ -263,5 +267,7 @@ You get the speed of a local 32 GB machine, exact symbol retrieval without VRAM 
 - [Muse-Glimmer-1.5-30B model card](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
 - [`unsloth/Muse-Glimmer-1.5-30B-GGUF`](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF) (`UD-Q4_K_XL`)
 - [`NANI-Nithin/Muse-Glimmer-1.5-30B-GGUF`](https://huggingface.co/NANI-Nithin/Muse-Glimmer-1.5-30B-GGUF) (`Q4_K_M`)
+
+---
 
 *Crafted with AI: Research, drafting, review, and refinement assisted by frontier AI models.*
