@@ -38,7 +38,9 @@ Pi treats every edit as unverified until it passes three checks via its shell to
 | **2. Live REPL Eval** | Symbol resolution, arity, compilation | Evaluate against `.nrepl-port` (or `bb` for scripts) |
 | **3. Targeted Tests** | Behavioral correctness | `bb test -n <ns>` or `clojure -M:test -n <ns>` |
 
-If Stage 2 or 3 fails, Pi reads the error/stacktrace directly and self-corrects until green.
+If Stage 2 or 3 fails, Pi reads the error/stacktrace directly and can retry. The loop detects failures; it does not prove correctness. It fits tasks where specifying expected behavior in tests is much cheaper than implementing it, with tests owned outside the model.
+
+**External verification wrapper:** write the failing tests yourself, then run Pi through a wrapper that records `git rev-parse HEAD` before the run, checks afterwards that `test/`, `deps.edn`, `bb.edn`, `project.clj`, and `build.clj` did not change and that no untracked files appeared, then runs the suite in a fresh process and rejects zero-assertion runs or missing summaries.
 
 ---
 
@@ -49,4 +51,4 @@ If Stage 2 or 3 fails, Pi reads the error/stacktrace directly and self-corrects 
 3. **Configure Pi (`AGENTS.md` / `CONTEXT.md`):** Instruct Pi to:
    - Query `bb rag search` before reading whole files.
    - Verify every edit against `.nrepl-port` or `bb test` before reporting done.
-4. **Run Pi:** Give Pi the task; it retrieves forms via FTS5, edits files, runs the 3-stage REPL/test verification, and iterates on any failures automatically.
+4. **Run Pi through the wrapper:** Author the failing tests and commit them first. The wrapper runs Pi, enforces oracle integrity, and re-runs the tests in a fresh process. A passing wrapper detects failures and oracle violations; it does not prove correctness beyond the written tests.
