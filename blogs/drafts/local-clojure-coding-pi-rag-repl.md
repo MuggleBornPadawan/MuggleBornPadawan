@@ -17,9 +17,9 @@ Here is the exact setup I use on a **32 GB Mac Studio**: **Pi** as the coding ag
 
 Running a capable coding model alongside a JVM/nREPL on 32 GB of unified memory requires discipline. Every gigabyte spent on an embedding model or a bloated tool is a gigabyte taken away from your LLM or your JVM heap.
 
-- **Model:** `Muse Glimmer 1.5 30B` served via `llama-server`—either the `UD-Q4_K_XL` or the `Q4_K_M` quantization, both GGUF (llama.cpp quant file format). On-disk size is `13–14 GiB` depending on the publisher.
+- **Model:** `Muse Glimmer 1.5 30B` served via `llama-server`—either the `UD-Q4_K_XL` or the `Q4_K_M` quantization, both GGUF (llama.cpp quant file format). On-disk size is `~14.6–15.8 GiB` depending on quantization and publisher: 14.61 GiB for `UD-Q4_K_XL` and 15.77 GiB for `Q4_K_M`.
 - **Resident memory:** roughly `18–22 GB` including the key-value (KV) cache, depending on context length (measured on my machine).
-- **Headroom:** Leaves **~10–11 GB** on 32 GB macOS for the OS, your editor, and a running JVM/nREPL.
+- **Headroom:** Leaves **~10–14 GB** on 32 GB macOS for the OS, your editor, and a running JVM/nREPL.
 - **Agent:** **Pi**, connected to `llama-server`, handling file edits, shell commands, and automatic context compaction.
 
 Because there is no room for a separate GPU-resident embedding model, retrieval has to run on the CPU with zero VRAM overhead.
@@ -35,7 +35,7 @@ Vector embeddings are great for fuzzy semantic similarity in prose, but they are
 
 ### Form-Level Chunking
 
-Instead of splitting files by arbitrary line counts or character windows, split on **top-level forms** (`ns`, `defn`, `defmacro`, `defprotocol`, `deftest`). Every retrieved chunk is syntactically complete.
+Instead of splitting files by arbitrary line counts or character windows, split on **top-level definition forms** (`ns`, `defn`/`defn-`, `defmacro`, `defprotocol`, `deftest`, and common `def*` forms like `def`, `defonce`, `defrecord`, `defmulti`, `defmethod`, `deftype`, `definterface`, and `definline`). Every retrieved chunk is syntactically complete.
 
 Index these sources:
 - `src/**/*.clj*` (top-level and nested)
@@ -68,7 +68,9 @@ You can build this in a single Babashka script using `edamame` (for location-awa
         tokenize=\"unicode61 tokenchars '_-/:.'\"
       )"]))
 
-(def form-ops '#{ns defn defn- defmacro defprotocol deftest})
+(def form-ops
+  '#{ns defn defn- defmacro defprotocol deftest
+     def defonce defrecord deftype defmulti defmethod definterface definline})
 
 (defn parse-forms [file]
   (let [content (slurp (str file))
@@ -98,24 +100,59 @@ You can build this in a single Babashka script using `edamame` (for location-awa
 
 (defn index! []
   (init-db!)
-  (sqlite/execute! db-path ["DELETE FROM chunks"])
-  (doseq [file (concat (fs/glob "src" "**.clj*")
-                       (fs/glob "test" "**.clj*"))
-          chunk (parse-forms file)]
-    (sqlite/execute! db-path
-      ["INSERT INTO chunks (file_path, ns, symbol_name, start_line, end_line, body)
-        VALUES (?, ?, ?, ?, ?, ?)"
-       (:file_path chunk) (:ns chunk) (:symbol_name chunk)
-       (:start_line chunk) (:end_line chunk) (:body chunk)]))
-  (println "Indexed" db-path))
+  (let [chunks (vec (for [file (concat (fs/glob "src" "**.clj*")
+                                       (fs/glob "test" "**.clj*"))
+                           chunk (parse-forms file)]
+                       chunk))
+        sql (str "BEGIN IMMEDIATE; DELETE FROM chunks; "
+                 (str/join " "
+                   (repeat (count chunks)
+                     "INSERT INTO chunks (file_path, ns, symbol_name, start_line, end_line, body) VALUES (?, ?, ?, ?, ?, ?);"))
+                 " COMMIT;")
+        params (mapcat (fn [chunk]
+                         [(:file_path chunk) (:ns chunk) (:symbol_name chunk)
+                          (:start_line chunk) (:end_line chunk) (:body chunk)])
+                       chunks)]
+    (sqlite/execute! db-path (into [sql] params))
+    (println "Indexed" db-path)))
 
 (def ^:private fts-syntax
-  #"[\"()*]|\b(AND|OR|NOT)\b|\b(file_path|ns|symbol_name|start_line|end_line|body):")
+  #"[\"()*]|\b(?:AND|OR|NOT)\b|\b(?:file_path|ns|symbol_name|start_line|end_line|body):")
+
+(def ^:private fts-token
+  #"\s+|\"(?:[^\"]|\"\")*\"|[()]|\b(?:file_path|ns|symbol_name|start_line|end_line|body):|\b(?:AND|OR|NOT)\b|[^\s()\"]+|\S")
+
+(def ^:private fts-syntax-token
+  #"(?:\s+|\"(?:[^\"]|\"\")*\"|[()]|\b(?:file_path|ns|symbol_name|start_line|end_line|body):|\b(?:AND|OR|NOT)\b)")
+
+(def ^:private qualified-symbol
+  #"^([A-Za-z][A-Za-z0-9_.-]*)/([A-Za-z0-9_*+!?<>=$-]+)$")
+
+(defn- quote-fts-term [term]
+  (cond
+    (re-matches #"[A-Za-z0-9_]+\*?" term) term
+    (re-matches #".+\*" term)
+      (str "\"" (str/replace (subs term 0 (dec (count term))) "\"" "\"\"") "\"*")
+    :else
+      (str "\"" (str/replace term "\"" "\"\"") "\"")))
+
+(defn- protect-fts-terms [query]
+  (->> (re-seq fts-token query)
+       (map (fn [tok]
+              (if (re-matches fts-syntax-token tok)
+                tok
+                (quote-fts-term tok))))
+       (apply str)))
+
+(defn- query->fts [query]
+  (if-let [[_ ns sym] (re-matches qualified-symbol query)]
+    (str "ns:\"" ns "\" AND symbol_name:\"" sym "\"")
+    (if (re-find fts-syntax query)
+      (protect-fts-terms query)
+      (str "\"" (str/replace query "\"" "\"\"") "\""))))
 
 (defn search [query]
-  (let [q    (if (re-find fts-syntax query)
-               query
-               (str "\"" (str/replace query "\"" "\"\"") "\""))
+  (let [q    (query->fts query)
         rows (sqlite/query db-path
                ["SELECT file_path, symbol_name, start_line, end_line, body
                  FROM chunks WHERE chunks MATCH ? ORDER BY rank LIMIT 8"
@@ -133,7 +170,9 @@ You can build this in a single Babashka script using `edamame` (for location-awa
 
 Notice the `tokenchars "_-/:."` option on `unicode61`: it keeps Clojure identifiers like `order-items/calculate-total` and `:order/id` intact as single tokens instead of splitting them on hyphens, slashes, or colons.
 
-Instead of running `grep` and reading entire files—which burns context—Pi runs `bb rag.clj search "<query>"` via its shell tool and pulls only the top 5–8 relevant forms. Bare arguments are auto-quoted, so `bb rag.clj search ':order/id'` and `bb rag.clj search order-items/calculate-total` both work; pass your own quotes only when you want FTS5 operators (`AND`, `OR`, `NOT`, `col:`).
+Instead of running `grep` and reading entire files—which burns context—Pi runs `bb rag.clj search "<query>"` via its shell tool and pulls only the top 5–8 relevant forms. Bare arguments are auto-quoted, so `bb rag.clj search ':order/id'` and `bb rag.clj search order-items/calculate-total` both work. FTS5 operators (`AND`, `OR`, `NOT`) and column filters (`ns:`, `symbol_name:`, and the other indexed columns) are preserved while Clojure identifiers in the same query are quoted automatically, so `bb rag.clj search 'reduce AND :order/price'` and `bb rag.clj search 'ns:order-items'` run as intended. Exact `ns/symbol` queries are rewritten to `ns` + `symbol_name` filters, so a definition matches even when no call site spells the qualified symbol.
+
+`index!` parses every file before replacing the table inside one transaction, so a malformed file aborts the rebuild without leaving a partial index.
 
 One-time setup note: the first `index` or `search` run downloads the `pod-babashka-go-sqlite3` binary (~8 MB) from GitHub. After that, indexing and search are fully offline.
 
@@ -147,7 +186,35 @@ Local models are fast, but they still make arity mistakes, miss requires, or bre
 |------------------------|---------------------------------------|------------------------------------------------------|
 | **1. Reader / Syntax** | Valid Clojure/EDN (Extensible Data Notation), balanced parens | `bb -e '(edamame.core/parse-string-all (slurp "<file>") {:all true :syntax-quote true :read-cond :allow :features #{:bb}})'` |
 | **2. Live REPL Eval**  | Symbol resolution, arity, compilation | Evaluate against `.nrepl-port` (or `bb` for scripts) |
-| **3. Targeted Tests**  | Behavioral correctness                | `bb test -n <ns>` or `clojure -M:test -n <ns>`       |
+| **3. Targeted Tests**  | Behavioral correctness                | `bb test -n <ns>` or `clojure -M:test -n <ns>` (after adding the configs below) |
+
+The `-n` commands assume a project test task/alias; these minimal configs make them work as written:
+
+`bb.edn`:
+```clojure
+{:paths ["src" "test"]
+ :tasks
+ {test {:doc "Run one test namespace: bb test -n <ns>"
+        :requires ([clojure.test :as t])
+        :task (let [[flag ns-str] *command-line-args*
+                    ns-sym (symbol ns-str)]
+                (when-not (= "-n" flag)
+                  (throw (ex-info "Usage: bb test -n <ns>" {})))
+                (require ns-sym)
+                (let [{:keys [fail error]} (t/run-tests ns-sym)]
+                  (System/exit (if (zero? (+ fail error)) 0 1))))}}}
+```
+
+`deps.edn`:
+```clojure
+{:paths ["src"]
+ :aliases
+ {:test {:extra-paths ["test"]
+         :extra-deps {io.github.cognitect-labs/test-runner
+                      {:git/tag "v0.5.1" :git/sha "dfb30dd"}}
+         :main-opts ["-m" "cognitect.test-runner"]
+         :exec-fn cognitect.test-runner.api/test}}}
+```
 
 If Stage 2 or Stage 3 fails, Pi reads the error and stacktrace directly from the shell output and self-corrects until green. You never have to copy-paste an exception back into a chat window.
 
@@ -161,6 +228,8 @@ To wire this into Pi, add a concise instruction block to your project's `AGENTS.
 # Agent Workflow
 
 ## Retrieval
+- Refresh the index after edits or file changes before searching:
+  `bb rag.clj index`
 - Before reading whole files, query the local FTS5 index:
   `bb rag.clj search "<symbol or keyword>"`
 - Only read specific line ranges returned by the search.
@@ -169,7 +238,7 @@ To wire this into Pi, add a concise instruction block to your project's `AGENTS.
 Every Clojure/Babashka edit must pass all three stages:
 1. **Syntax:** `bb -e '(edamame.core/parse-string-all (slurp "<file>") {:all true :syntax-quote true :read-cond :allow :features #{:bb}})'`
 2. **REPL Eval:** Evaluate the modified namespace/forms against `.nrepl-port` (or run `bb` for scripts).
-3. **Tests:** Run targeted tests: `bb test -n <ns>` or `clojure -M:test -n <ns>`.
+3. **Tests:** Run targeted tests with the project's test task/alias: `bb test -n <ns>` or `clojure -M:test -n <ns>`.
 
 If any stage fails, read the stacktrace and fix it before replying.
 ```
@@ -179,7 +248,7 @@ If any stage fails, read the stacktrace and fix it before replying.
 ## 5. End-to-End Workflow
 
 1. **Start infrastructure:** Launch `llama-server` with **Muse Glimmer 1.5 Q4** and start your project's **nREPL** (or `bb`).
-2. **Keep the index fresh:** Run `bb rag.clj index` over `src/` and `test/`.
+2. **Keep the index fresh:** Run `bb rag.clj index` at the start of each task and after any edit or file change under `src/` or `test/` before the next search. The full rebuild is atomic and cheap for typical projects.
 3. **Run Pi:** Give Pi the task. It queries `bb rag.clj search` for the relevant forms, edits the target files, runs the 3-stage REPL/test verification, and iterates on any failures automatically.
 
 You get the speed of a local 32 GB machine, exact symbol retrieval without VRAM overhead, and the confidence of a live Clojure REPL—all without sending a single line of code to the cloud.
@@ -192,5 +261,7 @@ You get the speed of a local 32 GB machine, exact symbol retrieval without VRAM 
 - [`pod-babashka-go-sqlite3`](https://github.com/babashka/pod-babashka-go-sqlite3)
 - [`edamame`](https://github.com/borkdude/edamame)
 - [Muse-Glimmer-1.5-30B model card](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
+- [`unsloth/Muse-Glimmer-1.5-30B-GGUF`](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF) (`UD-Q4_K_XL`)
+- [`NANI-Nithin/Muse-Glimmer-1.5-30B-GGUF`](https://huggingface.co/NANI-Nithin/Muse-Glimmer-1.5-30B-GGUF) (`Q4_K_M`)
 
 *Crafted with AI: Research, drafting, review, and refinement assisted by frontier AI models.*
