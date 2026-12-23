@@ -4,7 +4,7 @@ published: true
 description: "A local, zero-cloud AI coding workflow for Clojure and Babashka on a 32 GB Mac Studio: Muse Glimmer Q4, SQLite FTS5 form chunking, and 3-stage REPL checks."
 tags: clojure, babashka, localllm, sqlite
 series:
-cover_image:
+cover_image: https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/rt259i77lj6i2bb7cpr0.png
 canonical_url: https://dev.to/ganesh_rajendran_art/local-clojure-coding-with-pi-glimmer-q4-sqlite-fts5-repl-c36
 devto_id: 5345435
 ---
