@@ -24,9 +24,9 @@ Running a capable coding model alongside a JVM/nREPL on 32 GB of unified memory 
 - **Model:** `Muse Glimmer 1.5 30B` served via `llama-server`—either the `UD-Q4_K_XL` or the `Q4_K_M` quantization, both GGUF (llama.cpp quant file format). On-disk size is `~14.6–15.8 GiB` depending on quantization and publisher: 14.61 GiB for `UD-Q4_K_XL` and 15.77 GiB for `Q4_K_M`.
 - **Resident memory:** roughly `18–22 GB` including the key-value (KV) cache, depending on context length (measured on my machine).
 - **Headroom:** Leaves **~10–14 GB** on 32 GB macOS for the OS, your editor, and a running JVM/nREPL.
-- **Agent:** **Pi**, connected to `llama-server`, handling file edits, shell commands, and automatic context compaction.
+- **Agent:** **Pi**, connected directly to `llama-server`—model-agnostic, shell-native (driving `bb rag.clj`, `.nrepl-port`, and `bb test` directly), with automatic context compaction.
 
-Because there is no room for a separate GPU-resident embedding model, retrieval has to run on the CPU with zero VRAM overhead.
+Because there is no room for a separate GPU-resident embedding model, retrieval has to run on the CPU with zero VRAM overhead. On existing hardware, local inference also has zero marginal cost per token and no rate limits—a practical advantage when an agentic loop runs multiple retrieval, edit, and REPL-retry turns per task.
 
 ---
 
@@ -41,7 +41,7 @@ The same no-vector-DB, Babashka-native search principle from [*Lean AI Second Br
 
 ### Form-Level Chunking
 
-Instead of splitting files by arbitrary line counts or character windows, split on **top-level definition forms** (`ns`, `defn`/`defn-`, `defmacro`, `defprotocol`, `deftest`, and common `def*` forms like `def`, `defonce`, `defrecord`, `defmulti`, `defmethod`, `deftype`, `definterface`, and `definline`). Every retrieved chunk is syntactically complete.
+Instead of splitting files by arbitrary line counts or character windows, Clojure's homoiconicity lets you split on **top-level definition forms** (`ns`, `defn`/`defn-`, `defmacro`, `defprotocol`, `deftest`, and common `def*` forms like `def`, `defonce`, `defrecord`, `defmulti`, `defmethod`, `deftype`, `definterface`, and `definline`) via `edamame`—no complex abstract syntax tree (AST) splitting required, and every retrieved chunk is syntactically complete.
 
 Index these sources:
 - `src/**/*.clj*` (top-level and nested)
