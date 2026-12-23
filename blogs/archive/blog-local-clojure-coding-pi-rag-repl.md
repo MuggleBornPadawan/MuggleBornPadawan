@@ -19,7 +19,7 @@ Here is the exact setup I use on a **32 GB Mac Studio**: **Pi** as the coding ag
 
 ## 1. The 32 GB Stack & Memory Budget
 
-Running a capable coding model alongside a JVM/nREPL on 32 GB of unified memory requires discipline. Every gigabyte spent on an embedding model or a bloated tool is a gigabyte taken away from your LLM or your JVM heap.
+Running a capable coding model alongside a JVM/nREPL on 32 GB of unified memory requires discipline; I covered the hardware trade-offs behind that choice in [*The 32k Cliff: Hardware for Local AI Coding*](https://dev.to/ganesh_rajendran_art/the-32k-cliff-choosing-the-right-hardware-for-your-local-ai-coding-harness-4hoa). Every gigabyte spent on an embedding model or a bloated tool is a gigabyte taken away from your LLM or your JVM heap.
 
 - **Model:** `Muse Glimmer 1.5 30B` served via `llama-server`—either the `UD-Q4_K_XL` or the `Q4_K_M` quantization, both GGUF (llama.cpp quant file format). On-disk size is `~14.6–15.8 GiB` depending on quantization and publisher: 14.61 GiB for `UD-Q4_K_XL` and 15.77 GiB for `Q4_K_M`.
 - **Resident memory:** roughly `18–22 GB` including the key-value (KV) cache, depending on context length (measured on my machine).
@@ -36,6 +36,8 @@ Vector embeddings are great for fuzzy semantic similarity in prose, but they are
 
 1. **Exact symbol matching:** Clojure relies on exact namespaces, `defn` names, and namespaced keywords (`:order/id`). Vector embeddings blur identifiers; **BM25 (Best Matching 25)** in SQLite FTS5 matches them directly.
 2. **Zero VRAM overhead:** SQLite FTS5 runs on the CPU in **~25 ms end-to-end** per CLI search (measured on my machine)—no embedding model competing with Glimmer 1.5 Q4 for unified memory.
+
+The same no-vector-DB, Babashka-native search principle from [*Lean AI Second Brain*](https://dev.to/ganesh_rajendran_art/lean-ai-second-brain-babashka-git-local-llms-14gk) applies here, specialized to Clojure forms.
 
 ### Form-Level Chunking
 
@@ -220,7 +222,7 @@ The `-n` commands assume a project test task/alias; these minimal configs make t
          :exec-fn cognitect.test-runner.api/test}}}
 ```
 
-If Stage 2 or Stage 3 fails, Pi reads the error and stacktrace directly from the shell output and self-corrects until green. You never have to copy-paste an exception back into a chat window.
+If Stage 2 or Stage 3 fails, Pi reads the error and stacktrace directly from the shell output and self-corrects until green. You never have to copy-paste an exception back into a chat window. Stage 3 applies the same targeted-test discipline as [*Complexity-Aware TDD in Clojure*](https://dev.to/ganesh_rajendran_art/complexity-aware-tdd-in-clojure-from-on2-to-on-log-k-56mo).
 
 ---
 
