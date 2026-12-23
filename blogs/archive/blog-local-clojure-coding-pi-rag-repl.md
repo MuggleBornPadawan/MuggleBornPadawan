@@ -22,7 +22,7 @@ Here is the exact setup I use on a **32 GB Mac Studio**: **Pi** as the coding ag
 Running a capable coding model alongside a JVM/nREPL on 32 GB of unified memory requires discipline; I covered the hardware trade-offs behind that choice in [*The 32k Cliff: Hardware for Local AI Coding*](https://dev.to/ganesh_rajendran_art/the-32k-cliff-choosing-the-right-hardware-for-your-local-ai-coding-harness-4hoa). Every gigabyte spent on an embedding model or a bloated tool is a gigabyte taken away from your LLM or your JVM heap.
 
 - **Model:** `Muse Glimmer 1.5 30B` served via `llama-server`—either the `UD-Q4_K_XL` or the `Q4_K_M` quantization, both GGUF (llama.cpp quant file format). On-disk size is `~14.6–15.8 GiB` depending on quantization and publisher: 14.61 GiB for `UD-Q4_K_XL` and 15.77 GiB for `Q4_K_M`.
-- **Resident memory:** roughly `18–22 GB` including the key-value (KV) cache, depending on context length (measured on my machine).
+- **Resident memory:** roughly `18–22 GB` including the key-value (KV) cache, depending on context length (measured on my machine). Its sliding-window attention and grouped-query attention (GQA) keep KV cache growth bounded during multi-turn REPL loops.
 - **Headroom:** Leaves **~10–14 GB** on 32 GB macOS for the OS, your editor, and a running JVM/nREPL.
 - **Agent:** **Pi**, connected directly to `llama-server`—model-agnostic, shell-native (driving `bb rag.clj`, `.nrepl-port`, and `bb test` directly), with automatic context compaction. Pulling 5–8 forms via `bb rag.clj search` instead of whole files, combined with compaction, keeps prompts short and bounds KV cache memory and prefill latency.
 
