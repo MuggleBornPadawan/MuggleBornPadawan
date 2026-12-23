@@ -24,7 +24,7 @@ Running a capable coding model alongside a JVM/nREPL on 32 GB of unified memory 
 - **Model:** `Muse Glimmer 1.5 30B` served via `llama-server`—either the `UD-Q4_K_XL` or the `Q4_K_M` quantization, both GGUF (llama.cpp quant file format). On-disk size is `~14.6–15.8 GiB` depending on quantization and publisher: 14.61 GiB for `UD-Q4_K_XL` and 15.77 GiB for `Q4_K_M`.
 - **Resident memory:** roughly `18–22 GB` including the key-value (KV) cache, depending on context length (measured on my machine).
 - **Headroom:** Leaves **~10–14 GB** on 32 GB macOS for the OS, your editor, and a running JVM/nREPL.
-- **Agent:** **Pi**, connected directly to `llama-server`—model-agnostic, shell-native (driving `bb rag.clj`, `.nrepl-port`, and `bb test` directly), with automatic context compaction.
+- **Agent:** **Pi**, connected directly to `llama-server`—model-agnostic, shell-native (driving `bb rag.clj`, `.nrepl-port`, and `bb test` directly), with automatic context compaction. Pulling 5–8 forms via `bb rag.clj search` instead of whole files, combined with compaction, keeps prompts short and bounds KV cache memory and prefill latency.
 
 Because there is no room for a separate GPU-resident embedding model, retrieval has to run on the CPU with zero VRAM overhead. On existing hardware, local inference also has zero marginal cost per token and no rate limits—a practical advantage when an agentic loop runs multiple retrieval, edit, and REPL-retry turns per task.
 
